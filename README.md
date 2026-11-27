@@ -50,7 +50,7 @@ Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'u
 
 ## ¡Vamos! : l'appli d'espagnol (adresse non listée)
 
-Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre les cours. Elle est publiée avec le portfolio à **https://julen.sometgarcia.fr/vamos-7k2q/**. Aucun lien n'y mène depuis le site, elle n'est pas dans le sitemap, et elle demande aux moteurs de recherche de ne pas l'indexer (balise `robots` et en-tête `X-Robots-Tag`). Pour changer l'adresse : `CHEMIN` dans `sites/julen/espanol/build.mjs`.
+Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre les cours. Elle est publiée avec le portfolio à **https://julen.sometgarcia.fr/vamos/**. Aucun lien n'y mène depuis le site, elle n'est pas dans le sitemap, et elle demande aux moteurs de recherche de ne pas l'indexer (balise `robots` et en-tête `X-Robots-Tag`). Pour changer l'adresse : `CHEMIN` dans `sites/julen/espanol/build.mjs`.
 
 - **Vocabulaire** : les 18 fiches du cours, en cartes à retourner, mode « Apprendre » (quiz puis écriture, comme Quizlet), écriture, jeu d'association chronométré et test sur 20.
 - **Verbes** : conjugaison au choix (verbes et temps), les 32 tableaux complets, les familles d'irréguliers, les formes irrégulières (participes, gérondifs, impératifs, passés simples, futurs) et le sens des listes de verbes.

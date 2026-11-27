@@ -19,7 +19,7 @@ fi
 [ -n "${ADMIN_UTILISATEUR:-}" ] || { echo "ADMIN_UTILISATEUR manquant" >&2; exit 1; }
 [[ "${ADMIN_EMPREINTE:-}" =~ ^pbkdf2-sha256\$[0-9]{6,7}\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$ ]] || { echo "ADMIN_EMPREINTE invalide (node scripts/admin-identifiants.mjs)" >&2; exit 1; }
 [[ "${ADMIN_TOTP:-}" =~ ^[A-Z2-7]{26,}$ ]] || { echo "ADMIN_TOTP invalide (node scripts/admin-identifiants.mjs)" >&2; exit 1; }
-case "$ADMIN_CHEMIN" in vamos-*|projets|assets|images|associatif|jeux|demos|en|es|_prive) echo "ADMIN_CHEMIN est déjà utilisé par le site" >&2; exit 1 ;; esac
+case "$ADMIN_CHEMIN" in vamos|projets|assets|images|associatif|jeux|demos|en|es|_prive) echo "ADMIN_CHEMIN est déjà utilisé par le site" >&2; exit 1 ;; esac
 
 CIBLE="dist/julen/$ADMIN_CHEMIN"
 rm -rf "$CIBLE"

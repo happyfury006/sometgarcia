@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import { join } from "node:path";
 import { empreinte, empreinteFichier } from "../../../commun/outils.mjs";
 
-export const CHEMIN = "vamos-7k2q";
+export const CHEMIN = "vamos";
 
 const ROOT = new URL(".", import.meta.url).pathname;
 const lire = (f) => JSON.parse(readFileSync(join(ROOT, "content", f), "utf8"));
