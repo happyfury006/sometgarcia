@@ -28,5 +28,5 @@
     "Suivi de la consommation de l'API (jetons et coût estimé) et accès à distance depuis mon Mac via Tailscale, protégé par un code"
   ],
   "difficulte": "La difficulté principale était la confidentialité : garantir qu'une donnée sensible ne parte jamais vers un service en ligne, même quand un agent ou un outil est appelé au milieu d'une conversation. Les outils et les agents marqués « privés » ne sont jamais proposés à Claude, et en contexte privé, un agent prévu pour Claude bascule automatiquement sur le modèle local.",
-  "image": ""
+  "image": "/images/jarvis.png"
 }
