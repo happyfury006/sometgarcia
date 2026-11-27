@@ -23,9 +23,10 @@
       "titre": "Web and web services",
       "texte": "Designing REST APIs backed by a real database, and the interfaces that use them.",
       "points": [
-        "Django REST Framework APIs on PostgreSQL, permissions by role",
-        "Secure accounts: hashed tokens, rate limiting, sessions",
-        "React, TypeScript and SvelteKit interfaces, GitLab CI continuous deployment"
+        "REST APIs backed by a database: Django REST Framework, Symfony, OpenAPI documentation",
+        "Secure accounts: JWT or hashed tokens, rate limiting, permissions by role",
+        "React, TypeScript, SvelteKit and Angular interfaces, GitLab CI continuous deployment",
+        "NoSQL and performance: MongoDB, Redis cache, Elasticsearch search, k6 load tests"
       ]
     },
     {

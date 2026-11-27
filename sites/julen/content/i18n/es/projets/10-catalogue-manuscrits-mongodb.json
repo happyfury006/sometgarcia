@@ -1,0 +1,19 @@
+{
+  "titre": "Catálogo de manuscritos: MongoDB, Redis y Elasticsearch",
+  "resume": "Aplicación PHP que gestiona un catálogo de unos 200 manuscritos de biblioteca en MongoDB, con una caché Redis cuya mejora medí con pruebas de carga, y un motor de búsqueda Elasticsearch.",
+  "role": "Práctica de bases de datos NoSQL en último curso en el ISIMA, proyecto individual",
+  "contexte": "El catálogo de manuscritos de la biblioteca del Patrimonio de Clermont Auvergne Métropole sirve de base para tres partes: un CRUD sobre MongoDB, una caché Redis con la medición de su efecto y, por último, una búsqueda por palabras clave con Elasticsearch. Todo funciona en Docker: la aplicación, las tres bases de datos y las herramientas de medición.",
+  "contributions": [
+    "CRUD sobre MongoDB: lista paginada con proyección, ficha, alta, modificación y borrado, con tratamiento de identificadores mal formados (404 en lugar de un error 500)",
+    "Caché Redis tipo cache-aside: claves por página y por libro con tiempo de vida, invalidadas en cada alta, modificación o borrado, y cabecera X-Cache para ver si la respuesta viene de la caché",
+    "Pruebas de carga con k6 (hasta 50 usuarios simultáneos) con y sin caché, curvas en InfluxDB y Grafana",
+    "Búsqueda con Elasticsearch: analizador en francés (elisión, acentos, lematización), título con doble peso que el autor, tolerancia a erratas, indexación por lotes con la API bulk",
+    "Búsqueda en dos pasos: Elasticsearch devuelve los identificadores por relevancia, MongoDB carga los libros y la lista se reordena según la relevancia"
+  ],
+  "difficulte": "La caché acelera claramente una petición aislada (de 392 ms a 45 ms en la página 7), pero con 50 usuarios simultáneos el rendimiento solo mejora un 6 % y el p(95) un 24 %. Las mediciones muestran que el cuello de botella no es MongoDB sino el contenedor PHP: volumen compartido lento, plantillas Twig recompiladas en cada petición, conexiones que se reabren. Otro límite que documento: el índice de Elasticsearch no se actualiza automáticamente tras una escritura en MongoDB, lo que plantea la cuestión de la sincronización entre las dos bases de datos.",
+  "graphiques": [
+    {
+      "legende": "Al buscar «evangile» se encuentran los «évangiles»: el analizador ignora los acentos y los plurales."
+    }
+  ]
+}

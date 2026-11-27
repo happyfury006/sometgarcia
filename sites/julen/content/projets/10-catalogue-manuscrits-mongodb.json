@@ -1,0 +1,36 @@
+{
+  "slug": "catalogue-manuscrits-mongodb",
+  "type": "web",
+  "titre": "Catalogue de manuscrits : MongoDB, Redis et Elasticsearch",
+  "resume": "Application PHP qui gère un catalogue d'environ 200 manuscrits de bibliothèque dans MongoDB, avec un cache Redis dont j'ai mesuré le gain par tests de charge, et un moteur de recherche Elasticsearch.",
+  "date": "2026-11",
+  "vedette": true,
+  "stack": [
+    "PHP",
+    "Twig",
+    "MongoDB",
+    "Redis",
+    "Elasticsearch",
+    "k6",
+    "Grafana",
+    "Docker"
+  ],
+  "role": "TP de bases de données NoSQL en dernière année à l'ISIMA, projet individuel",
+  "liens": {},
+  "contexte": "Le catalogue des manuscrits de la bibliothèque du Patrimoine de Clermont Auvergne Métropole sert de support à trois parties : un CRUD sur MongoDB, un cache Redis avec mesure de son effet, puis une recherche par mots-clés avec Elasticsearch. Tout tourne dans Docker : l'application, les trois bases et les outils de mesure.",
+  "contributions": [
+    "CRUD sur MongoDB : liste paginée avec projection, fiche, ajout, modification et suppression, avec gestion des identifiants mal formés (404 plutôt qu'une erreur 500)",
+    "Cache Redis en cache-aside : clés par page et par livre avec durée de vie, invalidées à chaque ajout, modification ou suppression, et en-tête X-Cache pour voir si la réponse vient du cache",
+    "Tests de charge k6 (jusqu'à 50 utilisateurs simultanés) avec et sans cache, courbes dans InfluxDB et Grafana",
+    "Recherche Elasticsearch : analyseur français (élision, accents, racinisation), titre pondéré deux fois plus que l'auteur, tolérance aux fautes de frappe, indexation par lots avec l'API bulk",
+    "Recherche en deux temps : Elasticsearch renvoie les identifiants par pertinence, MongoDB charge les livres, puis la liste est remise dans l'ordre de pertinence"
+  ],
+  "difficulte": "Le cache accélère nettement une requête isolée (de 392 ms à 45 ms pour la page 7), mais sous 50 utilisateurs simultanés le débit ne progresse que de 6 % et le p(95) de 24 %. Les mesures montrent que le goulot n'est pas MongoDB mais le conteneur PHP : volume partagé lent, templates Twig recompilés à chaque requête, connexions rouvertes. Autre limite que je documente : l'index Elasticsearch n'est pas mis à jour automatiquement après une écriture dans MongoDB, ce qui pose la question de la synchronisation entre les deux bases.",
+  "image": "/images/catalogue-manuscrits.png",
+  "graphiques": [
+    {
+      "src": "/images/catalogue-manuscrits-recherche.png",
+      "legende": "La recherche « evangile » trouve les « évangiles » : l'analyseur ignore les accents et les pluriels."
+    }
+  ]
+}

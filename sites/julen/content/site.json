@@ -32,14 +32,17 @@
       "sous": "API, back-end et interfaces",
       "texte": "Concevoir des API REST adossées à une vraie base de données, et les interfaces qui les exploitent.",
       "points": [
-        "API Django REST Framework sur PostgreSQL, permissions par poste",
-        "Comptes sécurisés : jetons hashés, limitation de requêtes, sessions",
-        "Interfaces React, TypeScript et SvelteKit, déploiement continu GitLab CI"
+        "API REST adossées à une base de données : Django REST Framework, Symfony, documentation OpenAPI",
+        "Comptes sécurisés : jetons JWT ou hashés, limitation de requêtes, permissions par poste",
+        "Interfaces React, TypeScript, SvelteKit et Angular, déploiement continu GitLab CI",
+        "Bases NoSQL et performances : MongoDB, cache Redis, recherche Elasticsearch, tests de charge k6"
       ],
       "projets": [
         "refonte-site-bde",
         "boutique-drezzing",
-        "boutique-jeux-video"
+        "boutique-jeux-video",
+        "chatbot-web-services",
+        "catalogue-manuscrits-mongodb"
       ]
     },
     {
@@ -78,13 +81,17 @@
         "MySQL",
         "MariaDB",
         "Cassandra",
-        "MongoDB"
+        "MongoDB",
+        "Redis",
+        "Elasticsearch"
       ]
     },
     {
       "groupe": "Web et services web",
       "items": [
         "Django REST Framework",
+        "Symfony",
+        "Angular",
         "API REST",
         "React",
         "TypeScript",

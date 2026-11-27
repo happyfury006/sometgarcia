@@ -1,0 +1,15 @@
+{
+  "titre": "Chatbot de IA con voz y API REST con Symfony",
+  "resume": "Un chatbot Angular que decide por sí solo si responder, dibujar una imagen o negarse, y después su API Symfony con cuentas JWT, base de datos e historial de conversaciones. Dos prácticas de servicios web en el ISIMA.",
+  "role": "Dos prácticas de servicios web en último curso en el ISIMA, proyecto individual",
+  "contexte": "La primera práctica consiste en llamar a servicios web de IA desde un frontend: un LLM para responder, Whisper para transcribir la voz y un modelo de generación de imágenes. La segunda construye la API REST que toma el relevo: el navegador solo habla con ella, y es ella quien llama a las IA, guarda los mensajes y protege los datos de cada usuario.",
+  "contributions": [
+    "Chatbot Angular con entrada por teclado o por voz (grabación del micrófono enviada a Whisper, respuestas leídas en voz alta) y generación de imágenes",
+    "Enrutado por el LLM: una primera llamada devuelve en JSON la acción que hay que hacer (responder, dibujar, negarse) y redacta un prompt de imagen detallado; prompt enriquecido con ejemplos y respuesta analizada de forma tolerante",
+    "Proxy de desarrollo que añade las claves de API en el lado del servidor y esquiva la ausencia de cabeceras CORS del generador de imágenes",
+    "API Symfony: CRUD de autores y libros vinculados (relación ManyToOne, validación con formularios, códigos 201, 204, 404, 409 y 422, grupos de serialización contra los bucles), documentada con OpenAPI",
+    "API del chatbot: mensajes guardados en base de datos, contexto de los últimos 20 intercambios, imágenes almacenadas en disco, autenticación JWT y aislamiento de los datos por usuario (404 en lugar de 403)",
+    "Front conectado a la API: pantalla de inicio de sesión, historial recargado de una sesión a otra, borrado de la conversación"
+  ],
+  "difficulte": "Pasar de las llamadas directas a las IA a una API exigía trasladar toda la lógica al servidor sin romper el comportamiento del chatbot. El enrutado por el LLM es la parte frágil: sin ejemplos en el prompt, «hazme un coche rojo» acababa a veces en una respuesta de texto. También tuve que gestionar la lentitud de la generación de imágenes (plazos de PHP y HTTP ampliados), dejar de guardar las imágenes en base64 en MariaDB y lograr que una caída de la IA registre un mensaje de error en lugar de un error 500."
+}

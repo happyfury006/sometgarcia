@@ -23,9 +23,10 @@
       "titre": "Web y servicios web",
       "texte": "Diseñar APIs REST apoyadas en una base de datos real, y las interfaces que las utilizan.",
       "points": [
-        "APIs con Django REST Framework sobre PostgreSQL, permisos según el cargo",
-        "Cuentas seguras: tokens con hash, limitación de peticiones, sesiones",
-        "Interfaces con React, TypeScript y SvelteKit, despliegue continuo con GitLab CI"
+        "APIs REST apoyadas en una base de datos: Django REST Framework, Symfony, documentación OpenAPI",
+        "Cuentas seguras: tokens JWT o con hash, limitación de peticiones, permisos según el cargo",
+        "Interfaces con React, TypeScript, SvelteKit y Angular, despliegue continuo con GitLab CI",
+        "NoSQL y rendimiento: MongoDB, caché Redis, búsqueda con Elasticsearch, pruebas de carga con k6"
       ]
     },
     {

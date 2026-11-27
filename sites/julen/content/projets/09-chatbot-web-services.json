@@ -1,0 +1,31 @@
+{
+  "slug": "chatbot-web-services",
+  "type": "web",
+  "titre": "Chatbot IA vocal et API REST Symfony",
+  "resume": "Un chatbot Angular qui choisit seul entre répondre, dessiner une image ou refuser, puis son API Symfony avec comptes JWT, base de données et historique des conversations. Deux TP de web services à l'ISIMA.",
+  "date": "2026-11",
+  "vedette": true,
+  "stack": [
+    "Angular",
+    "TypeScript",
+    "Symfony 6.4",
+    "PHP",
+    "MariaDB",
+    "Doctrine",
+    "JWT",
+    "OpenAPI",
+    "Docker"
+  ],
+  "role": "Deux TP de web services en dernière année à l'ISIMA, projet individuel",
+  "liens": {},
+  "contexte": "Le premier TP consiste à appeler des web services d'IA depuis un frontend : un LLM pour répondre, Whisper pour transcrire la voix et un modèle de génération d'image. Le second TP construit l'API REST qui prend le relais : le navigateur ne parle plus qu'à elle, et c'est elle qui appelle les IA, enregistre les messages et protège les données de chaque utilisateur.",
+  "contributions": [
+    "Chatbot Angular avec saisie au clavier ou à la voix (enregistrement du micro envoyé à Whisper, réponses lues à voix haute) et génération d'image",
+    "Routage par le LLM : un premier appel renvoie en JSON l'action à faire (répondre, dessiner, refuser) et rédige un prompt d'image détaillé ; prompt enrichi d'exemples et réponse analysée de façon tolérante",
+    "Proxy de développement qui ajoute les clés d'API côté serveur et contourne l'absence d'en-têtes CORS du générateur d'image",
+    "API Symfony : CRUD des auteurs et des livres liés (relation ManyToOne, validation par formulaires, codes 201, 204, 404, 409 et 422, groupes de sérialisation contre les boucles), documentée en OpenAPI",
+    "API de chatbot : messages enregistrés en base, contexte des 20 derniers échanges, images stockées sur disque, authentification JWT et isolation des données par utilisateur (404 plutôt que 403)",
+    "Front branché sur l'API : écran de connexion, historique rechargé d'une session à l'autre, effacement de la conversation"
+  ],
+  "difficulte": "Passer des appels directs aux IA à une API demandait de déplacer toute la logique côté serveur sans casser le comportement du chatbot. Le routage par le LLM est la partie fragile : sans exemples dans le prompt, « fais-moi une voiture rouge » partait parfois en réponse texte. J'ai aussi dû gérer les lenteurs de la génération d'image (délais PHP et HTTP allongés), ne plus stocker les images en base64 dans MariaDB, et faire en sorte qu'une panne de l'IA enregistre un message d'erreur au lieu d'une erreur 500."
+}
