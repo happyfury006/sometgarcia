@@ -121,7 +121,7 @@ ${alternates}
   <nav aria-label="${esc(t("navPrincipale"))}">
     ${nav("/", t("nav.accueil"))}
     ${nav("/projets/", t("nav.missions"))}
-    <a href="/associatif/" hreflang="fr">${t("nav.associatif")}</a>
+    <a href="/associatif/${lang === "fr" ? "" : `${lang}/`}">${t("nav.associatif")}</a>
     <a href="${adresse("/")}#contact">${t("nav.contact")}</a>
   </nav>
   <div class="langues-choix" role="group" aria-label="${esc(ui.langue)}">${selecteur}</div>

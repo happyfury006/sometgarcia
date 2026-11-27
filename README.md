@@ -46,7 +46,7 @@ Le portfolio existe en français (à la racine), en anglais (`/en/`) et en espag
 | `content/i18n/<langue>/site.json` | Seulement les textes traduits de `site.json` (titre, accroche, présentation, domaines, groupes de compétences, langues) |
 | `content/i18n/<langue>/projets/<même nom que le fichier français>.json` | Seulement les textes traduits du projet (titre, résumé, rôle, contexte, contributions...) |
 
-Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'une fois, dans les fichiers français. Un projet sans traduction s'affiche en français et le build le signale. Pour ajouter une langue : un dossier `content/i18n/<langue>/` et la langue dans `LANGUES` de `sites/julen/build.mjs`. Les pages `/associatif/`, `/jeux/` et `/demos/` sont publiées à part et restent en français.
+Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'une fois, dans les fichiers français. Un projet sans traduction s'affiche en français et le build le signale. Pour ajouter une langue : un dossier `content/i18n/<langue>/` et la langue dans `LANGUES` de `sites/julen/build.mjs`. Les pages `/jeux/` et `/demos/` sont publiées à part et restent en français. Le site associatif (dépôt `happyfury006/site`) a ses propres traductions : `/associatif/`, `/associatif/en/` et `/associatif/es/`, et le menu du portfolio mène à celle de la langue en cours.
 
 ## Site de Maitane
 
