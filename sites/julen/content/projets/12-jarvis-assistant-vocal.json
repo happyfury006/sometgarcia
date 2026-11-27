@@ -1,0 +1,32 @@
+{
+  "slug": "jarvis-assistant-vocal",
+  "type": "logiciel",
+  "titre": "Jarvis : un assistant vocal personnel à deux cerveaux",
+  "resume": "Un assistant vocal qui tourne sur mon PC : Claude pour le quotidien, un modèle local (Ollama) pour tout ce qui est sensible, avec 22 agents spécialisés, des outils Python et une interface web en 3D.",
+  "date": "2026-11",
+  "vedette": true,
+  "stack": [
+    "Python",
+    "FastAPI",
+    "WebSocket",
+    "API Claude",
+    "Ollama",
+    "faster-whisper",
+    "Piper",
+    "three.js"
+  ],
+  "role": "Projet personnel",
+  "liens": {},
+  "contexte": "Je voulais un assistant qui m'aide vraiment au quotidien (agenda, candidatures de stage, révisions, mails) sans envoyer mes données personnelles à un service en ligne. Jarvis répartit donc le travail entre deux cerveaux : Claude, via l'API d'Anthropic, pour les tâches courantes et la recherche web, et un modèle qui tourne sur ma machine avec Ollama pour tout ce qui est sensible.",
+  "contributions": [
+    "Routage entre les deux cerveaux : selon le mode choisi, un préfixe (privé:, claude:) ou des mots sensibles détectés ; ce qui a été traité en local n'est jamais renvoyé à Claude",
+    "Système de plugins rechargeables sans redémarrer : outils Python déclarés par un décorateur, agents et skills décrits en Markdown",
+    "22 agents spécialisés (organisation, stages, courrier, tuteur, dev…) et 34 skills chargés à la demande",
+    "Voix entièrement locale : reconnaissance vocale avec faster-whisper (sur GPU si possible) et synthèse avec Piper",
+    "Serveur FastAPI avec réponses en streaming par WebSocket, et interface web qui affiche le « cerveau » de Jarvis en graphe 3D (three.js)",
+    "Connexion à Google Agenda et Gmail en OAuth : les actions qui engagent (agenda, brouillons) attendent toujours ma validation, et Jarvis n'envoie jamais de mail lui-même",
+    "Suivi de la consommation de l'API (jetons et coût estimé) et accès à distance depuis mon Mac via Tailscale, protégé par un code"
+  ],
+  "difficulte": "La difficulté principale était la confidentialité : garantir qu'une donnée sensible ne parte jamais vers un service en ligne, même quand un agent ou un outil est appelé au milieu d'une conversation. Les outils et les agents marqués « privés » ne sont jamais proposés à Claude, et en contexte privé, un agent prévu pour Claude bascule automatiquement sur le modèle local.",
+  "image": ""
+}

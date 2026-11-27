@@ -56,7 +56,7 @@ Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre 
 - **Verbes** : conjugaison au choix (verbes et temps), les 32 tableaux complets, les familles d'irréguliers, les formes irrégulières (participes, gérondifs, impératifs, passés simples, futurs) et le sens des listes de verbes.
 - **Grammaire** : les exercices des séances avec leur correction, et la règle à portée de main (bouton « ? »).
 - **Lire et écouter** : les textes des séances avec leurs questions Vrai / Faux, et les dictées lues par le téléphone, corrigées mot à mot.
-- Révision espacée (un mot réussi revient le lendemain, puis quelques jours plus tard…), voix espagnole du téléphone, touches á é í ó ú ñ. La progression reste dans le navigateur de l'élève.
+- Révision espacée (un mot réussi revient le lendemain, puis quelques jours plus tard…), voix espagnole du téléphone, touches á é í ó ú ñ. La progression reste dans le navigateur de l'élève ; au premier lancement, elle donne son prénom et l'appli la prévient que ses réponses et ses scores sont envoyés à son professeur (`enregistrer.php`, consultable dans le panneau d'administration).
 
 | Fichier | Ce qu'il contient |
 |---|---|
@@ -72,6 +72,40 @@ node scripts/extraire-espagnol.mjs "/mnt/c/Users/julen/dev/cours/cours espagnol"
 ```
 
 Une nouvelle séance s'ajoute à la main dans `exercices.json` (une série = un exercice : `trou`, `choix`, `ordre`, `erreur` ou `syllabe`) ou dans `textes.json`.
+
+## Panneau d'administration
+
+Un panneau PHP, publié avec le portfolio à une **adresse secrète**, pour :
+
+- voir les résultats de l'élève sur ¡Vamos! : jours d'entraînement, réussite par rubrique, questions les plus ratées avec sa dernière réponse fausse, exercices terminés, ce qu'elle a écrit en dictée ;
+- consulter le journal : connexions, tentatives refusées, blocages, modifications ;
+- modifier le contenu du portfolio (les fichiers JSON de `sites/julen/content/` et les exercices de ¡Vamos!) : chaque enregistrement crée un commit sur GitHub, puis le site se redéploie. Pense à faire `git pull` avant de modifier ces fichiers sur ton ordinateur.
+
+### Mise en route (une seule fois)
+
+1. Sur ton ordinateur : `node scripts/admin-identifiants.mjs`. Il demande un identifiant et un mot de passe (16 caractères minimum, il ne s'affiche pas) et affiche les secrets à créer.
+2. Dans GitHub (Settings → Secrets and variables → Actions), crée `ADMIN_CHEMIN`, `ADMIN_UTILISATEUR`, `ADMIN_EMPREINTE` et `ADMIN_TOTP` avec les valeurs affichées.
+3. Ajoute la clé `ADMIN_TOTP` dans une appli d'authentification (Google Authenticator, 2FAS, Bitwarden…) : elle donne le code à 6 chiffres demandé à chaque connexion.
+4. Pour modifier le portfolio depuis le panneau : crée un jeton *fine-grained* (GitHub → Settings → Developer settings → Fine-grained tokens), limité au dépôt `sometgarcia`, avec les permissions **Contents : Read and write** et **Actions : Read-only**, puis enregistre-le dans le secret `ADMIN_GITHUB_JETON`.
+5. Pousse sur `main` : le panneau est publié à `https://julen.sometgarcia.fr/<ADMIN_CHEMIN>/`.
+
+### Sécurité
+
+- **L'adresse n'est pas dans le dépôt** (il est public) : elle vient du secret `ADMIN_CHEMIN`. Aucun lien n'y mène, elle n'est pas dans le sitemap, et ses pages demandent à ne pas être indexées.
+- **Aucun identifiant n'est récupérable** : ni le dépôt ni le serveur ne contiennent le mot de passe, seulement son empreinte (PBKDF2-SHA256, 600 000 itérations, sel aléatoire). La configuration (`_config.php`) et les bibliothèques (`_*.php`) ne sont jamais servies par Apache : seul `index.php` s'exécute.
+- **Double authentification** : identifiant, mot de passe et code à 6 chiffres (TOTP), vérifiés ensemble, avec un message d'erreur qui ne dit jamais lequel est faux. Un code ne sert qu'une fois.
+- **Anti-force brute** : 5 échecs depuis une même adresse en 15 minutes, ou 20 en tout, bloquent les connexions pendant 15 minutes.
+- **Session** : cookie `__Host-` (HTTPS seulement, `HttpOnly`, `SameSite=Strict`), identifiant renouvelé à la connexion, déconnexion après 30 minutes d'inactivité et au plus tard après 8 heures. Les sessions sont rangées dans `_prive/`, pas dans le dossier temporaire partagé de l'hébergement.
+- **Formulaires** : jeton CSRF sur chaque action. **Pages** : politique de sécurité stricte (aucun script en ligne, aucune ressource extérieure), pas de cache, pas d'affichage dans un cadre.
+
+Les données (résultats de ¡Vamos!, journal, sessions) sont dans une base SQLite, dans `_prive/` à la racine du site julen. Ce dossier est interdit au web et exclu du miroir de déploiement : il n'est jamais effacé par un déploiement.
+
+| Fichier | Rôle |
+|---|---|
+| `sites/julen/admin/` | Le panneau (`index.php` et ses bibliothèques `_noyau.php`, `_github.php`) |
+| `commun/donnees.php` | La base partagée avec `enregistrer.php` de ¡Vamos! |
+| `scripts/admin.sh` | Publication au déploiement, à partir des secrets `ADMIN_*` |
+| `scripts/admin-identifiants.mjs` | Génère l'empreinte du mot de passe, la clé TOTP et l'adresse |
 
 ## Site de Maitane
 

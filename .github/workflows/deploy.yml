@@ -49,6 +49,17 @@ jobs:
           DEMO_DB_BASE: ${{ secrets.DEMO_DB_BASE }}
         run: bash scripts/demo-php.sh
 
+      # Panneau d'administration : adresse et identifiants dans les secrets ADMIN_* (le dépôt est
+      # public) ; ignoré tant que ADMIN_CHEMIN n'est pas renseigné. Voir le README.
+      - name: Publier le panneau admin
+        env:
+          ADMIN_CHEMIN: ${{ secrets.ADMIN_CHEMIN }}
+          ADMIN_UTILISATEUR: ${{ secrets.ADMIN_UTILISATEUR }}
+          ADMIN_EMPREINTE: ${{ secrets.ADMIN_EMPREINTE }}
+          ADMIN_TOTP: ${{ secrets.ADMIN_TOTP }}
+          ADMIN_GITHUB_JETON: ${{ secrets.ADMIN_GITHUB_JETON }}
+        run: bash scripts/admin.sh
+
       - name: Vérifier les dossiers cibles
         # Garde-fou : le miroir supprime les fichiers distants absents de dist/<site>/.
         # Un mauvais dossier (racine de l'hébergement, dossier d'un autre site…) l'effacerait.
@@ -92,9 +103,11 @@ jobs:
         run: |
           HOTE="${HOTE// /}"; HOTE="${HOTE#sftp://}"; HOTE="${HOTE#ftp://}"; HOTE="${HOTE#*@}"; HOTE="${HOTE%%[:/]*}"
           miroirs=""
-          ajouter() { [ -n "$2" ] && miroirs="$miroirs mirror --reverse --delete --verbose --parallel=4 dist/$1/ \"$2\";"; }
+          # $3 : options en plus. Pour julen, _prive/ (résultats de ¡Vamos!, journal, sessions du
+          # panneau admin) n'existe que sur le serveur : exclu du miroir, il n'est jamais effacé.
+          ajouter() { [ -n "$2" ] && miroirs="$miroirs mirror --reverse --delete --verbose --parallel=4 ${3:-} dist/$1/ \"$2\";"; }
           ajouter racine "$RACINE"
-          ajouter julen "$JULEN"
+          ajouter julen "$JULEN" "--exclude ^_prive/"
           ajouter maitane "$MAITANE"
           lftp -c "
             set sftp:auto-confirm yes;

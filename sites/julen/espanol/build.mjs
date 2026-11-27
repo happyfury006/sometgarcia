@@ -15,6 +15,8 @@ export default function construireEspanol(DIST) {
   const cible = join(DIST, CHEMIN);
   mkdirSync(cible, { recursive: true });
   cpSync(join(ROOT, "app"), cible, { recursive: true });
+  // la base partagée avec le panneau d'administration (servie nulle part : voir .htaccess)
+  cpSync(join(ROOT, "../../../commun/donnees.php"), join(cible, "_donnees.php"));
 
   // Toutes les données dans un seul fichier, chargé au démarrage
   const donnees = JSON.stringify({
@@ -37,6 +39,10 @@ export default function construireEspanol(DIST) {
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+# Seul enregistrer.php s'exécute : la bibliothèque _donnees.php n'est pas accessible
+<FilesMatch "^_">
+  Require all denied
+</FilesMatch>
 AddType application/manifest+json .webmanifest
 AddType application/json .json
 <IfModule mod_expires.c>

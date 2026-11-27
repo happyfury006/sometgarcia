@@ -1,0 +1,16 @@
+{
+  "titre": "Jarvis: un asistente de voz personal con dos cerebros",
+  "resume": "Un asistente de voz que funciona en mi PC: Claude para el día a día y un modelo local (Ollama) para todo lo sensible, con 22 agentes especializados, herramientas en Python y una interfaz web en 3D.",
+  "role": "Proyecto personal",
+  "contexte": "Quería un asistente que me ayudara de verdad en el día a día (agenda, candidaturas de prácticas, estudio, correos) sin enviar mis datos personales a un servicio en línea. Por eso Jarvis reparte el trabajo entre dos cerebros: Claude, a través de la API de Anthropic, para las tareas habituales y la búsqueda web, y un modelo que funciona en mi máquina con Ollama para todo lo sensible.",
+  "contributions": [
+    "Enrutado entre los dos cerebros: según el modo elegido, un prefijo (privé:, claude:) o palabras sensibles detectadas; lo que se ha tratado en local nunca se reenvía a Claude",
+    "Sistema de plugins que se recargan sin reiniciar: herramientas en Python declaradas con un decorador, agentes y skills descritos en Markdown",
+    "22 agentes especializados (organización, prácticas, correo, tutor, desarrollo…) y 34 skills que se cargan cuando hacen falta",
+    "Voz totalmente local: reconocimiento de voz con faster-whisper (en GPU si es posible) y síntesis con Piper",
+    "Servidor FastAPI con respuestas en streaming por WebSocket, e interfaz web que muestra el «cerebro» de Jarvis como un grafo 3D (three.js)",
+    "Conexión con Google Calendar y Gmail mediante OAuth: las acciones que comprometen (agenda, borradores) siempre esperan mi validación, y Jarvis nunca envía un correo por sí solo",
+    "Seguimiento del consumo de la API (tokens y coste estimado) y acceso remoto desde mi Mac mediante Tailscale, protegido por un código"
+  ],
+  "difficulte": "La principal dificultad era la confidencialidad: garantizar que un dato sensible nunca salga hacia un servicio en línea, incluso cuando se llama a un agente o a una herramienta en mitad de una conversación. Las herramientas y los agentes marcados como «privados» nunca se ofrecen a Claude y, en un contexto privado, un agente previsto para Claude pasa automáticamente al modelo local."
+}

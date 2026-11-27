@@ -1,0 +1,16 @@
+{
+  "titre": "Jarvis: a personal voice assistant with two brains",
+  "resume": "A voice assistant running on my PC: Claude for everyday tasks, a local model (Ollama) for anything sensitive, with 22 specialised agents, Python tools and a 3D web interface.",
+  "role": "Personal project",
+  "contexte": "I wanted an assistant that genuinely helps me day to day (calendar, internship applications, revision, emails) without sending my personal data to an online service. Jarvis therefore splits the work between two brains: Claude, through Anthropic's API, for everyday tasks and web search, and a model running on my machine with Ollama for anything sensitive.",
+  "contributions": [
+    "Routing between the two brains: based on the selected mode, a prefix (privé:, claude:) or detected sensitive words; anything handled locally is never sent back to Claude",
+    "Plugin system reloadable without restarting: Python tools declared with a decorator, agents and skills described in Markdown",
+    "22 specialised agents (planning, internships, mail, tutor, dev…) and 34 skills loaded on demand",
+    "Fully local voice: speech recognition with faster-whisper (on GPU when available) and synthesis with Piper",
+    "FastAPI server with responses streamed over WebSocket, and a web interface that shows Jarvis's “brain” as a 3D graph (three.js)",
+    "Google Calendar and Gmail connection via OAuth: committing actions (calendar, drafts) always wait for my approval, and Jarvis never sends an email itself",
+    "API usage tracking (tokens and estimated cost) and remote access from my Mac via Tailscale, protected by a code"
+  ],
+  "difficulte": "The main challenge was privacy: making sure sensitive data never leaves for an online service, even when an agent or tool is called in the middle of a conversation. Tools and agents marked “private” are never offered to Claude, and in a private context, an agent meant for Claude automatically switches to the local model."
+}

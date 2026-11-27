@@ -1,0 +1,20 @@
+{
+  "titre": "¡Vamos!: una app para aprender español",
+  "resume": "Una app web para el móvil, al estilo de Quizlet, creada para una alumna a la que doy clases de español: vocabulario, conjugación, gramática, lectura y dictado, generados a partir de mis propias clases, con seguimiento de sus resultados.",
+  "role": "Proyecto personal, para mis clases particulares de español",
+  "contexte": "Doy clases de español a una alumna de último curso de bachillerato profesional. Entre dos sesiones, necesitaba practicar en su móvil exactamente lo que vemos en clase. ¡Vamos! retoma mis fichas y mis ejercicios, escritos en LaTeX, y los convierte en juegos. Por mi parte, veo lo que ha entendido y lo que hay que repasar.",
+  "contributions": [
+    "Extracción automática del vocabulario (648 palabras) y de las 32 tablas de conjugación a partir de mis clases en LaTeX, con un script de Node.js",
+    "Cinco formas de aprender una ficha: tarjetas que se giran, modo «Aprender» (test y después escritura, hasta saberlo todo), escritura, juego de parejas cronometrado y examen sobre 20",
+    "Repetición espaciada (cajas de Leitner): una palabra acertada vuelve al día siguiente y después con unos días de separación",
+    "Corrección tolerante pero exigente: las tildes cuentan (trabajo ≠ trabajó), se aceptan los dos géneros y las variantes",
+    "Dictados leídos por la síntesis de voz del móvil y corregidos palabra por palabra, con un alineamiento de tipo subsecuencia común más larga",
+    "Seguimiento de resultados: las respuestas se envían por lotes a un pequeño servidor PHP y SQLite, incluso tras un corte de red, y las consulto en un panel de administración protegido por contraseña y doble autenticación"
+  ],
+  "difficulte": "Lo más delicado fue corregir las respuestas escritas: había que aceptar «soltera» para soltero/a o «l'épouse» para «la femme, l'épouse», y rechazar a la vez una tilde olvidada, que cambia el tiempo del verbo. Para el dictado, también había que encontrar qué palabra escrita corresponde a cada palabra esperada cuando la alumna se salta o añade alguna: un alineamiento palabra por palabra distingue tildes, ortografía y palabras olvidadas.",
+  "graphiques": [
+    {
+      "legende": "El juego de parejas cronometrado, «encuentra el error» y el recordatorio de la regla durante un ejercicio."
+    }
+  ]
+}

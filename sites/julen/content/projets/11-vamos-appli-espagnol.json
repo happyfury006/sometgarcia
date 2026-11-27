@@ -1,0 +1,35 @@
+{
+  "slug": "vamos-appli-espagnol",
+  "type": "web",
+  "titre": "¡Vamos! : une appli pour apprendre l'espagnol",
+  "resume": "Une appli web pour téléphone, dans l'esprit de Quizlet, créée pour une élève à qui je donne des cours d'espagnol : vocabulaire, conjugaison, grammaire, lecture et dictée, construits à partir de mes propres cours, avec le suivi de ses résultats.",
+  "date": "2026-11",
+  "vedette": true,
+  "stack": [
+    "JavaScript",
+    "HTML / CSS",
+    "Node.js",
+    "PHP",
+    "SQLite",
+    "Web Speech API"
+  ],
+  "role": "Projet personnel, pour mes cours particuliers d'espagnol",
+  "liens": {},
+  "contexte": "Je donne des cours d'espagnol à une élève de terminale bac pro. Entre deux séances, elle avait besoin de s'entraîner sur son téléphone avec exactement ce que nous voyons en cours. ¡Vamos! reprend mes fiches et mes exercices, écrits en LaTeX, et les transforme en jeux. De mon côté, je vois ce qu'elle a compris et ce qu'il faut revoir.",
+  "contributions": [
+    "Extraction automatique du vocabulaire (648 mots) et des 32 tableaux de conjugaison depuis mes cours LaTeX, avec un script Node.js",
+    "Cinq façons d'apprendre une fiche : cartes à retourner, mode « Apprendre » (quiz puis écriture, jusqu'à tout savoir), écriture, association chronométrée et test sur 20",
+    "Répétition espacée (boîtes de Leitner) : un mot réussi revient le lendemain, puis à quelques jours d'écart",
+    "Correction tolérante mais exigeante : les accents comptent (trabajo ≠ trabajó), les deux genres et les variantes sont acceptés",
+    "Dictées lues par la synthèse vocale du téléphone et corrigées mot à mot, grâce à un alignement de type plus longue sous-suite commune",
+    "Suivi des résultats : les réponses partent par lots vers un petit serveur PHP et SQLite, même après une coupure de réseau, et je les consulte dans un panneau d'administration protégé par mot de passe et double authentification"
+  ],
+  "difficulte": "Le plus délicat a été la correction des réponses tapées : il fallait accepter « soltera » pour soltero/a ou « l'épouse » pour « la femme, l'épouse », tout en refusant un accent oublié, qui change le temps du verbe. Pour la dictée, il fallait aussi retrouver quel mot écrit correspond à quel mot attendu quand l'élève en oublie ou en ajoute : un alignement mot à mot distingue les accents, l'orthographe et les mots oubliés.",
+  "image": "/images/vamos.png",
+  "graphiques": [
+    {
+      "src": "/images/vamos-jeux.png",
+      "legende": "Le jeu d'association chronométré, « trouve l'erreur » et le rappel de la règle pendant un exercice."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Panneau d'administration : seul index.php s'exécute, rien n'est indexé ni mis en cache,
+# et la page ne peut charger que ses propres fichiers.
+Options -Indexes
+DirectoryIndex index.php
+
+# Les bibliothèques (_noyau.php, _github.php, _donnees.php) et la configuration (_config.php)
+# ne sont jamais servies, ni les fichiers cachés
+<FilesMatch "^[_.]">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Cache-Control "no-store, max-age=0"
+  Header always set Referrer-Policy "no-referrer"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>

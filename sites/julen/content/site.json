@@ -42,7 +42,8 @@
         "boutique-drezzing",
         "boutique-jeux-video",
         "chatbot-web-services",
-        "catalogue-manuscrits-mongodb"
+        "catalogue-manuscrits-mongodb",
+        "vamos-appli-espagnol"
       ]
     },
     {
@@ -56,6 +57,7 @@
         "IA de jeu : minimax alpha-bêta et Monte-Carlo (MCTS), validées par des centaines de parties simulées"
       ],
       "projets": [
+        "jarvis-assistant-vocal",
         "simulation-star-wars",
         "quantik",
         "catane-jeu-de-cartes"

@@ -119,6 +119,47 @@
   const acquis = (ids) => ids.filter((id) => (etat.cartes[id]?.b || 0) >= ACQUIS).length;
 
   // =====================================================================
+  // Envoi des résultats au professeur
+  // =====================================================================
+  // Chaque réponse et chaque fin d'exercice est mise en file d'attente dans le navigateur,
+  // puis envoyée par petits lots à enregistrer.php. Sans réseau, rien n'est perdu : la file
+  // repart à la prochaine connexion. Rien n'est envoyé tant que l'élève n'a pas donné son prénom.
+  const CLE_FILE = "vamos-envoi";
+  let fileEnvoi = (() => { try { return JSON.parse(localStorage.getItem(CLE_FILE) || "[]"); } catch { return []; } })();
+  let minuteurEnvoi = null, envoiEnCours = false;
+  const coupe = (x, n = 200) => (x == null ? "" : String(x).slice(0, n));
+  function journaliser(ev) {
+    if (!etat.eleve) return;
+    fileEnvoi.push({ ...ev, t: Date.now() });
+    if (fileEnvoi.length > 2000) fileEnvoi = fileEnvoi.slice(-2000);
+    try { localStorage.setItem(CLE_FILE, JSON.stringify(fileEnvoi)); } catch { /* plein */ }
+    clearTimeout(minuteurEnvoi);
+    minuteurEnvoi = setTimeout(envoyer, ev.k === "f" ? 500 : 8000);
+  }
+  async function envoyer() {
+    if (envoiEnCours || !fileEnvoi.length || !etat.eleve || navigator.onLine === false) return;
+    envoiEnCours = true;
+    const lot = fileEnvoi.slice(0, 100);
+    try {
+      const r = await fetch("enregistrer.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eleve: etat.eleve, appareil: etat.appareil, evenements: lot }),
+        keepalive: true,
+        credentials: "omit",
+      });
+      // 200 : enregistré ; 400 : lot refusé (on ne le renvoie pas en boucle) ; le reste : on réessaiera
+      if (r.ok || r.status === 400) {
+        fileEnvoi = fileEnvoi.slice(lot.length);
+        try { localStorage.setItem(CLE_FILE, JSON.stringify(fileEnvoi)); } catch { /* plein */ }
+        if (fileEnvoi.length) { clearTimeout(minuteurEnvoi); minuteurEnvoi = setTimeout(envoyer, 1500); }
+      }
+    } catch { /* hors ligne : on réessaiera */ } finally { envoiEnCours = false; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyer(); });
+  window.addEventListener("online", () => envoyer());
+
+  // =====================================================================
   // Voix (synthèse vocale du téléphone, en espagnol)
   // =====================================================================
   const voix = { ok: "speechSynthesis" in window, choisie: null };
@@ -350,7 +391,9 @@
       </div>
       <h2 class="section-titre">Réglages</h2>
       ${voix.ok ? `<div class="puces"><button class="puce" type="button" data-auto aria-pressed="${reglage("auto", true)}">🔊 Lire les mots automatiquement</button></div>` : ""}
-      <p class="note">Ta progression reste sur ce téléphone.</p>`);
+      <div class="puces espace"><button class="puce" type="button" data-action="prenom">✏️ Changer de prénom (${esc(etat.eleve || "")})</button></div>
+      <p class="note">Ta progression est gardée sur ce téléphone. Tes réponses et tes scores sont aussi envoyés à ton professeur, pour qu'il voie ce qu'on doit revoir en cours.</p>`);
+    $app.querySelector('[data-action="prenom"]')?.addEventListener("click", () => accueillir(true));
     $app.querySelector("[data-auto]")?.addEventListener("click", (e) => { regler("auto", !reglage("auto", true)); e.currentTarget.setAttribute("aria-pressed", reglage("auto", true)); });
   });
   const tuile = (href, icone, couleur, titre, sous, extra = "") => `
@@ -461,6 +504,7 @@
     const repondre = (savais) => {
       const c = liste[i];
       noter(c.id, savais);
+      journaliser({ k: "r", m: "mots", c: coupe($titre.textContent), id: c.id, q: coupe(esFr ? c.es : c.fr), s: savais ? "je savais" : "à revoir", j: savais ? 1 : 0 });
       if (!savais) ratees.push(c);
       const carte = $app.querySelector(".carte");
       carte.classList.add(savais ? "glisse-droite" : "glisse-gauche");
@@ -469,6 +513,7 @@
     };
     const finCartes = () => {
       const n = liste.length - ratees.length;
+      journaliser({ k: "f", m: "mots", c: coupe($titre.textContent), n, total: liste.length });
       $app.innerHTML = resultat(ratees.length ? "💪" : "🎉", ratees.length ? "Bien joué !" : "Parfait !", `${n} / ${liste.length}`,
         ratees.length ? `${pluriel(ratees.length, "carte")} à revoir.` : "Tu connaissais toutes les cartes.",
         ratees.map((c) => [c.es, c.fr]),
@@ -577,6 +622,7 @@
         if (++trouvees === paires.length) {
           clearInterval(minuteur);
           const temps = Math.round((performance.now() - debut) / 100) / 10;
+          journaliser({ k: "f", m: "mots", c: coupe(`Associer · ${p.titre}`), n: paires.length - Math.min(erreurs, paires.length), total: paires.length, x: temps });
           const cle = `associer:${p.id}`;
           const record = etat.scores[cle];
           if (!record || temps < record) { etat.scores[cle] = temps; sauver(); }
@@ -608,12 +654,16 @@
   // Lance une suite de questions. options.fin(bilan) renvoie le HTML de fin (ou { html, apres }).
   function lancer(source, options = {}) {
     const bilan = { justes: 0, total: 0, erreurs: [] };
+    // ce qui est envoyé au professeur : la rubrique (mots, verbes…) et le titre de l'exercice
+    const rubrique = options.module || location.hash.split("/")[1] || "accueil";
+    const cible = options.cible || $titre.textContent;
     let q = null, repondu = false;
 
     const suivante = () => {
       q = source.suivant();
       repondu = false;
       if (!q) {
+        journaliser({ k: "f", m: rubrique, c: coupe(cible), n: bilan.justes, total: bilan.total });
         const fin = options.fin(bilan);
         $app.innerHTML = typeof fin === "string" ? fin : fin.html;
         appliquerLargeurs($app);
@@ -674,6 +724,11 @@
       if (juste) bilan.justes++; else bilan.erreurs.push(q);
       noter(q.id, juste);
       source.resultat(q, juste);
+      journaliser({
+        k: "r", m: rubrique, c: coupe(cible), id: coupe(q.cle || q.id, 120),
+        q: coupe(`${(q.question || "").replace("___", "…")}${q.sous ? ` · ${q.sous}` : ""}${q.indice && q.phrase ? ` ${q.indice}` : ""}${q.etiquette && q.type === "saisie" && !q.phrase ? ` (${q.etiquette})` : ""}`),
+        s: coupe(q.saisie, 120), j: juste ? 1 : 0,
+      });
       const zone = $app.querySelector(".zone-retour");
       const classe = details.classe || (juste ? "juste" : "faux");
       const titres = { juste: ["Bravo !", "¡Muy bien!", "Exact !", "¡Perfecto!", "Bien vu !"], faux: ["Pas tout à fait…", "Raté, mais ça viendra.", "Presque, on y retourne."] };
@@ -696,6 +751,7 @@
         // l'élève estime sa réponse juste (synonyme, faute de frappe) : on la compte
         bilan.justes++;
         bilan.erreurs.pop();
+        journaliser({ k: "a", m: rubrique, c: coupe(cible), id: coupe(q.cle || q.id, 120) });
         noter(q.id, true);
         source.resultat(q, true);
         suivante();
@@ -708,6 +764,7 @@
         $app.querySelectorAll(".option").forEach((b) => b.addEventListener("click", () => {
           if (repondu) return;
           const choisi = q.options[b.dataset.k];
+          q.saisie = choisi;
           const bonnes = q.accepte || [q.reponse];
           const juste = bonnes.includes(choisi);
           $app.querySelectorAll(".option").forEach((o) => {
@@ -730,6 +787,7 @@
         }));
         const valider = (saisie) => {
           if (repondu) return;
+          q.saisie = saisie == null ? "(je ne sais pas)" : saisie;
           input.readOnly = true;
           form.querySelector(".boutons").hidden = true;
           form.querySelector(".accents")?.setAttribute("hidden", "");
@@ -754,6 +812,7 @@
         verif.addEventListener("click", () => {
           if (repondu) return;
           const phrase = [...zone.children].map((b) => b.textContent).join(" ");
+          q.saisie = phrase;
           const juste = normaliser(phrase) === normaliser(q.morceaux.join(" "));
           zone.classList.add(juste ? "juste" : "faux");
           verif.hidden = true;
@@ -764,6 +823,7 @@
         $app.querySelectorAll(".mot-touche").forEach((b) => b.addEventListener("click", () => {
           if (repondu) return;
           const mot = normaliser(q.mots[b.dataset.k]);
+          q.saisie = q.mots[b.dataset.k];
           const juste = q.faux.map(normaliser).includes(mot);
           $app.querySelectorAll(".mot-touche").forEach((m) => { m.disabled = true; if (q.faux.map(normaliser).includes(normaliser(q.mots[m.dataset.k]))) m.classList.add("faux"); });
             corriger(juste, { titre: juste ? "Bien trouvé !" : "Ce n'était pas ce mot-là.", attendu: `Correction : <span lang="es">${esc(q.correction)}</span>`, pourquoi: q.pourquoi });
@@ -773,6 +833,7 @@
         $app.querySelectorAll(".syllabes .mot-touche").forEach((b) => b.addEventListener("click", () => {
           if (repondu) return;
           const juste = Number(b.dataset.k) === q.tonique;
+          q.saisie = q.syllabes[b.dataset.k];
           $app.querySelectorAll(".syllabes .mot-touche").forEach((m) => { m.disabled = true; if (Number(m.dataset.k) === q.tonique) m.classList.add("juste"); });
           if (!juste) b.classList.add("faux");
           corriger(juste, { attendu: `<span lang="es">${q.syllabes.map((s, k) => (k === q.tonique ? `<strong>${esc(s.toUpperCase())}</strong>` : esc(s))).join("-")}</span>` });
@@ -954,6 +1015,7 @@
     const questions = melanger([...verbes.entries()]).slice(0, 15).map(([v, familles]) => ({
       type: "choix",
       id: null,
+      cle: `fam:${v}`,
       etiquette: "À quelle famille appartient…",
       question: v,
       parler: v,
@@ -1017,7 +1079,7 @@
     if (!s) return void (location.hash = "#/grammaire");
     afficher(s.titre, "");
     modeExercice(s.regle);
-    const questions = melanger(s.items).map((it, k) => questionGrammaire(s, it, k));
+    const questions = melanger(s.items.map((it, k) => questionGrammaire(s, it, k)));
     lancer(depuisListe(questions), {
       fin: (bilan) => {
         const pct = Math.round((100 * bilan.justes) / bilan.total);
@@ -1030,7 +1092,7 @@
   });
 
   function questionGrammaire(s, it, k) {
-    const base = { id: null, etiquette: s.consigne };
+    const base = { id: null, cle: `g:${s.id}:${k}`, etiquette: s.consigne };
     if (s.type === "trou") {
       const reponses = [it.reponse, ...(it.accepte || [])];
       return { ...base, type: "saisie", phrase: true, question: it.texte, indice: it.indice ? `(${it.indice})` : "", reponses, montrer: it.reponse, langue: "es", parlerReponse: it.texte.replace("___", it.reponse) };
@@ -1098,7 +1160,8 @@
     modeExercice(`Relis le texte si besoin : « ${t.titre} ».\n\n${t.texte.join("\n\n")}`);
     $aide.textContent = "📖";
     nettoyage = () => { $aide.textContent = "?"; };
-    const questions = t.questions.map((q) => ({
+    const questions = t.questions.map((q, k) => ({
+      cle: `l:${t.id}:${k}`,
       type: "choix", id: null, etiquette: "Vrai ou faux ?", phrase: false, question: q.affirmation, langueQuestion: "fr",
       options: ["Vrai", "Faux"], reponse: q.vrai ? "Vrai" : "Faux", pourquoi: `« ${q.justification} »`,
     }));
@@ -1163,6 +1226,7 @@
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const r = comparerDictee(g, input.value);
+        journaliser({ k: "d", m: "dictee", c: coupe(d.titre), id: `d:${d.id}:${i}`, q: coupe(g), s: coupe(input.value), n: r.ok, total: r.mots });
         for (const k of ["mots", "ok", "accent", "faux", "oubli"]) total[k] += r[k];
         form.hidden = true;
         $app.querySelector(".zone-retour").innerHTML = `
@@ -1176,6 +1240,7 @@
     };
     const fin = () => {
       const pct = Math.round((100 * total.ok) / total.mots);
+      journaliser({ k: "f", m: "dictee", c: coupe(d.titre), n: total.ok, total: total.mots });
       const cle = `dictee:${d.id}`;
       if (etat.scores[cle] == null || pct > etat.scores[cle]) { etat.scores[cle] = pct; sauver(); }
       marquerJour();
@@ -1249,8 +1314,42 @@
   // =====================================================================
   // adresse des données avec leur empreinte (data.json?v=…), écrite au build
   const donnees = document.querySelector('meta[name="donnees"]')?.content || "data.json";
+  // Premier lancement : l'élève donne son prénom et apprend que ses résultats sont partagés
+  function accueillir(changement = false) {
+    document.body.classList.add("en-exercice");
+    $retour.hidden = !changement;
+    $retour.dataset.parent = "/";
+    $aide.hidden = true;
+    $titre.textContent = "¡Bienvenida!";
+    $app.innerHTML = `
+      <section class="salut">
+        <h2>${changement ? "Ton prénom" : "¡<em>Hola</em>!"}</h2>
+        <p>${changement ? "Le prénom qui accompagne tes résultats." : "Bienvenue dans ¡Vamos!, pour t'entraîner à l'espagnol entre les cours."}</p>
+      </section>
+      <form class="saisie" autocomplete="off">
+        <label class="question-etiquette" for="prenom">Comment t'appelles-tu ?</label>
+        <input id="prenom" type="text" maxlength="40" autocapitalize="words" autocomplete="given-name" required value="${esc(etat.eleve || "")}" placeholder="Ton prénom">
+        <div class="retour-reponse presque"><strong>À savoir</strong><span class="pourquoi">Tes réponses (justes ou fausses) et tes scores sont envoyés à ton professeur avec ton prénom, pour qu'il voie ce que tu as compris et ce qu'on doit revoir ensemble. Rien d'autre n'est envoyé.</span></div>
+        <div class="boutons"><button class="bouton" type="submit">${changement ? "Enregistrer" : "¡Vamos!"}</button></div>
+      </form>`;
+    const form = $app.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const prenom = form.querySelector("input").value.trim().replace(/\s+/g, " ").slice(0, 40);
+      if (!prenom) return;
+      etat.eleve = prenom;
+      if (!etat.appareil) {
+        const octets = crypto.getRandomValues(new Uint8Array(16));
+        etat.appareil = [...octets].map((o) => o.toString(16).padStart(2, "0")).join("");
+      }
+      sauver();
+      envoyer();
+      if (location.hash === "#/" || !location.hash) naviguer(); else location.hash = "#/";
+    });
+  }
+
   fetch(donnees)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((json) => { D = json; preparer(); naviguer(); })
+    .then((json) => { D = json; preparer(); if (etat.eleve) { naviguer(); envoyer(); } else accueillir(); })
     .catch(() => { $app.innerHTML = '<p class="vide">Impossible de charger les exercices. Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
