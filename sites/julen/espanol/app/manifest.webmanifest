@@ -1,0 +1,16 @@
+{
+  "name": "¡Vamos! · Espagnol",
+  "short_name": "¡Vamos!",
+  "description": "S'entraîner à l'espagnol : vocabulaire, verbes, grammaire, lecture et dictée.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f0",
+  "theme_color": "#c8402e",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

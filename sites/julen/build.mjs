@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { empreinteFichier } from "../../commun/outils.mjs";
+import construireEspanol from "./espanol/build.mjs";
 
 const ROOT = new URL(".", import.meta.url).pathname;
 const lire = (f) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
@@ -356,6 +357,9 @@ export default function construire(DIST) {
   avertissements.push(...avertissementsLangues);
   cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
   cpSync(join(ROOT, "public"), DIST, { recursive: true });
+  // Appli d'entraînement à l'espagnol, à une adresse non listée (voir espanol/build.mjs)
+  const espanol = construireEspanol(DIST);
+  console.log(`  → appli d'espagnol : ${espanol.chemin} (${espanol.mots} mots, ${espanol.exercices} questions de grammaire)`);
 
   // sitemap
   writeFileSync(join(DIST, "sitemap.xml"),

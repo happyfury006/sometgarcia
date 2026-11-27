@@ -6,7 +6,8 @@ import { join, extname } from "node:path";
 const SITES = ["racine", "julen", "maitane"]; // même ordre que build.mjs
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",
-  ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf", ".xml": "application/xml" };
+  ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf", ".xml": "application/xml",
+  ".json": "application/json", ".webmanifest": "application/manifest+json" };
 
 SITES.forEach((nom, i) => {
   const DIST = new URL(`./dist/${nom}`, import.meta.url).pathname;

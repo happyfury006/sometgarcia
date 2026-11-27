@@ -1,0 +1,2246 @@
+{
+ "series": [
+  {
+   "id": "present-regulier",
+   "titre": "Le présent : verbes réguliers",
+   "notion": "Présent",
+   "seance": 2,
+   "type": "trou",
+   "consigne": "Conjugue au présent.",
+   "items": [
+    {
+     "texte": "___ en una empresa de transporte.",
+     "indice": "yo – trabajar",
+     "reponse": "trabajo"
+    },
+    {
+     "texte": "___ a los clientes por la mañana.",
+     "indice": "ella – llamar",
+     "reponse": "llama"
+    },
+    {
+     "texte": "___ cerca del instituto.",
+     "indice": "nosotros – vivir",
+     "reponse": "vivimos"
+    },
+    {
+     "texte": "___ muy bien francés.",
+     "indice": "tú – hablar",
+     "reponse": "hablas"
+    },
+    {
+     "texte": "___ muchos correos electrónicos.",
+     "indice": "ellos – escribir",
+     "reponse": "escriben"
+    },
+    {
+     "texte": "___ a los clientes en la recepción.",
+     "indice": "usted – recibir",
+     "reponse": "recibe"
+    },
+    {
+     "texte": "___ mucho en mis prácticas.",
+     "indice": "yo – aprender",
+     "reponse": "aprendo"
+    },
+    {
+     "texte": "___ en la cafetería.",
+     "indice": "vosotros – comer",
+     "reponse": "coméis"
+    },
+    {
+     "texte": "Mi jefa ___ a los correos.",
+     "indice": "responder",
+     "reponse": "responde"
+    },
+    {
+     "texte": "Mis compañeros ___ los documentos.",
+     "indice": "archivar",
+     "reponse": "archivan"
+    }
+   ],
+   "regle": "On enlève -AR, -ER ou -IR et on ajoute la terminaison.\n-AR : o, as, a, amos, áis, an\n-ER : o, es, e, emos, éis, en\n-IR : o, es, e, imos, ís, en"
+  },
+  {
+   "id": "present-sara",
+   "titre": "Le présent : la présentation de Sara",
+   "notion": "Présent",
+   "seance": 2,
+   "type": "trou",
+   "consigne": "Complète la présentation de Sara au présent.",
+   "items": [
+    {
+     "texte": "Hola, me llamo Sara. ___ 18 años…",
+     "indice": "tener",
+     "reponse": "tengo"
+    },
+    {
+     "texte": "… y ___ de Burdeos.",
+     "indice": "ser",
+     "reponse": "soy"
+    },
+    {
+     "texte": "___ estudiante de bachillerato profesional de gestión.",
+     "indice": "ser",
+     "reponse": "soy"
+    },
+    {
+     "texte": "Este año ___ mis prácticas en una agencia inmobiliaria.",
+     "indice": "hacer",
+     "reponse": "hago"
+    },
+    {
+     "texte": "Cada día ___ a la agencia en autobús.",
+     "indice": "ir",
+     "reponse": "voy"
+    },
+    {
+     "texte": "___ a las nueve.",
+     "indice": "empezar, yo",
+     "reponse": "empiezo"
+    },
+    {
+     "texte": "Mi tutora ___ muy simpática…",
+     "indice": "ser",
+     "reponse": "es"
+    },
+    {
+     "texte": "… y siempre me ___.",
+     "indice": "ayudar",
+     "reponse": "ayuda"
+    },
+    {
+     "texte": "Por la mañana, mis compañeros y yo ___ una reunión.",
+     "indice": "tener",
+     "reponse": "tenemos"
+    },
+    {
+     "texte": "Después, yo ___ al teléfono…",
+     "indice": "contestar",
+     "reponse": "contesto"
+    },
+    {
+     "texte": "… y ___ los contratos.",
+     "indice": "preparar",
+     "reponse": "preparo"
+    },
+    {
+     "texte": "La agencia ___ en el centro de la ciudad.",
+     "indice": "estar",
+     "reponse": "está"
+    },
+    {
+     "texte": "Mis compañeros ___ jóvenes.",
+     "indice": "ser",
+     "reponse": "son"
+    },
+    {
+     "texte": "En el futuro, ___ trabajar en España…",
+     "indice": "querer",
+     "reponse": "quiero"
+    },
+    {
+     "texte": "… porque ___ hablar español y francés.",
+     "indice": "poder",
+     "reponse": "puedo"
+    }
+   ],
+   "regle": "Les 6 irréguliers indispensables (yo) : soy, estoy, tengo, voy, hago, puedo.\nVerbes « botte » : quiero, puedo, empiezo… sauf à nosotros et vosotros."
+  },
+  {
+   "id": "ser-estar",
+   "titre": "SER ou ESTAR ?",
+   "notion": "Ser / estar",
+   "seance": 2,
+   "type": "choix",
+   "consigne": "Choisis la bonne forme (présent).",
+   "items": [
+    {
+     "texte": "Mi tutor ___ muy amable.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "es",
+     "pourquoi": "le caractère → ser"
+    },
+    {
+     "texte": "La empresa ___ en Lyon.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "está",
+     "pourquoi": "le lieu → estar"
+    },
+    {
+     "texte": "Hoy (yo) ___ un poco cansada.",
+     "options": [
+      "soy",
+      "estoy"
+     ],
+     "reponse": "estoy",
+     "pourquoi": "un état passager → estar"
+    },
+    {
+     "texte": "Nosotros ___ estudiantes.",
+     "options": [
+      "somos",
+      "estamos"
+     ],
+     "reponse": "somos",
+     "pourquoi": "l'identité → ser"
+    },
+    {
+     "texte": "La jefa no ___ en su despacho.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "está",
+     "pourquoi": "le lieu → estar"
+    },
+    {
+     "texte": "___ las diez de la mañana.",
+     "options": [
+      "Son",
+      "Están"
+     ],
+     "reponse": "Son",
+     "pourquoi": "l'heure → ser"
+    },
+    {
+     "texte": "Lucía ___ española.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "es",
+     "pourquoi": "la nationalité → ser"
+    },
+    {
+     "texte": "Los clientes ___ enfadados.",
+     "options": [
+      "son",
+      "están"
+     ],
+     "reponse": "están",
+     "pourquoi": "une émotion → estar"
+    },
+    {
+     "texte": "Mi empresa ___ en el centro.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "está",
+     "pourquoi": "le lieu → estar"
+    },
+    {
+     "texte": "Marta ___ mi tutora.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "es",
+     "pourquoi": "l'identité → ser"
+    },
+    {
+     "texte": "Hoy los clientes ___ contentos.",
+     "options": [
+      "son",
+      "están"
+     ],
+     "reponse": "están",
+     "pourquoi": "un état passager → estar"
+    },
+    {
+     "texte": "___ las nueve de la mañana.",
+     "options": [
+      "Son",
+      "Están"
+     ],
+     "reponse": "Son",
+     "pourquoi": "l'heure → ser"
+    },
+    {
+     "texte": "Mi jefe ___ serio pero amable.",
+     "options": [
+      "es",
+      "está"
+     ],
+     "reponse": "es",
+     "pourquoi": "le caractère → ser"
+    },
+    {
+     "texte": "¿Dónde ___ las facturas?",
+     "options": [
+      "son",
+      "están"
+     ],
+     "reponse": "están",
+     "pourquoi": "le lieu → estar"
+    },
+    {
+     "texte": "(Yo) ___ estudiante de gestión.",
+     "options": [
+      "soy",
+      "estoy"
+     ],
+     "reponse": "soy",
+     "pourquoi": "l'identité → ser"
+    },
+    {
+     "texte": "Hoy (yo) ___ un poco nerviosa.",
+     "options": [
+      "soy",
+      "estoy"
+     ],
+     "reponse": "estoy",
+     "pourquoi": "une émotion → estar"
+    }
+   ],
+   "regle": "SER = ce que l'on est : identité, profession, nationalité, caractère, l'heure.\nESTAR = où l'on est et comment on est en ce moment : lieu, état passager, émotion."
+  },
+  {
+   "id": "gustar",
+   "titre": "GUSTA ou GUSTAN ?",
+   "notion": "Gustar",
+   "seance": 2,
+   "type": "choix",
+   "consigne": "Choisis gusta ou gustan.",
+   "items": [
+    {
+     "texte": "Me ___ el español.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gusta",
+     "pourquoi": "un nom singulier"
+    },
+    {
+     "texte": "Me ___ los ordenadores.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gustan",
+     "pourquoi": "un nom pluriel"
+    },
+    {
+     "texte": "No me ___ archivar.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gusta",
+     "pourquoi": "un verbe à l'infinitif"
+    },
+    {
+     "texte": "¿Te ___ tus prácticas?",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gustan",
+     "pourquoi": "« las prácticas » est pluriel"
+    },
+    {
+     "texte": "A mi jefa le ___ los correos cortos.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gustan",
+     "pourquoi": "un nom pluriel"
+    },
+    {
+     "texte": "Nos ___ trabajar en equipo.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gusta",
+     "pourquoi": "un verbe à l'infinitif"
+    },
+    {
+     "texte": "Me ___ mi trabajo.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gusta",
+     "pourquoi": "un nom singulier"
+    },
+    {
+     "texte": "No me ___ las reuniones largas.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gustan",
+     "pourquoi": "un nom pluriel"
+    },
+    {
+     "texte": "¿Te ___ hablar por teléfono?",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gusta",
+     "pourquoi": "un verbe à l'infinitif"
+    },
+    {
+     "texte": "A Hugo le ___ los idiomas.",
+     "options": [
+      "gusta",
+      "gustan"
+     ],
+     "reponse": "gustan",
+     "pourquoi": "un nom pluriel"
+    }
+   ],
+   "regle": "Le verbe s'accorde avec la chose qui plaît :\nme gusta + nom singulier ou verbe — me gustan + nom pluriel.\nOn ne dit jamais « yo gusto »."
+  },
+  {
+   "id": "ir-a",
+   "titre": "Le futur proche : IR A + infinitif",
+   "notion": "Futur proche",
+   "seance": 5,
+   "type": "trou",
+   "consigne": "Complète avec ir a (présent de ir + a).",
+   "items": [
+    {
+     "texte": "Mañana ___ enviar el pedido.",
+     "indice": "yo",
+     "reponse": "voy a"
+    },
+    {
+     "texte": "¿Qué ___ hacer el sábado?",
+     "indice": "tú",
+     "reponse": "vas a"
+    },
+    {
+     "texte": "Mañana ___ tener una reunión.",
+     "indice": "nosotros",
+     "reponse": "vamos a"
+    },
+    {
+     "texte": "¿Qué ___ hacer después del bachillerato?",
+     "indice": "tú",
+     "reponse": "vas a"
+    },
+    {
+     "texte": "El año que viene, ___ buscar trabajo.",
+     "indice": "yo",
+     "reponse": "voy a"
+    },
+    {
+     "texte": "Mañana ___ tener una entrevista de trabajo.",
+     "indice": "yo",
+     "reponse": "voy a"
+    },
+    {
+     "texte": "El mes que viene, Hugo ___ volver a Francia.",
+     "indice": "él",
+     "reponse": "va a"
+    }
+   ],
+   "regle": "ir conjugué (voy, vas, va, vamos, vais, van) + a + infinitif.\nN'oublie pas le a : on ne dit pas « voy trabajar »."
+  },
+  {
+   "id": "ordre",
+   "titre": "Remets les mots dans l'ordre",
+   "notion": "Construire une phrase",
+   "seance": 2,
+   "type": "ordre",
+   "consigne": "Touche les morceaux dans le bon ordre.",
+   "items": [
+    {
+     "morceaux": [
+      "Mi madre",
+      "trabaja",
+      "en",
+      "un hospital."
+     ]
+    },
+    {
+     "morceaux": [
+      "No",
+      "trabajo",
+      "los lunes."
+     ]
+    },
+    {
+     "morceaux": [
+      "¿A qué hora",
+      "empieza",
+      "tu trabajo?"
+     ]
+    },
+    {
+     "morceaux": [
+      "Me",
+      "gusta",
+      "el contacto",
+      "con los clientes."
+     ]
+    },
+    {
+     "morceaux": [
+      "Mañana",
+      "vamos",
+      "a",
+      "tener",
+      "una reunión."
+     ]
+    },
+    {
+     "morceaux": [
+      "Atiendo",
+      "el teléfono",
+      "y",
+      "después",
+      "archivo",
+      "las facturas."
+     ]
+    },
+    {
+     "morceaux": [
+      "Estudio",
+      "español",
+      "porque",
+      "quiero",
+      "trabajar",
+      "en España."
+     ]
+    }
+   ],
+   "regle": "Qui ? + verbe + quoi ? + où / quand ?\nLa négation : no juste avant le verbe.\nLa question : même ordre, encadrée par ¿ … ?"
+  },
+  {
+   "id": "erreurs",
+   "titre": "Trouve l'erreur",
+   "notion": "Erreurs fréquentes",
+   "seance": 5,
+   "type": "erreur",
+   "consigne": "Chaque phrase contient une erreur : touche le mot faux.",
+   "items": [
+    {
+     "phrase": "Yo soy 18 años.",
+     "faux": [
+      "soy"
+     ],
+     "correction": "Tengo 18 años.",
+     "pourquoi": "avoir un âge = tener"
+    },
+    {
+     "phrase": "Yo gusto el español.",
+     "faux": [
+      "gusto"
+     ],
+     "correction": "Me gusta el español.",
+     "pourquoi": "on dit « me gusta », jamais « yo gusto »"
+    },
+    {
+     "phrase": "La oficina es en el centro.",
+     "faux": [
+      "es"
+     ],
+     "correction": "La oficina está en el centro.",
+     "pourquoi": "le lieu = estar"
+    },
+    {
+     "phrase": "No yo trabajo el sábado.",
+     "faux": [
+      "yo"
+     ],
+     "correction": "No trabajo el sábado.",
+     "pourquoi": "no se place juste avant le verbe"
+    },
+    {
+     "phrase": "Ella trabajar en Madrid.",
+     "faux": [
+      "trabajar"
+     ],
+     "correction": "Ella trabaja en Madrid.",
+     "pourquoi": "le verbe doit être conjugué"
+    },
+    {
+     "phrase": "Mañana voy trabajar.",
+     "faux": [
+      "voy",
+      "trabajar"
+     ],
+     "correction": "Mañana voy a trabajar.",
+     "pourquoi": "ir a + infinitif : il manque le a"
+    },
+    {
+     "phrase": "Me gusta los ordenadores.",
+     "faux": [
+      "gusta"
+     ],
+     "correction": "Me gustan los ordenadores.",
+     "pourquoi": "nom pluriel → gustan"
+    },
+    {
+     "phrase": "Nosotros trabajan en equipo.",
+     "faux": [
+      "trabajan"
+     ],
+     "correction": "Nosotros trabajamos en equipo.",
+     "pourquoi": "le verbe s'accorde avec le sujet"
+    },
+    {
+     "phrase": "Mi hermana es 20 años.",
+     "faux": [
+      "es"
+     ],
+     "correction": "Mi hermana tiene 20 años.",
+     "pourquoi": "avoir un âge = tener"
+    },
+    {
+     "phrase": "Ayer, trabajo en el almacén.",
+     "faux": [
+      "trabajo"
+     ],
+     "correction": "Ayer, trabajé en el almacén.",
+     "pourquoi": "ayer → passé simple, avec l'accent"
+    },
+    {
+     "phrase": "La sede de la empresa es en Madrid.",
+     "faux": [
+      "es"
+     ],
+     "correction": "La sede de la empresa está en Madrid.",
+     "pourquoi": "le lieu = estar"
+    },
+    {
+     "phrase": "El verano pasado, hicé un viaje a Sevilla.",
+     "faux": [
+      "hicé"
+     ],
+     "correction": "El verano pasado, hice un viaje a Sevilla.",
+     "pourquoi": "les passés simples irréguliers n'ont pas d'accent"
+    },
+    {
+     "phrase": "Ayer llegé tarde a la oficina.",
+     "faux": [
+      "llegé"
+     ],
+     "correction": "Ayer llegué tarde a la oficina.",
+     "pourquoi": "-gar → -gué à yo au passé simple"
+    },
+    {
+     "phrase": "¿Qué años tiene?",
+     "faux": [
+      "Qué"
+     ],
+     "correction": "¿Cuántos años tiene?",
+     "pourquoi": "combien = cuántos"
+    },
+    {
+     "phrase": "Hablo inglés y italiano.",
+     "faux": [
+      "y"
+     ],
+     "correction": "Hablo inglés e italiano.",
+     "pourquoi": "y devient e devant le son i"
+    },
+    {
+     "phrase": "No hablo alemán. — Yo también.",
+     "faux": [
+      "también"
+     ],
+     "correction": "No hablo alemán. — Yo tampoco.",
+     "pourquoi": "après une phrase négative : tampoco"
+    }
+   ],
+   "regle": "Les pièges des francophones : tener pour l'âge, estar pour le lieu, me gusta(n), voy a + infinitif, l'accent du passé simple."
+  },
+  {
+   "id": "indefinido-regulier",
+   "titre": "Le passé simple : verbes réguliers",
+   "notion": "Passé simple",
+   "seance": 3,
+   "type": "trou",
+   "consigne": "Conjugue au passé simple.",
+   "items": [
+    {
+     "texte": "___ a España el verano pasado.",
+     "indice": "yo – viajar",
+     "reponse": "viajé"
+    },
+    {
+     "texte": "___ un museo ayer.",
+     "indice": "ella – visitar",
+     "reponse": "visitó"
+    },
+    {
+     "texte": "___ paella en Valencia.",
+     "indice": "nosotros – comer",
+     "reponse": "comimos"
+    },
+    {
+     "texte": "¿___ postales a tus amigos?",
+     "indice": "tú – escribir",
+     "reponse": "escribiste"
+    },
+    {
+     "texte": "___ por la noche el sábado.",
+     "indice": "ellos – salir",
+     "reponse": "salieron"
+    },
+    {
+     "texte": "___ una ciudad muy bonita.",
+     "indice": "yo – descubrir",
+     "reponse": "descubrí"
+    },
+    {
+     "texte": "Mi hermana ___ en el mar.",
+     "indice": "nadar",
+     "reponse": "nadó"
+    },
+    {
+     "texte": "___ tarde al aeropuerto.",
+     "indice": "yo – llegar",
+     "reponse": "llegué"
+    },
+    {
+     "texte": "Ayer ___ el informe…",
+     "indice": "yo – preparar",
+     "reponse": "preparé"
+    },
+    {
+     "texte": "… y lo ___ al director.",
+     "indice": "yo – enviar",
+     "reponse": "envié"
+    },
+    {
+     "texte": "La semana pasada, mi tutora ___ a usar el nuevo programa.",
+     "indice": "aprender",
+     "reponse": "aprendió"
+    },
+    {
+     "texte": "El lunes, ___ un pedido muy grande.",
+     "indice": "nosotros – recibir",
+     "reponse": "recibimos"
+    },
+    {
+     "texte": "¿___ al cliente esta mañana?",
+     "indice": "tú – llamar",
+     "reponse": "llamaste"
+    },
+    {
+     "texte": "Mis compañeros ___ en un restaurante del centro.",
+     "indice": "comer",
+     "reponse": "comieron"
+    },
+    {
+     "texte": "___ el expediente toda la tarde.",
+     "indice": "yo – buscar",
+     "reponse": "busqué"
+    }
+   ],
+   "regle": "Passé simple (pretérito indefinido) : une action finie, à un moment précis (ayer, el año pasado…).\n-AR : é, aste, ó, amos, asteis, aron\n-ER / -IR : í, iste, ió, imos, isteis, ieron\nN'oublie pas l'accent à yo et à él !"
+  },
+  {
+   "id": "indefinido-irregular",
+   "titre": "Le passé simple : les irréguliers",
+   "notion": "Passé simple",
+   "seance": 3,
+   "type": "trou",
+   "consigne": "Sara raconte ses vacances : complète au passé simple.",
+   "items": [
+    {
+     "texte": "El verano pasado ___ un viaje a Barcelona con mi familia.",
+     "indice": "hacer, yo",
+     "reponse": "hice"
+    },
+    {
+     "texte": "___ en tren…",
+     "indice": "ir, yo",
+     "reponse": "fui"
+    },
+    {
+     "texte": "… y el viaje ___ muy largo.",
+     "indice": "ser",
+     "reponse": "fue"
+    },
+    {
+     "texte": "El primer día, ___ un poco cansada.",
+     "indice": "estar, yo",
+     "reponse": "estuve"
+    },
+    {
+     "texte": "Después, ___ mucha suerte…",
+     "indice": "tener, yo",
+     "reponse": "tuve"
+    },
+    {
+     "texte": "… ___ sol todos los días.",
+     "indice": "hacer",
+     "reponse": "hizo"
+    },
+    {
+     "texte": "Por la mañana, ___ la Sagrada Familia…",
+     "indice": "visitar, yo",
+     "reponse": "visité"
+    },
+    {
+     "texte": "… y por la tarde ___ en la playa.",
+     "indice": "nadar, yo",
+     "reponse": "nadé"
+    },
+    {
+     "texte": "Mis padres ___ muchas fotos.",
+     "indice": "hacer",
+     "reponse": "hicieron"
+    },
+    {
+     "texte": "¡___ unas vacaciones geniales!",
+     "indice": "ser",
+     "reponse": "fueron"
+    },
+    {
+     "texte": "El año pasado, ___ mis prácticas en Madrid…",
+     "indice": "yo – hacer",
+     "reponse": "hice"
+    },
+    {
+     "texte": "… y ___ a la oficina en metro.",
+     "indice": "yo – ir",
+     "reponse": "fui"
+    },
+    {
+     "texte": "Hugo ___ diez correos…",
+     "indice": "escribir",
+     "reponse": "escribió"
+    },
+    {
+     "texte": "… y ___ tres reuniones.",
+     "indice": "tener",
+     "reponse": "tuvo"
+    }
+   ],
+   "regle": "Les 4 irréguliers indispensables, sans accent :\nser / ir : fui, fuiste, fue, fuimos, fuisteis, fueron\nhacer : hice, hiciste, hizo…\ntener : tuve, tuviste, tuvo…\nestar : estuve, estuviste, estuvo…"
+  },
+  {
+   "id": "hoy-ayer",
+   "titre": "Hoy → Ayer",
+   "notion": "Passé simple",
+   "seance": 3,
+   "type": "trou",
+   "consigne": "Mets la phrase au passé simple.",
+   "items": [
+    {
+     "texte": "Ayer ___ el museo.",
+     "indice": "Hoy visito el museo.",
+     "reponse": "visité"
+    },
+    {
+     "texte": "Ayer ___ a la playa.",
+     "indice": "Hoy voy a la playa.",
+     "reponse": "fui"
+    },
+    {
+     "texte": "Ayer ___ mucho calor.",
+     "indice": "Hoy tengo mucho calor.",
+     "reponse": "tuve"
+    },
+    {
+     "texte": "Ayer mi hermano ___ recuerdos.",
+     "indice": "Hoy mi hermano compra recuerdos.",
+     "reponse": "compró"
+    },
+    {
+     "texte": "Ayer ___ una excursión.",
+     "indice": "Hoy hacemos una excursión.",
+     "reponse": "hicimos"
+    },
+    {
+     "texte": "Ayer mis amigos ___ en la fiesta.",
+     "indice": "Hoy mis amigos bailan en la fiesta.",
+     "reponse": "bailaron"
+    },
+    {
+     "texte": "Ayer ___ en Madrid.",
+     "indice": "Hoy estoy en Madrid.",
+     "reponse": "estuve"
+    },
+    {
+     "texte": "Ayer ___ en un restaurante.",
+     "indice": "Hoy como en un restaurante.",
+     "reponse": "comí"
+    }
+   ],
+   "regle": "Passé simple (pretérito indefinido) : une action finie, à un moment précis (ayer, el año pasado…).\n-AR : é, aste, ó, amos, asteis, aron\n-ER / -IR : í, iste, ió, imos, isteis, ieron\nN'oublie pas l'accent à yo et à él !"
+  },
+  {
+   "id": "hugo",
+   "titre": "El primer día de Hugo",
+   "notion": "Passé simple",
+   "seance": 5,
+   "type": "trou",
+   "consigne": "Complète le récit au passé simple.",
+   "items": [
+    {
+     "texte": "El 2 de septiembre, Hugo ___ sus prácticas.",
+     "indice": "empezar",
+     "reponse": "empezó"
+    },
+    {
+     "texte": "___ a la empresa a las ocho.",
+     "indice": "llegar",
+     "reponse": "llegó"
+    },
+    {
+     "texte": "Primero, su tutora le ___ a sus compañeros.",
+     "indice": "presentar",
+     "reponse": "presentó"
+    },
+    {
+     "texte": "Después, Hugo ___ diez pedidos…",
+     "indice": "preparar",
+     "reponse": "preparó"
+    },
+    {
+     "texte": "… y ___ muchos correos.",
+     "indice": "escribir",
+     "reponse": "escribió"
+    },
+    {
+     "texte": "A las dos, todos ___ juntos en un bar.",
+     "indice": "comer",
+     "reponse": "comieron"
+    },
+    {
+     "texte": "Por la tarde, Hugo ___ su primera reunión con el director.",
+     "indice": "tener",
+     "reponse": "tuvo"
+    },
+    {
+     "texte": "¡___ un día muy largo!",
+     "indice": "ser",
+     "reponse": "fue"
+    },
+    {
+     "texte": "Por la noche, ___ al cine con un amigo.",
+     "indice": "ir",
+     "reponse": "fue"
+    }
+   ],
+   "regle": "Les deux « fue » ne viennent pas du même verbe : ser (un día muy largo) et ir (al cine)."
+  },
+  {
+   "id": "tres-temps",
+   "titre": "Hoy, ayer, mañana",
+   "notion": "Les trois temps",
+   "seance": 5,
+   "type": "trou",
+   "consigne": "Un verbe, trois temps : présent, passé simple, futur proche.",
+   "items": [
+    {
+     "texte": "Hoy, ella ___ los pedidos.",
+     "indice": "enviar",
+     "reponse": "envía"
+    },
+    {
+     "texte": "Ayer, ella ___ los pedidos.",
+     "indice": "enviar",
+     "reponse": "envió"
+    },
+    {
+     "texte": "Mañana, ella ___ los pedidos.",
+     "indice": "enviar",
+     "reponse": "va a enviar"
+    },
+    {
+     "texte": "Hoy, ___ con los clientes.",
+     "indice": "nosotros – comer",
+     "reponse": "comemos"
+    },
+    {
+     "texte": "Ayer, ___ con los clientes.",
+     "indice": "nosotros – comer",
+     "reponse": "comimos"
+    },
+    {
+     "texte": "Mañana, ___ con los clientes.",
+     "indice": "nosotros – comer",
+     "reponse": "vamos a comer"
+    },
+    {
+     "texte": "Hoy, ___ al almacén.",
+     "indice": "yo – ir",
+     "reponse": "voy"
+    },
+    {
+     "texte": "Ayer, ___ al almacén.",
+     "indice": "yo – ir",
+     "reponse": "fui"
+    },
+    {
+     "texte": "Mañana, ___ al almacén.",
+     "indice": "yo – ir",
+     "reponse": "voy a ir"
+    },
+    {
+     "texte": "Hoy, mis compañeros ___ una reunión.",
+     "indice": "tener",
+     "reponse": "tienen"
+    },
+    {
+     "texte": "Ayer, mis compañeros ___ una reunión.",
+     "indice": "tener",
+     "reponse": "tuvieron"
+    },
+    {
+     "texte": "Mañana, mis compañeros ___ una reunión.",
+     "indice": "tener",
+     "reponse": "van a tener"
+    },
+    {
+     "texte": "Hoy, ___ las facturas.",
+     "indice": "tú – hacer",
+     "reponse": "haces"
+    },
+    {
+     "texte": "Ayer, ___ las facturas.",
+     "indice": "tú – hacer",
+     "reponse": "hiciste"
+    },
+    {
+     "texte": "Mañana, ___ las facturas.",
+     "indice": "tú – hacer",
+     "reponse": "vas a hacer"
+    }
+   ],
+   "regle": "Hoy, normalmente → présent. Ayer, el lunes pasado → passé simple. Mañana, el mes que viene → ir a + infinitif."
+  },
+  {
+   "id": "accent-temps",
+   "titre": "L'accent change le temps !",
+   "notion": "Passé simple",
+   "seance": 5,
+   "type": "choix",
+   "consigne": "Présent ou passé ? Choisis la bonne forme.",
+   "items": [
+    {
+     "texte": "Ayer, mi jefe ___ a un cliente.",
+     "options": [
+      "llamo",
+      "llamó"
+     ],
+     "reponse": "llamó",
+     "pourquoi": "ayer → passé"
+    },
+    {
+     "texte": "Normalmente, ___ de nueve a cinco.",
+     "options": [
+      "trabajo",
+      "trabajó"
+     ],
+     "reponse": "trabajo",
+     "pourquoi": "normalmente → présent"
+    },
+    {
+     "texte": "El lunes pasado, Hugo ___ los pedidos.",
+     "options": [
+      "preparo",
+      "preparó"
+     ],
+     "reponse": "preparó",
+     "pourquoi": "el lunes pasado → passé"
+    },
+    {
+     "texte": "Todos los días ___ a las ocho.",
+     "options": [
+      "llego",
+      "llegó"
+     ],
+     "reponse": "llego",
+     "pourquoi": "todos los días → présent"
+    },
+    {
+     "texte": "Ayer ___ con el director.",
+     "options": [
+      "hable",
+      "hablé"
+     ],
+     "reponse": "hablé",
+     "pourquoi": "ayer → passé, accent à yo"
+    },
+    {
+     "texte": "El año pasado, mi hermano ___ a México.",
+     "options": [
+      "viajo",
+      "viajó"
+     ],
+     "reponse": "viajó",
+     "pourquoi": "el año pasado → passé"
+    }
+   ],
+   "regle": "viajo = je voyage (présent) / viajó = il a voyagé (passé)."
+  },
+  {
+   "id": "qui",
+   "titre": "Qui a fait l'action ?",
+   "notion": "Passé simple",
+   "seance": 6,
+   "type": "choix",
+   "consigne": "Retrouve le sujet du verbe au passé simple.",
+   "items": [
+    {
+     "texte": "llamé",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "yo",
+     "pourquoi": "llamar"
+    },
+    {
+     "texte": "bebió",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "él",
+     "pourquoi": "beber"
+    },
+    {
+     "texte": "escribimos",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "nosotros",
+     "pourquoi": "escribir"
+    },
+    {
+     "texte": "contestaron",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "ellos",
+     "pourquoi": "contestar"
+    },
+    {
+     "texte": "vendieron",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "ellos",
+     "pourquoi": "vender"
+    },
+    {
+     "texte": "abriste",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "tú",
+     "pourquoi": "abrir"
+    },
+    {
+     "texte": "llegué",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "yo",
+     "pourquoi": "llegar"
+    },
+    {
+     "texte": "recibió",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "él",
+     "pourquoi": "recibir"
+    },
+    {
+     "texte": "compraste",
+     "options": [
+      "yo",
+      "tú",
+      "él",
+      "nosotros",
+      "ellos"
+     ],
+     "reponse": "tú",
+     "pourquoi": "comprar"
+    }
+   ],
+   "regle": "Passé simple (pretérito indefinido) : une action finie, à un moment précis (ayer, el año pasado…).\n-AR : é, aste, ó, amos, asteis, aron\n-ER / -IR : í, iste, ió, imos, isteis, ieron\nN'oublie pas l'accent à yo et à él !"
+  },
+  {
+   "id": "imperfecto",
+   "titre": "L'imparfait",
+   "notion": "Imparfait",
+   "seance": 4,
+   "type": "trou",
+   "consigne": "Conjugue à l'imparfait.",
+   "items": [
+    {
+     "texte": "___ en una oficina en el centro.",
+     "indice": "yo – trabajar",
+     "reponse": "trabajaba"
+    },
+    {
+     "texte": "___ al teléfono.",
+     "indice": "ella – contestar",
+     "reponse": "contestaba"
+    },
+    {
+     "texte": "___ en la cafetería de la empresa.",
+     "indice": "nosotros – comer",
+     "reponse": "comíamos"
+    },
+    {
+     "texte": "¿___ muchos correos electrónicos?",
+     "indice": "tú – escribir",
+     "reponse": "escribías"
+    },
+    {
+     "texte": "___ todos los días.",
+     "indice": "los clientes – llamar",
+     "reponse": "llamaban"
+    },
+    {
+     "texte": "___ la única becaria del departamento.",
+     "indice": "yo – ser",
+     "reponse": "era"
+    },
+    {
+     "texte": "Mi jefa ___ a muchas reuniones.",
+     "indice": "ir",
+     "reponse": "iba"
+    },
+    {
+     "texte": "___ a los proveedores los lunes.",
+     "indice": "nosotros – ver",
+     "reponse": "veíamos"
+    }
+   ],
+   "regle": "Imparfait : -AR → aba, abas, aba, ábamos, abais, aban\n-ER / -IR → ía, ías, ía, íamos, íais, ían\nSeulement 3 irréguliers : ser (era), ir (iba), ver (veía). Hay → había."
+  },
+  {
+   "id": "imperfecto-indefinido",
+   "titre": "Imparfait ou passé simple ?",
+   "notion": "Imparfait",
+   "seance": 4,
+   "type": "choix",
+   "consigne": "Le décor ou l'action ? Choisis la bonne forme.",
+   "items": [
+    {
+     "texte": "Todos los días, ___ a las nueve.",
+     "options": [
+      "llegaba",
+      "llegué"
+     ],
+     "reponse": "llegaba",
+     "pourquoi": "une habitude → imparfait"
+    },
+    {
+     "texte": "Ayer, ___ tarde a la oficina.",
+     "options": [
+      "llegaba",
+      "llegué"
+     ],
+     "reponse": "llegué",
+     "pourquoi": "ayer → passé simple"
+    },
+    {
+     "texte": "La oficina ___ grande y luminosa.",
+     "options": [
+      "era",
+      "fue"
+     ],
+     "reponse": "era",
+     "pourquoi": "une description → imparfait"
+    },
+    {
+     "texte": "El lunes pasado, ___ una reunión con el director.",
+     "options": [
+      "tenía",
+      "tuve"
+     ],
+     "reponse": "tuve",
+     "pourquoi": "el lunes pasado → passé simple"
+    },
+    {
+     "texte": "Normalmente, mi tutor ___ en su despacho.",
+     "options": [
+      "comía",
+      "comió"
+     ],
+     "reponse": "comía",
+     "pourquoi": "normalmente → imparfait"
+    },
+    {
+     "texte": "Un día, un cliente ___ muy enfadado.",
+     "options": [
+      "llamaba",
+      "llamó"
+     ],
+     "reponse": "llamó",
+     "pourquoi": "un día → passé simple"
+    },
+    {
+     "texte": "Mis compañeros ___ muy amables.",
+     "options": [
+      "eran",
+      "fueron"
+     ],
+     "reponse": "eran",
+     "pourquoi": "une description → imparfait"
+    },
+    {
+     "texte": "Al final de las prácticas, la empresa me ___ un contrato.",
+     "options": [
+      "ofrecía",
+      "ofreció"
+     ],
+     "reponse": "ofreció",
+     "pourquoi": "al final → passé simple"
+    }
+   ],
+   "regle": "Imparfait = le décor, les descriptions, les habitudes (todos los días, siempre, normalmente).\nPassé simple = une action précise et terminée (ayer, un día, de repente, al final)."
+  },
+  {
+   "id": "primer-dia",
+   "titre": "Mi primer día de prácticas",
+   "notion": "Imparfait",
+   "seance": 4,
+   "type": "trou",
+   "consigne": "Imparfait ou passé simple ? Complète le récit.",
+   "items": [
+    {
+     "texte": "Mi primer día de prácticas ___ el 3 de septiembre.",
+     "indice": "ser",
+     "reponse": "fue"
+    },
+    {
+     "texte": "___ a las ocho y media.",
+     "indice": "llegar, yo",
+     "reponse": "llegué"
+    },
+    {
+     "texte": "La empresa ___ en un edificio moderno…",
+     "indice": "estar",
+     "reponse": "estaba"
+    },
+    {
+     "texte": "… y ___ mucha gente.",
+     "indice": "haber",
+     "reponse": "había"
+    },
+    {
+     "texte": "Mi tutor ___ Pablo…",
+     "indice": "llamarse",
+     "reponse": "se llamaba"
+    },
+    {
+     "texte": "… ___ alto y muy simpático.",
+     "indice": "ser",
+     "reponse": "era"
+    },
+    {
+     "texte": "Primero, me ___ a mis compañeros.",
+     "indice": "presentar",
+     "reponse": "presentó"
+    },
+    {
+     "texte": "Después, ___ mi primera factura.",
+     "indice": "preparar, yo",
+     "reponse": "preparé"
+    }
+   ],
+   "regle": "« fue » : un jour précis, un événement. « estaba, había, era » : le décor et la personne."
+  },
+  {
+   "id": "conectores",
+   "titre": "Les connecteurs",
+   "notion": "Connecteurs",
+   "seance": 6,
+   "type": "choix",
+   "consigne": "Choisis le bon connecteur.",
+   "items": [
+    {
+     "texte": "Me gusta mi trabajo, ___ el horario es muy largo.",
+     "options": [
+      "pero",
+      "porque"
+     ],
+     "reponse": "pero",
+     "pourquoi": "opposition"
+    },
+    {
+     "texte": "No fui a la reunión ___ estaba enferma.",
+     "options": [
+      "por eso",
+      "porque"
+     ],
+     "reponse": "porque",
+     "pourquoi": "la cause"
+    },
+    {
+     "texte": "___, abrí el correo; después, contesté a los clientes.",
+     "options": [
+      "Primero",
+      "Al final"
+     ],
+     "reponse": "Primero",
+     "pourquoi": "pour commencer"
+    },
+    {
+     "texte": "Primero, abrí el correo; ___, contesté a los clientes.",
+     "options": [
+      "después",
+      "en resumen"
+     ],
+     "reponse": "después",
+     "pourquoi": "la suite dans le temps"
+    },
+    {
+     "texte": "Perdí el autobús, ___ llegué tarde.",
+     "options": [
+      "así que",
+      "aunque"
+     ],
+     "reponse": "así que",
+     "pourquoi": "la conséquence"
+    },
+    {
+     "texte": "Hablo inglés ___ italiano.",
+     "options": [
+      "y",
+      "e"
+     ],
+     "reponse": "e",
+     "pourquoi": "y devient e devant le son i"
+    },
+    {
+     "texte": "Mi compañero no habla alemán, y yo ___.",
+     "options": [
+      "también",
+      "tampoco"
+     ],
+     "reponse": "tampoco",
+     "pourquoi": "après une négation"
+    },
+    {
+     "texte": "Trabajé mucho; ___, no terminé el informe.",
+     "options": [
+      "sin embargo",
+      "además"
+     ],
+     "reponse": "sin embargo",
+     "pourquoi": "opposition"
+    },
+    {
+     "texte": "___ no había nadie en la oficina, cerré la puerta.",
+     "options": [
+      "Como",
+      "Porque"
+     ],
+     "reponse": "Como",
+     "pourquoi": "la cause en début de phrase"
+    },
+    {
+     "texte": "Estudié mucho, ___ aprobé el examen.",
+     "options": [
+      "por eso",
+      "pero"
+     ],
+     "reponse": "por eso",
+     "pourquoi": "la conséquence"
+    },
+    {
+     "texte": "Llamé al cliente, ___ no contestó.",
+     "options": [
+      "pero",
+      "porque"
+     ],
+     "reponse": "pero",
+     "pourquoi": "opposition"
+    },
+    {
+     "texte": "Me gusta la contabilidad y ___ me gustan los idiomas.",
+     "options": [
+      "también",
+      "tampoco"
+     ],
+     "reponse": "también",
+     "pourquoi": "ajouter une idée"
+    }
+   ],
+   "regle": "Commencer : primero, para empezar, al principio\nAjouter : y / e, también, además, tampoco\nOpposer : pero, sin embargo, aunque\nCause : porque, como (en début de phrase), ya que\nConséquence : por eso, así que, por lo tanto\nFinir : al final, por fin, en resumen"
+  },
+  {
+   "id": "preguntas",
+   "titre": "Les mots interrogatifs",
+   "notion": "Questions",
+   "seance": 6,
+   "type": "choix",
+   "consigne": "Choisis le bon mot interrogatif.",
+   "items": [
+    {
+     "texte": "¿___ te llamas?",
+     "options": [
+      "Cómo",
+      "Qué",
+      "Quién",
+      "Dónde"
+     ],
+     "reponse": "Cómo"
+    },
+    {
+     "texte": "¿___ años tienes?",
+     "options": [
+      "Qué",
+      "Cuántos",
+      "Cuándo",
+      "Cómo"
+     ],
+     "reponse": "Cuántos",
+     "pourquoi": "combien = cuántos (pas « qué años »)"
+    },
+    {
+     "texte": "¿___ vives?",
+     "options": [
+      "Dónde",
+      "Cuándo",
+      "Qué",
+      "Cuántos"
+     ],
+     "reponse": "Dónde"
+    },
+    {
+     "texte": "¿___ estudias?",
+     "options": [
+      "Qué",
+      "Quién",
+      "Dónde",
+      "Cuándo"
+     ],
+     "reponse": "Qué"
+    },
+    {
+     "texte": "¿___ fuiste el verano pasado?",
+     "options": [
+      "Adónde",
+      "Cuándo",
+      "Cómo",
+      "Qué"
+     ],
+     "reponse": "Adónde",
+     "pourquoi": "la direction : adónde"
+    },
+    {
+     "texte": "¿___ fuiste al cine por última vez?",
+     "options": [
+      "Cuándo",
+      "Dónde",
+      "Quién",
+      "Cuántos"
+     ],
+     "reponse": "Cuándo"
+    },
+    {
+     "texte": "¿___ saliste?",
+     "options": [
+      "Con quién",
+      "Quién",
+      "Cuántos",
+      "Por qué"
+     ],
+     "reponse": "Con quién"
+    },
+    {
+     "texte": "¿___ empezaste el primer día?",
+     "options": [
+      "A qué hora",
+      "Cuántos",
+      "Quién",
+      "Adónde"
+     ],
+     "reponse": "A qué hora"
+    },
+    {
+     "texte": "¿___ te gusta el español?",
+     "options": [
+      "Por qué",
+      "Porque",
+      "Cuántos",
+      "Quién"
+     ],
+     "reponse": "Por qué",
+     "pourquoi": "pourquoi = por qué, en deux mots"
+    },
+    {
+     "texte": "Estudio español ___ quiero trabajar en España.",
+     "options": [
+      "porque",
+      "por qué",
+      "como",
+      "cuando"
+     ],
+     "reponse": "porque",
+     "pourquoi": "parce que = porque, en un mot"
+    },
+    {
+     "texte": "¿Qué película viste? ¿Te ___?",
+     "options": [
+      "gustó",
+      "gusta"
+     ],
+     "reponse": "gustó",
+     "pourquoi": "un film déjà vu → passé simple"
+    },
+    {
+     "texte": "¿Cuándo ___ al cine por última vez?",
+     "options": [
+      "fuiste",
+      "fue",
+      "vas"
+     ],
+     "reponse": "fuiste",
+     "pourquoi": "on tutoie : tú → fuiste"
+    }
+   ],
+   "regle": "Les mots interrogatifs portent toujours un accent :\n¿qué? ¿quién? ¿dónde? ¿adónde? ¿cuándo? ¿cómo? ¿por qué? ¿cuánto/a? ¿cuántos/as? ¿cuál? ¿a qué hora? ¿con quién?"
+  },
+  {
+   "id": "temps-texte",
+   "titre": "Présent, passé ou futur ?",
+   "notion": "Les trois temps",
+   "seance": 5,
+   "type": "choix",
+   "consigne": "Ces verbes viennent du courriel de Hugo : à quel temps sont-ils ?",
+   "items": [
+    {
+     "texte": "hago",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Présent"
+    },
+    {
+     "texte": "fue",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Passé simple"
+    },
+    {
+     "texte": "empiezo",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Présent"
+    },
+    {
+     "texte": "visitó",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Passé simple"
+    },
+    {
+     "texte": "voy a volver",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Futur proche"
+    },
+    {
+     "texte": "hice",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Passé simple"
+    },
+    {
+     "texte": "me gusta",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Présent"
+    },
+    {
+     "texte": "firmó",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Passé simple"
+    },
+    {
+     "texte": "comimos",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Passé simple"
+    },
+    {
+     "texte": "vas a hacer",
+     "options": [
+      "Présent",
+      "Passé simple",
+      "Futur proche"
+     ],
+     "reponse": "Futur proche"
+    }
+   ],
+   "regle": "Présent : hago, empiezo. Passé simple : fue, hice, firmó (accent à él pour les réguliers). Futur proche : ir a + infinitif."
+  },
+  {
+   "id": "oficina-definiciones",
+   "titre": "El mundo de la empresa : définitions",
+   "notion": "Vocabulaire",
+   "seance": 1,
+   "type": "choix",
+   "consigne": "Quel mot correspond à la définition ?",
+   "items": [
+    {
+     "texte": "Persona que vende productos o servicios a la empresa.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "el proveedor"
+    },
+    {
+     "texte": "Documento que indica el precio que hay que pagar.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "la factura"
+    },
+    {
+     "texte": "Persona que hace prácticas en una empresa.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "el becario"
+    },
+    {
+     "texte": "Documento que calcula el precio antes de hacer un trabajo.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "el presupuesto"
+    },
+    {
+     "texte": "Lugar donde se recibe a los clientes.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "la recepción"
+    },
+    {
+     "texte": "Documento que acompaña la mercancía cuando llega.",
+     "options": [
+      "la factura",
+      "el proveedor",
+      "el presupuesto",
+      "el becario",
+      "el albarán",
+      "la recepción"
+     ],
+     "reponse": "el albarán"
+    }
+   ]
+  },
+  {
+   "id": "oficina-completa",
+   "titre": "El mundo de la empresa : complète",
+   "notion": "Vocabulaire",
+   "seance": 1,
+   "type": "choix",
+   "consigne": "Complète avec le bon mot.",
+   "items": [
+    {
+     "texte": "Mi ___ es de nueve de la mañana a cinco de la tarde.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "horario"
+    },
+    {
+     "texte": "La jefa no puede hablar ahora, está en una ___.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "reunión"
+    },
+    {
+     "texte": "El cliente llama porque su ___ no ha llegado.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "pedido"
+    },
+    {
+     "texte": "Hay que ___ todas las facturas en la carpeta azul.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "archivar"
+    },
+    {
+     "texte": "No puedo imprimir el documento: la ___ no funciona.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "impresora"
+    },
+    {
+     "texte": "Te mando la información por ___.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "correo electrónico"
+    },
+    {
+     "texte": "En España, el ___ se paga normalmente a final de mes.",
+     "options": [
+      "impresora",
+      "reunión",
+      "pedido",
+      "archivar",
+      "horario",
+      "sueldo",
+      "correo electrónico"
+     ],
+     "reponse": "sueldo"
+    }
+   ]
+  },
+  {
+   "id": "intrus",
+   "titre": "Cherche l'intrus",
+   "notion": "Vocabulaire",
+   "seance": 1,
+   "type": "choix",
+   "consigne": "Quel mot ne va pas avec les autres ?",
+   "items": [
+    {
+     "texte": "factura · presupuesto · grapadora · albarán · recibo",
+     "options": [
+      "factura",
+      "presupuesto",
+      "grapadora",
+      "albarán",
+      "recibo"
+     ],
+     "reponse": "grapadora",
+     "pourquoi": "c'est un objet de bureau, les autres sont des documents"
+    },
+    {
+     "texte": "ordenador · impresora · jefe · fotocopiadora",
+     "options": [
+      "ordenador",
+      "impresora",
+      "jefe",
+      "fotocopiadora"
+     ],
+     "reponse": "jefe",
+     "pourquoi": "c'est une personne, les autres sont des machines"
+    },
+    {
+     "texte": "archivar · imprimir · redactar · vacaciones",
+     "options": [
+      "archivar",
+      "imprimir",
+      "redactar",
+      "vacaciones"
+     ],
+     "reponse": "vacaciones",
+     "pourquoi": "c'est un nom, les autres sont des verbes"
+    },
+    {
+     "texte": "puntual · amable · sueldo · organizado",
+     "options": [
+      "puntual",
+      "amable",
+      "sueldo",
+      "organizado"
+     ],
+     "reponse": "sueldo",
+     "pourquoi": "ce n'est pas une qualité"
+    }
+   ]
+  },
+  {
+   "id": "jota",
+   "titre": "Jota ou « g » dur ?",
+   "notion": "Prononciation",
+   "seance": 4,
+   "type": "choix",
+   "consigne": "Écoute le mot : quel son entends-tu ?",
+   "items": [
+    {
+     "texte": "el gerente",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "los gastos",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "G dur (comme « gare »)",
+     "pourquoi": "ga, go, gu, gue, gui → g dur"
+    },
+    {
+     "texte": "la agenda",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "la gestión",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "el jefe",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "la garantía",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "G dur (comme « gare »)",
+     "pourquoi": "ga, go, gu, gue, gui → g dur"
+    },
+    {
+     "texte": "la página",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "el seguro",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "G dur (comme « gare »)",
+     "pourquoi": "ga, go, gu, gue, gui → g dur"
+    },
+    {
+     "texte": "el trabajo",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "la guía",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "G dur (comme « gare »)",
+     "pourquoi": "ga, go, gu, gue, gui → g dur"
+    },
+    {
+     "texte": "el ingeniero",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "Jota (comme « Bach »)",
+     "pourquoi": "j, ge, gi → jota"
+    },
+    {
+     "texte": "pagué",
+     "options": [
+      "Jota (comme « Bach »)",
+      "G dur (comme « gare »)"
+     ],
+     "reponse": "G dur (comme « gare »)",
+     "pourquoi": "ga, go, gu, gue, gui → g dur"
+    }
+   ],
+   "regle": "J, GE, GI = la jota, un son qui racle la gorge.\nGA, GO, GU, GUE, GUI = un « g » dur ; le u de gue / gui ne se prononce pas."
+  },
+  {
+   "id": "syllabe",
+   "titre": "L'accent tonique",
+   "notion": "Prononciation",
+   "seance": 4,
+   "type": "syllabe",
+   "consigne": "Où tombe la voix ? Touche la syllabe accentuée.",
+   "items": [
+    {
+     "syllabes": [
+      "em",
+      "pre",
+      "sa"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "tra",
+      "ba",
+      "jar"
+     ],
+     "tonique": 2
+    },
+    {
+     "syllabes": [
+      "fac",
+      "tu",
+      "ra"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "or",
+      "de",
+      "na",
+      "dor"
+     ],
+     "tonique": 3
+    },
+    {
+     "syllabes": [
+      "clien",
+      "te"
+     ],
+     "tonique": 0
+    },
+    {
+     "syllabes": [
+      "con",
+      "ta",
+      "ble"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "pa",
+      "pel"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "do",
+      "cu",
+      "men",
+      "to"
+     ],
+     "tonique": 2
+    },
+    {
+     "syllabes": [
+      "te",
+      "lé",
+      "fo",
+      "no"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "reu",
+      "nión"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "o",
+      "fi",
+      "ci",
+      "na"
+     ],
+     "tonique": 2
+    },
+    {
+     "syllabes": [
+      "al",
+      "ma",
+      "cén"
+     ],
+     "tonique": 2
+    },
+    {
+     "syllabes": [
+      "ho",
+      "ra",
+      "rio"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "ges",
+      "tión"
+     ],
+     "tonique": 1
+    },
+    {
+     "syllabes": [
+      "in",
+      "for",
+      "má",
+      "ti",
+      "ca"
+     ],
+     "tonique": 2
+    },
+    {
+     "syllabes": [
+      "de",
+      "par",
+      "ta",
+      "men",
+      "to"
+     ],
+     "tonique": 3
+    }
+   ],
+   "regle": "Le mot finit par une voyelle, n ou s → avant-dernière syllabe : emPREsa.\nAutre consonne → dernière syllabe : trabaJAR.\nUn accent écrit gagne toujours : teLÉfono, reuNIÓN."
+  }
+ ]
+}

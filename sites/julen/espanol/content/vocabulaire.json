@@ -1,0 +1,2704 @@
+{
+ "themes": [
+  {
+   "id": "presentacion",
+   "titre": "Me presento: la familia y la personalidad",
+   "mots": [
+    {
+     "es": "el nombre",
+     "fr": "le prénom"
+    },
+    {
+     "es": "el apellido",
+     "fr": "le nom de famille"
+    },
+    {
+     "es": "la edad",
+     "fr": "l'âge"
+    },
+    {
+     "es": "el cumpleaños",
+     "fr": "l'anniversaire"
+    },
+    {
+     "es": "nacer",
+     "fr": "naître"
+    },
+    {
+     "es": "los padres",
+     "fr": "les parents"
+    },
+    {
+     "es": "el padre",
+     "fr": "le père"
+    },
+    {
+     "es": "la madre",
+     "fr": "la mère"
+    },
+    {
+     "es": "el hermano",
+     "fr": "le frère"
+    },
+    {
+     "es": "la hermana",
+     "fr": "la sœur"
+    },
+    {
+     "es": "el abuelo",
+     "fr": "le grand-père"
+    },
+    {
+     "es": "la abuela",
+     "fr": "la grand-mère"
+    },
+    {
+     "es": "el tío",
+     "fr": "l'oncle"
+    },
+    {
+     "es": "la tía",
+     "fr": "la tante"
+    },
+    {
+     "es": "el primo / la prima",
+     "fr": "le cousin / la cousine"
+    },
+    {
+     "es": "el hijo / la hija",
+     "fr": "le fils / la fille"
+    },
+    {
+     "es": "el marido",
+     "fr": "le mari"
+    },
+    {
+     "es": "la mujer",
+     "fr": "la femme, l'épouse"
+    },
+    {
+     "es": "el novio / la novia",
+     "fr": "le petit ami / la petite amie"
+    },
+    {
+     "es": "soltero/a",
+     "fr": "célibataire"
+    },
+    {
+     "es": "alto/a",
+     "fr": "grand(e)"
+    },
+    {
+     "es": "bajo/a",
+     "fr": "petit(e)"
+    },
+    {
+     "es": "delgado/a",
+     "fr": "mince"
+    },
+    {
+     "es": "rubio/a",
+     "fr": "blond(e)"
+    },
+    {
+     "es": "moreno/a",
+     "fr": "brun(e)"
+    },
+    {
+     "es": "pelirrojo/a",
+     "fr": "roux / rousse"
+    },
+    {
+     "es": "el pelo",
+     "fr": "les cheveux"
+    },
+    {
+     "es": "los ojos",
+     "fr": "les yeux"
+    },
+    {
+     "es": "simpático/a",
+     "fr": "sympathique"
+    },
+    {
+     "es": "antipático/a",
+     "fr": "antipathique"
+    },
+    {
+     "es": "tímido/a",
+     "fr": "timide"
+    },
+    {
+     "es": "divertido/a",
+     "fr": "drôle, amusant(e)"
+    },
+    {
+     "es": "serio/a",
+     "fr": "sérieux / sérieuse"
+    },
+    {
+     "es": "trabajador/a",
+     "fr": "travailleur / travailleuse"
+    },
+    {
+     "es": "perezoso/a",
+     "fr": "paresseux / paresseuse"
+    },
+    {
+     "es": "amable",
+     "fr": "gentil(le), aimable"
+    },
+    {
+     "es": "cariñoso/a",
+     "fr": "affectueux / affectueuse"
+    },
+    {
+     "es": "hablador/a",
+     "fr": "bavard(e)"
+    },
+    {
+     "es": "tranquilo/a",
+     "fr": "calme"
+    },
+    {
+     "es": "celoso/a",
+     "fr": "jaloux / jalouse"
+    }
+   ]
+  },
+  {
+   "id": "cotidiana",
+   "titre": "La vida cotidiana y el tiempo",
+   "mots": [
+    {
+     "es": "despertarse",
+     "fr": "se réveiller"
+    },
+    {
+     "es": "levantarse",
+     "fr": "se lever"
+    },
+    {
+     "es": "ducharse",
+     "fr": "se doucher"
+    },
+    {
+     "es": "vestirse",
+     "fr": "s'habiller"
+    },
+    {
+     "es": "desayunar",
+     "fr": "prendre le petit-déjeuner"
+    },
+    {
+     "es": "comer",
+     "fr": "manger, déjeuner"
+    },
+    {
+     "es": "cenar",
+     "fr": "dîner"
+    },
+    {
+     "es": "acostarse",
+     "fr": "se coucher"
+    },
+    {
+     "es": "el lunes",
+     "fr": "lundi"
+    },
+    {
+     "es": "el martes",
+     "fr": "mardi"
+    },
+    {
+     "es": "el miércoles",
+     "fr": "mercredi"
+    },
+    {
+     "es": "el jueves",
+     "fr": "jeudi"
+    },
+    {
+     "es": "el viernes",
+     "fr": "vendredi"
+    },
+    {
+     "es": "el sábado",
+     "fr": "samedi"
+    },
+    {
+     "es": "el domingo",
+     "fr": "dimanche"
+    },
+    {
+     "es": "el fin de semana",
+     "fr": "le week-end"
+    },
+    {
+     "es": "hoy",
+     "fr": "aujourd'hui"
+    },
+    {
+     "es": "ayer",
+     "fr": "hier"
+    },
+    {
+     "es": "mañana",
+     "fr": "demain"
+    },
+    {
+     "es": "anteayer",
+     "fr": "avant-hier"
+    },
+    {
+     "es": "pasado mañana",
+     "fr": "après-demain"
+    },
+    {
+     "es": "la mañana",
+     "fr": "le matin"
+    },
+    {
+     "es": "la tarde",
+     "fr": "l'après-midi, le soir"
+    },
+    {
+     "es": "la noche",
+     "fr": "la nuit, le soir"
+    },
+    {
+     "es": "el mediodía",
+     "fr": "midi"
+    },
+    {
+     "es": "la semana",
+     "fr": "la semaine"
+    },
+    {
+     "es": "el mes",
+     "fr": "le mois"
+    },
+    {
+     "es": "el año",
+     "fr": "l'année"
+    },
+    {
+     "es": "enero",
+     "fr": "janvier"
+    },
+    {
+     "es": "febrero",
+     "fr": "février"
+    },
+    {
+     "es": "marzo",
+     "fr": "mars"
+    },
+    {
+     "es": "abril",
+     "fr": "avril"
+    },
+    {
+     "es": "mayo",
+     "fr": "mai"
+    },
+    {
+     "es": "junio",
+     "fr": "juin"
+    },
+    {
+     "es": "julio",
+     "fr": "juillet"
+    },
+    {
+     "es": "agosto",
+     "fr": "août"
+    },
+    {
+     "es": "septiembre",
+     "fr": "septembre"
+    },
+    {
+     "es": "octubre",
+     "fr": "octobre"
+    },
+    {
+     "es": "noviembre",
+     "fr": "novembre"
+    },
+    {
+     "es": "diciembre",
+     "fr": "décembre"
+    },
+    {
+     "es": "la primavera",
+     "fr": "le printemps"
+    },
+    {
+     "es": "el verano",
+     "fr": "l'été"
+    },
+    {
+     "es": "el otoño",
+     "fr": "l'automne"
+    },
+    {
+     "es": "el invierno",
+     "fr": "l'hiver"
+    },
+    {
+     "es": "temprano",
+     "fr": "tôt"
+    },
+    {
+     "es": "tarde",
+     "fr": "tard"
+    },
+    {
+     "es": "a menudo",
+     "fr": "souvent"
+    },
+    {
+     "es": "todos los días",
+     "fr": "tous les jours"
+    }
+   ]
+  },
+  {
+   "id": "instituto",
+   "titre": "El instituto y los estudios",
+   "mots": [
+    {
+     "es": "el instituto",
+     "fr": "le lycée"
+    },
+    {
+     "es": "el colegio",
+     "fr": "l'école, le collège"
+    },
+    {
+     "es": "el aula",
+     "fr": "la salle de classe"
+    },
+    {
+     "es": "el profesor / la profesora",
+     "fr": "le / la professeur"
+    },
+    {
+     "es": "el alumno / la alumna",
+     "fr": "l'élève"
+    },
+    {
+     "es": "el compañero de clase",
+     "fr": "le camarade de classe"
+    },
+    {
+     "es": "la asignatura",
+     "fr": "la matière"
+    },
+    {
+     "es": "el horario",
+     "fr": "l'emploi du temps"
+    },
+    {
+     "es": "el recreo",
+     "fr": "la récréation"
+    },
+    {
+     "es": "los deberes",
+     "fr": "les devoirs"
+    },
+    {
+     "es": "el examen",
+     "fr": "l'examen"
+    },
+    {
+     "es": "la nota",
+     "fr": "la note"
+    },
+    {
+     "es": "aprobar",
+     "fr": "réussir (un examen)"
+    },
+    {
+     "es": "suspender",
+     "fr": "échouer, rater"
+    },
+    {
+     "es": "repasar",
+     "fr": "réviser"
+    },
+    {
+     "es": "el cuaderno",
+     "fr": "le cahier"
+    },
+    {
+     "es": "el libro",
+     "fr": "le livre"
+    },
+    {
+     "es": "el bolígrafo / el boli",
+     "fr": "le stylo"
+    },
+    {
+     "es": "el lápiz",
+     "fr": "le crayon"
+    },
+    {
+     "es": "la goma",
+     "fr": "la gomme"
+    },
+    {
+     "es": "la regla",
+     "fr": "la règle"
+    },
+    {
+     "es": "la mochila",
+     "fr": "le sac à dos"
+    },
+    {
+     "es": "la pizarra",
+     "fr": "le tableau"
+    },
+    {
+     "es": "el diccionario",
+     "fr": "le dictionnaire"
+    },
+    {
+     "es": "las matemáticas",
+     "fr": "les mathématiques"
+    },
+    {
+     "es": "la historia",
+     "fr": "l'histoire"
+    },
+    {
+     "es": "la economía",
+     "fr": "l'économie"
+    },
+    {
+     "es": "el derecho",
+     "fr": "le droit"
+    },
+    {
+     "es": "la contabilidad",
+     "fr": "la comptabilité"
+    },
+    {
+     "es": "la informática",
+     "fr": "l'informatique"
+    },
+    {
+     "es": "el bachillerato",
+     "fr": "le lycée, le baccalauréat"
+    },
+    {
+     "es": "la formación profesional",
+     "fr": "la formation professionnelle"
+    },
+    {
+     "es": "el título",
+     "fr": "le diplôme"
+    },
+    {
+     "es": "la beca",
+     "fr": "la bourse (d'études)"
+    },
+    {
+     "es": "la universidad",
+     "fr": "l'université"
+    },
+    {
+     "es": "matricularse",
+     "fr": "s'inscrire"
+    }
+   ]
+  },
+  {
+   "id": "empresa",
+   "titre": "La empresa y los oficios",
+   "mots": [
+    {
+     "es": "la empresa",
+     "fr": "l'entreprise"
+    },
+    {
+     "es": "la sociedad",
+     "fr": "la société"
+    },
+    {
+     "es": "la sede",
+     "fr": "le siège"
+    },
+    {
+     "es": "la sucursal",
+     "fr": "la succursale, l'agence"
+    },
+    {
+     "es": "la fábrica",
+     "fr": "l'usine"
+    },
+    {
+     "es": "el almacén",
+     "fr": "l'entrepôt"
+    },
+    {
+     "es": "la tienda",
+     "fr": "le magasin"
+    },
+    {
+     "es": "el departamento",
+     "fr": "le service, le département"
+    },
+    {
+     "es": "los recursos humanos",
+     "fr": "les ressources humaines"
+    },
+    {
+     "es": "la plantilla",
+     "fr": "le personnel, l'effectif"
+    },
+    {
+     "es": "el / la jefe/a",
+     "fr": "le / la chef(fe)"
+    },
+    {
+     "es": "el / la gerente",
+     "fr": "le / la gérant(e)"
+    },
+    {
+     "es": "el / la empleado/a",
+     "fr": "l'employé(e)"
+    },
+    {
+     "es": "el obrero / la obrera",
+     "fr": "l'ouvrier / l'ouvrière"
+    },
+    {
+     "es": "el / la socio/a",
+     "fr": "l'associé(e)"
+    },
+    {
+     "es": "el / la autónomo/a",
+     "fr": "le / la travailleur(se) indépendant(e)"
+    },
+    {
+     "es": "el / la secretario/a",
+     "fr": "le / la secrétaire"
+    },
+    {
+     "es": "el / la contable",
+     "fr": "le / la comptable"
+    },
+    {
+     "es": "el / la comercial",
+     "fr": "le / la commercial(e)"
+    },
+    {
+     "es": "el / la vendedor/a",
+     "fr": "le vendeur / la vendeuse"
+    },
+    {
+     "es": "el / la cajero/a",
+     "fr": "le caissier / la caissière"
+    },
+    {
+     "es": "el / la abogado/a",
+     "fr": "l'avocat(e)"
+    },
+    {
+     "es": "el / la médico/a",
+     "fr": "le médecin"
+    },
+    {
+     "es": "el / la enfermero/a",
+     "fr": "l'infirmier / l'infirmière"
+    },
+    {
+     "es": "el / la camarero/a",
+     "fr": "le serveur / la serveuse"
+    },
+    {
+     "es": "el / la cocinero/a",
+     "fr": "le / la cuisinier(ère)"
+    },
+    {
+     "es": "el / la conductor/a",
+     "fr": "le / la chauffeur"
+    },
+    {
+     "es": "el / la funcionario/a",
+     "fr": "le / la fonctionnaire"
+    },
+    {
+     "es": "el / la peluquero/a",
+     "fr": "le / la coiffeur(se)"
+    },
+    {
+     "es": "el / la periodista",
+     "fr": "le / la journaliste"
+    },
+    {
+     "es": "el / la ingeniero/a",
+     "fr": "l'ingénieur(e)"
+    },
+    {
+     "es": "el / la bombero/a",
+     "fr": "le / la pompier"
+    },
+    {
+     "es": "el / la agricultor/a",
+     "fr": "l'agriculteur / l'agricultrice"
+    },
+    {
+     "es": "el / la informático/a",
+     "fr": "l'informaticien(ne)"
+    },
+    {
+     "es": "el / la mecánico/a",
+     "fr": "le / la mécanicien(ne)"
+    },
+    {
+     "es": "el / la policía",
+     "fr": "le policier / la policière"
+    }
+   ]
+  },
+  {
+   "id": "oficina",
+   "titre": "La oficina y las tareas administrativas",
+   "mots": [
+    {
+     "es": "el despacho",
+     "fr": "le bureau (la pièce)"
+    },
+    {
+     "es": "el escritorio",
+     "fr": "le bureau (le meuble)"
+    },
+    {
+     "es": "la silla",
+     "fr": "la chaise"
+    },
+    {
+     "es": "el ordenador",
+     "fr": "l'ordinateur"
+    },
+    {
+     "es": "el portátil",
+     "fr": "l'ordinateur portable"
+    },
+    {
+     "es": "la pantalla",
+     "fr": "l'écran"
+    },
+    {
+     "es": "el teclado",
+     "fr": "le clavier"
+    },
+    {
+     "es": "el ratón",
+     "fr": "la souris"
+    },
+    {
+     "es": "la impresora",
+     "fr": "l'imprimante"
+    },
+    {
+     "es": "la fotocopiadora",
+     "fr": "la photocopieuse"
+    },
+    {
+     "es": "el archivador",
+     "fr": "le classeur"
+    },
+    {
+     "es": "la carpeta",
+     "fr": "la chemise, le dossier"
+    },
+    {
+     "es": "el expediente",
+     "fr": "le dossier (administratif)"
+    },
+    {
+     "es": "la grapadora",
+     "fr": "l'agrafeuse"
+    },
+    {
+     "es": "el clip",
+     "fr": "le trombone"
+    },
+    {
+     "es": "el sobre",
+     "fr": "l'enveloppe"
+    },
+    {
+     "es": "el sello",
+     "fr": "le timbre, le tampon"
+    },
+    {
+     "es": "la hoja",
+     "fr": "la feuille"
+    },
+    {
+     "es": "el formulario",
+     "fr": "le formulaire"
+    },
+    {
+     "es": "el informe",
+     "fr": "le rapport"
+    },
+    {
+     "es": "el acta",
+     "fr": "le compte rendu, le procès-verbal"
+    },
+    {
+     "es": "la agenda",
+     "fr": "l'agenda"
+    },
+    {
+     "es": "la reunión",
+     "fr": "la réunion"
+    },
+    {
+     "es": "la cita",
+     "fr": "le rendez-vous"
+    },
+    {
+     "es": "el plazo",
+     "fr": "le délai"
+    },
+    {
+     "es": "la fecha límite",
+     "fr": "la date limite"
+    },
+    {
+     "es": "archivar",
+     "fr": "archiver, classer"
+    },
+    {
+     "es": "imprimir",
+     "fr": "imprimer"
+    },
+    {
+     "es": "escanear",
+     "fr": "scanner"
+    },
+    {
+     "es": "rellenar",
+     "fr": "remplir"
+    },
+    {
+     "es": "firmar",
+     "fr": "signer"
+    },
+    {
+     "es": "adjuntar",
+     "fr": "joindre"
+    },
+    {
+     "es": "guardar",
+     "fr": "enregistrer, ranger"
+    },
+    {
+     "es": "borrar",
+     "fr": "effacer, supprimer"
+    },
+    {
+     "es": "la contraseña",
+     "fr": "le mot de passe"
+    },
+    {
+     "es": "la base de datos",
+     "fr": "la base de données"
+    },
+    {
+     "es": "la hoja de cálculo",
+     "fr": "le tableur"
+    },
+    {
+     "es": "el archivo",
+     "fr": "le fichier, les archives"
+    },
+    {
+     "es": "el procesador de textos",
+     "fr": "le traitement de texte"
+    },
+    {
+     "es": "la tarea",
+     "fr": "la tâche"
+    }
+   ]
+  },
+  {
+   "id": "telefono",
+   "titre": "El teléfono y el correo electrónico",
+   "mots": [
+    {
+     "es": "la llamada",
+     "fr": "l'appel"
+    },
+    {
+     "es": "llamar por teléfono",
+     "fr": "téléphoner"
+    },
+    {
+     "es": "el móvil",
+     "fr": "le téléphone portable"
+    },
+    {
+     "es": "marcar un número",
+     "fr": "composer un numéro"
+    },
+    {
+     "es": "descolgar",
+     "fr": "décrocher"
+    },
+    {
+     "es": "colgar",
+     "fr": "raccrocher"
+    },
+    {
+     "es": "está comunicando",
+     "fr": "c'est occupé"
+    },
+    {
+     "es": "el contestador",
+     "fr": "le répondeur"
+    },
+    {
+     "es": "el recado",
+     "fr": "le message"
+    },
+    {
+     "es": "dejar un recado",
+     "fr": "laisser un message"
+    },
+    {
+     "es": "devolver la llamada",
+     "fr": "rappeler"
+    },
+    {
+     "es": "¿De parte de quién?",
+     "fr": "C'est de la part de qui ?"
+    },
+    {
+     "es": "No cuelgue, por favor.",
+     "fr": "Ne quittez pas, s'il vous plaît."
+    },
+    {
+     "es": "Le paso con…",
+     "fr": "Je vous passe…"
+    },
+    {
+     "es": "¿Me lo puede deletrear?",
+     "fr": "Pouvez-vous me l'épeler ?"
+    },
+    {
+     "es": "¿En qué puedo ayudarle?",
+     "fr": "En quoi puis-je vous aider ?"
+    },
+    {
+     "es": "Está en una reunión.",
+     "fr": "Il / Elle est en réunion."
+    },
+    {
+     "es": "el correo electrónico",
+     "fr": "le courriel, l'e-mail"
+    },
+    {
+     "es": "la dirección de correo",
+     "fr": "l'adresse e-mail"
+    },
+    {
+     "es": "la arroba",
+     "fr": "l'arobase (@)"
+    },
+    {
+     "es": "el asunto",
+     "fr": "l'objet (d'un mail)"
+    },
+    {
+     "es": "el archivo adjunto",
+     "fr": "la pièce jointe"
+    },
+    {
+     "es": "reenviar",
+     "fr": "transférer"
+    },
+    {
+     "es": "Estimado/a señor/a:",
+     "fr": "Madame, Monsieur, (formule d'appel)"
+    },
+    {
+     "es": "Le escribo para…",
+     "fr": "Je vous écris pour…"
+    },
+    {
+     "es": "Le agradezco…",
+     "fr": "Je vous remercie…"
+    },
+    {
+     "es": "Disculpe las molestias.",
+     "fr": "Excusez-nous pour la gêne occasionnée."
+    },
+    {
+     "es": "Quedo a la espera de su respuesta.",
+     "fr": "Dans l'attente de votre réponse."
+    },
+    {
+     "es": "Atentamente",
+     "fr": "Cordialement"
+    },
+    {
+     "es": "Un saludo",
+     "fr": "Bien à vous"
+    },
+    {
+     "es": "la videollamada",
+     "fr": "l'appel vidéo"
+    }
+   ]
+  },
+  {
+   "id": "comercio",
+   "titre": "El comercio, las ventas y la contabilidad",
+   "mots": [
+    {
+     "es": "el comercio",
+     "fr": "le commerce"
+    },
+    {
+     "es": "el producto",
+     "fr": "le produit"
+    },
+    {
+     "es": "el precio",
+     "fr": "le prix"
+    },
+    {
+     "es": "caro/a",
+     "fr": "cher / chère"
+    },
+    {
+     "es": "barato/a",
+     "fr": "bon marché, pas cher"
+    },
+    {
+     "es": "el descuento",
+     "fr": "la remise, la réduction"
+    },
+    {
+     "es": "las rebajas",
+     "fr": "les soldes"
+    },
+    {
+     "es": "la oferta",
+     "fr": "l'offre, la promotion"
+    },
+    {
+     "es": "la demanda",
+     "fr": "la demande"
+    },
+    {
+     "es": "el pedido",
+     "fr": "la commande"
+    },
+    {
+     "es": "hacer un pedido",
+     "fr": "passer une commande"
+    },
+    {
+     "es": "la entrega",
+     "fr": "la livraison"
+    },
+    {
+     "es": "entregar",
+     "fr": "livrer, remettre"
+    },
+    {
+     "es": "el plazo de entrega",
+     "fr": "le délai de livraison"
+    },
+    {
+     "es": "el envío",
+     "fr": "l'envoi, l'expédition"
+    },
+    {
+     "es": "el albarán",
+     "fr": "le bon de livraison"
+    },
+    {
+     "es": "la factura",
+     "fr": "la facture"
+    },
+    {
+     "es": "el presupuesto",
+     "fr": "le devis, le budget"
+    },
+    {
+     "es": "el recibo",
+     "fr": "le reçu"
+    },
+    {
+     "es": "el IVA",
+     "fr": "la TVA"
+    },
+    {
+     "es": "el pago",
+     "fr": "le paiement"
+    },
+    {
+     "es": "pagar al contado",
+     "fr": "payer comptant"
+    },
+    {
+     "es": "pagar a plazos",
+     "fr": "payer en plusieurs fois"
+    },
+    {
+     "es": "la tarjeta de crédito",
+     "fr": "la carte bancaire"
+    },
+    {
+     "es": "la transferencia",
+     "fr": "le virement"
+    },
+    {
+     "es": "cobrar",
+     "fr": "encaisser, toucher"
+    },
+    {
+     "es": "el / la proveedor/a",
+     "fr": "le fournisseur"
+    },
+    {
+     "es": "la mercancía",
+     "fr": "la marchandise"
+    },
+    {
+     "es": "las existencias",
+     "fr": "le stock"
+    },
+    {
+     "es": "el inventario",
+     "fr": "l'inventaire"
+    },
+    {
+     "es": "los ingresos",
+     "fr": "les recettes, les revenus"
+    },
+    {
+     "es": "los gastos",
+     "fr": "les dépenses, les frais"
+    },
+    {
+     "es": "el beneficio",
+     "fr": "le bénéfice"
+    },
+    {
+     "es": "la pérdida",
+     "fr": "la perte"
+    },
+    {
+     "es": "el balance",
+     "fr": "le bilan"
+    },
+    {
+     "es": "la cuenta bancaria",
+     "fr": "le compte bancaire"
+    },
+    {
+     "es": "el préstamo",
+     "fr": "le prêt"
+    },
+    {
+     "es": "la deuda",
+     "fr": "la dette"
+    },
+    {
+     "es": "el impuesto",
+     "fr": "l'impôt, la taxe"
+    },
+    {
+     "es": "la reclamación",
+     "fr": "la réclamation"
+    },
+    {
+     "es": "la garantía",
+     "fr": "la garantie"
+    },
+    {
+     "es": "devolver",
+     "fr": "rendre, rembourser"
+    }
+   ]
+  },
+  {
+   "id": "empleo",
+   "titre": "Buscar trabajo",
+   "mots": [
+    {
+     "es": "buscar trabajo",
+     "fr": "chercher du travail"
+    },
+    {
+     "es": "el empleo",
+     "fr": "l'emploi"
+    },
+    {
+     "es": "el paro",
+     "fr": "le chômage"
+    },
+    {
+     "es": "estar en paro",
+     "fr": "être au chômage"
+    },
+    {
+     "es": "la oferta de empleo",
+     "fr": "l'offre d'emploi"
+    },
+    {
+     "es": "el anuncio",
+     "fr": "l'annonce"
+    },
+    {
+     "es": "el currículum (CV)",
+     "fr": "le CV"
+    },
+    {
+     "es": "la carta de presentación",
+     "fr": "la lettre de motivation"
+    },
+    {
+     "es": "solicitar un puesto",
+     "fr": "postuler à un poste"
+    },
+    {
+     "es": "el / la candidato/a",
+     "fr": "le / la candidat(e)"
+    },
+    {
+     "es": "la entrevista de trabajo",
+     "fr": "l'entretien d'embauche"
+    },
+    {
+     "es": "la experiencia",
+     "fr": "l'expérience"
+    },
+    {
+     "es": "las competencias",
+     "fr": "les compétences"
+    },
+    {
+     "es": "los idiomas",
+     "fr": "les langues"
+    },
+    {
+     "es": "el puesto",
+     "fr": "le poste"
+    },
+    {
+     "es": "el contrato",
+     "fr": "le contrat"
+    },
+    {
+     "es": "el contrato indefinido",
+     "fr": "le CDI"
+    },
+    {
+     "es": "el contrato temporal",
+     "fr": "le CDD"
+    },
+    {
+     "es": "las prácticas",
+     "fr": "le stage"
+    },
+    {
+     "es": "el / la becario/a",
+     "fr": "le / la stagiaire"
+    },
+    {
+     "es": "la jornada completa",
+     "fr": "le temps plein"
+    },
+    {
+     "es": "la media jornada",
+     "fr": "le mi-temps"
+    },
+    {
+     "es": "el sueldo",
+     "fr": "le salaire"
+    },
+    {
+     "es": "la nómina",
+     "fr": "la fiche de paie"
+    },
+    {
+     "es": "las vacaciones",
+     "fr": "les vacances, les congés"
+    },
+    {
+     "es": "contratar",
+     "fr": "embaucher"
+    },
+    {
+     "es": "despedir",
+     "fr": "licencier"
+    },
+    {
+     "es": "dimitir",
+     "fr": "démissionner"
+    },
+    {
+     "es": "la formación",
+     "fr": "la formation"
+    },
+    {
+     "es": "el ascenso",
+     "fr": "la promotion"
+    },
+    {
+     "es": "la huelga",
+     "fr": "la grève"
+    },
+    {
+     "es": "el sindicato",
+     "fr": "le syndicat"
+    },
+    {
+     "es": "la jubilación",
+     "fr": "la retraite"
+    },
+    {
+     "es": "el / la compañero/a de trabajo",
+     "fr": "le / la collègue"
+    },
+    {
+     "es": "trabajar en equipo",
+     "fr": "travailler en équipe"
+    }
+   ]
+  },
+  {
+   "id": "ciudad",
+   "titre": "La ciudad y los transportes",
+   "mots": [
+    {
+     "es": "la ciudad",
+     "fr": "la ville"
+    },
+    {
+     "es": "el pueblo",
+     "fr": "le village"
+    },
+    {
+     "es": "el barrio",
+     "fr": "le quartier"
+    },
+    {
+     "es": "la calle",
+     "fr": "la rue"
+    },
+    {
+     "es": "la plaza",
+     "fr": "la place"
+    },
+    {
+     "es": "el ayuntamiento",
+     "fr": "la mairie"
+    },
+    {
+     "es": "la estación",
+     "fr": "la gare"
+    },
+    {
+     "es": "el aeropuerto",
+     "fr": "l'aéroport"
+    },
+    {
+     "es": "el hospital",
+     "fr": "l'hôpital"
+    },
+    {
+     "es": "la farmacia",
+     "fr": "la pharmacie"
+    },
+    {
+     "es": "el supermercado",
+     "fr": "le supermarché"
+    },
+    {
+     "es": "el banco",
+     "fr": "la banque"
+    },
+    {
+     "es": "la oficina de correos",
+     "fr": "la poste"
+    },
+    {
+     "es": "el centro comercial",
+     "fr": "le centre commercial"
+    },
+    {
+     "es": "el semáforo",
+     "fr": "le feu (de circulation)"
+    },
+    {
+     "es": "el cruce",
+     "fr": "le carrefour"
+    },
+    {
+     "es": "la acera",
+     "fr": "le trottoir"
+    },
+    {
+     "es": "a la derecha",
+     "fr": "à droite"
+    },
+    {
+     "es": "a la izquierda",
+     "fr": "à gauche"
+    },
+    {
+     "es": "todo recto",
+     "fr": "tout droit"
+    },
+    {
+     "es": "cerca (de)",
+     "fr": "près (de)"
+    },
+    {
+     "es": "lejos (de)",
+     "fr": "loin (de)"
+    },
+    {
+     "es": "al lado de",
+     "fr": "à côté de"
+    },
+    {
+     "es": "enfrente de",
+     "fr": "en face de"
+    },
+    {
+     "es": "girar",
+     "fr": "tourner"
+    },
+    {
+     "es": "cruzar",
+     "fr": "traverser"
+    },
+    {
+     "es": "el coche",
+     "fr": "la voiture"
+    },
+    {
+     "es": "el autobús",
+     "fr": "le bus"
+    },
+    {
+     "es": "el metro",
+     "fr": "le métro"
+    },
+    {
+     "es": "el tren",
+     "fr": "le train"
+    },
+    {
+     "es": "el avión",
+     "fr": "l'avion"
+    },
+    {
+     "es": "la bici",
+     "fr": "le vélo"
+    },
+    {
+     "es": "a pie",
+     "fr": "à pied"
+    },
+    {
+     "es": "el billete",
+     "fr": "le billet, le ticket"
+    },
+    {
+     "es": "la parada",
+     "fr": "l'arrêt"
+    },
+    {
+     "es": "el atasco",
+     "fr": "l'embouteillage"
+    },
+    {
+     "es": "aparcar",
+     "fr": "se garer"
+    },
+    {
+     "es": "el aparcamiento",
+     "fr": "le parking"
+    },
+    {
+     "es": "conducir",
+     "fr": "conduire"
+    },
+    {
+     "es": "el carné de conducir",
+     "fr": "le permis de conduire"
+    }
+   ]
+  },
+  {
+   "id": "viajes",
+   "titre": "Los viajes y el turismo",
+   "mots": [
+    {
+     "es": "viajar",
+     "fr": "voyager"
+    },
+    {
+     "es": "el viaje",
+     "fr": "le voyage"
+    },
+    {
+     "es": "ir de vacaciones",
+     "fr": "partir en vacances"
+    },
+    {
+     "es": "el / la turista",
+     "fr": "le / la touriste"
+    },
+    {
+     "es": "el hotel",
+     "fr": "l'hôtel"
+    },
+    {
+     "es": "el albergue",
+     "fr": "l'auberge"
+    },
+    {
+     "es": "la habitación",
+     "fr": "la chambre"
+    },
+    {
+     "es": "la habitación doble",
+     "fr": "la chambre double"
+    },
+    {
+     "es": "reservar",
+     "fr": "réserver"
+    },
+    {
+     "es": "la reserva",
+     "fr": "la réservation"
+    },
+    {
+     "es": "la llave",
+     "fr": "la clé"
+    },
+    {
+     "es": "el equipaje",
+     "fr": "les bagages"
+    },
+    {
+     "es": "la maleta",
+     "fr": "la valise"
+    },
+    {
+     "es": "hacer la maleta",
+     "fr": "faire sa valise"
+    },
+    {
+     "es": "el pasaporte",
+     "fr": "le passeport"
+    },
+    {
+     "es": "el DNI",
+     "fr": "la carte d'identité"
+    },
+    {
+     "es": "la frontera",
+     "fr": "la frontière"
+    },
+    {
+     "es": "el vuelo",
+     "fr": "le vol"
+    },
+    {
+     "es": "el retraso",
+     "fr": "le retard"
+    },
+    {
+     "es": "la playa",
+     "fr": "la plage"
+    },
+    {
+     "es": "la montaña",
+     "fr": "la montagne"
+    },
+    {
+     "es": "el mar",
+     "fr": "la mer"
+    },
+    {
+     "es": "el campo",
+     "fr": "la campagne"
+    },
+    {
+     "es": "el monumento",
+     "fr": "le monument"
+    },
+    {
+     "es": "el museo",
+     "fr": "le musée"
+    },
+    {
+     "es": "la visita guiada",
+     "fr": "la visite guidée"
+    },
+    {
+     "es": "la oficina de turismo",
+     "fr": "l'office de tourisme"
+    },
+    {
+     "es": "el mapa",
+     "fr": "la carte, le plan"
+    },
+    {
+     "es": "el recuerdo",
+     "fr": "le souvenir"
+    },
+    {
+     "es": "alquilar",
+     "fr": "louer"
+    },
+    {
+     "es": "la agencia de viajes",
+     "fr": "l'agence de voyages"
+    },
+    {
+     "es": "el extranjero",
+     "fr": "l'étranger"
+    },
+    {
+     "es": "el alojamiento",
+     "fr": "le logement, l'hébergement"
+    }
+   ]
+  },
+  {
+   "id": "salud",
+   "titre": "La salud y el cuerpo",
+   "mots": [
+    {
+     "es": "la salud",
+     "fr": "la santé"
+    },
+    {
+     "es": "el cuerpo",
+     "fr": "le corps"
+    },
+    {
+     "es": "la cabeza",
+     "fr": "la tête"
+    },
+    {
+     "es": "la cara",
+     "fr": "le visage"
+    },
+    {
+     "es": "la boca",
+     "fr": "la bouche"
+    },
+    {
+     "es": "la nariz",
+     "fr": "le nez"
+    },
+    {
+     "es": "la oreja",
+     "fr": "l'oreille"
+    },
+    {
+     "es": "el cuello",
+     "fr": "le cou"
+    },
+    {
+     "es": "la espalda",
+     "fr": "le dos"
+    },
+    {
+     "es": "el brazo",
+     "fr": "le bras"
+    },
+    {
+     "es": "la mano",
+     "fr": "la main"
+    },
+    {
+     "es": "el dedo",
+     "fr": "le doigt"
+    },
+    {
+     "es": "la pierna",
+     "fr": "la jambe"
+    },
+    {
+     "es": "el pie",
+     "fr": "le pied"
+    },
+    {
+     "es": "el corazón",
+     "fr": "le cœur"
+    },
+    {
+     "es": "el estómago",
+     "fr": "l'estomac"
+    },
+    {
+     "es": "la garganta",
+     "fr": "la gorge"
+    },
+    {
+     "es": "los dientes",
+     "fr": "les dents"
+    },
+    {
+     "es": "estar enfermo/a",
+     "fr": "être malade"
+    },
+    {
+     "es": "tener fiebre",
+     "fr": "avoir de la fièvre"
+    },
+    {
+     "es": "la gripe",
+     "fr": "la grippe"
+    },
+    {
+     "es": "el resfriado",
+     "fr": "le rhume"
+    },
+    {
+     "es": "la tos",
+     "fr": "la toux"
+    },
+    {
+     "es": "Me duele la cabeza.",
+     "fr": "J'ai mal à la tête."
+    },
+    {
+     "es": "el dolor",
+     "fr": "la douleur"
+    },
+    {
+     "es": "la herida",
+     "fr": "la blessure"
+    },
+    {
+     "es": "el centro de salud",
+     "fr": "le centre de santé"
+    },
+    {
+     "es": "la consulta",
+     "fr": "la consultation, le cabinet"
+    },
+    {
+     "es": "la receta",
+     "fr": "l'ordonnance, la recette"
+    },
+    {
+     "es": "el medicamento",
+     "fr": "le médicament"
+    },
+    {
+     "es": "la pastilla",
+     "fr": "le comprimé"
+    },
+    {
+     "es": "la vacuna",
+     "fr": "le vaccin"
+    },
+    {
+     "es": "el seguro médico",
+     "fr": "l'assurance maladie"
+    },
+    {
+     "es": "la baja (laboral)",
+     "fr": "l'arrêt maladie"
+    },
+    {
+     "es": "el estrés",
+     "fr": "le stress"
+    },
+    {
+     "es": "cansado/a",
+     "fr": "fatigué(e)"
+    },
+    {
+     "es": "la alimentación sana",
+     "fr": "l'alimentation saine"
+    },
+    {
+     "es": "hacer deporte",
+     "fr": "faire du sport"
+    }
+   ]
+  },
+  {
+   "id": "ambiente",
+   "titre": "El medio ambiente",
+   "mots": [
+    {
+     "es": "el medio ambiente",
+     "fr": "l'environnement"
+    },
+    {
+     "es": "la naturaleza",
+     "fr": "la nature"
+    },
+    {
+     "es": "el planeta",
+     "fr": "la planète"
+    },
+    {
+     "es": "el clima",
+     "fr": "le climat"
+    },
+    {
+     "es": "el cambio climático",
+     "fr": "le changement climatique"
+    },
+    {
+     "es": "el calentamiento global",
+     "fr": "le réchauffement climatique"
+    },
+    {
+     "es": "la contaminación",
+     "fr": "la pollution"
+    },
+    {
+     "es": "contaminar",
+     "fr": "polluer"
+    },
+    {
+     "es": "la basura",
+     "fr": "les ordures, la poubelle"
+    },
+    {
+     "es": "los residuos",
+     "fr": "les déchets"
+    },
+    {
+     "es": "reciclar",
+     "fr": "recycler"
+    },
+    {
+     "es": "el reciclaje",
+     "fr": "le recyclage"
+    },
+    {
+     "es": "el contenedor",
+     "fr": "le conteneur, la benne"
+    },
+    {
+     "es": "ahorrar energía",
+     "fr": "économiser l'énergie"
+    },
+    {
+     "es": "las energías renovables",
+     "fr": "les énergies renouvelables"
+    },
+    {
+     "es": "la energía solar",
+     "fr": "l'énergie solaire"
+    },
+    {
+     "es": "el agua",
+     "fr": "l'eau"
+    },
+    {
+     "es": "la sequía",
+     "fr": "la sécheresse"
+    },
+    {
+     "es": "el incendio",
+     "fr": "l'incendie"
+    },
+    {
+     "es": "la inundación",
+     "fr": "l'inondation"
+    },
+    {
+     "es": "el bosque",
+     "fr": "la forêt"
+    },
+    {
+     "es": "el plástico",
+     "fr": "le plastique"
+    },
+    {
+     "es": "proteger",
+     "fr": "protéger"
+    },
+    {
+     "es": "las especies en peligro",
+     "fr": "les espèces menacées"
+    },
+    {
+     "es": "el transporte público",
+     "fr": "les transports en commun"
+    },
+    {
+     "es": "ecológico/a",
+     "fr": "écologique"
+    },
+    {
+     "es": "sostenible",
+     "fr": "durable"
+    },
+    {
+     "es": "el desarrollo sostenible",
+     "fr": "le développement durable"
+    },
+    {
+     "es": "malgastar",
+     "fr": "gaspiller"
+    },
+    {
+     "es": "el desperdicio",
+     "fr": "le gaspillage"
+    }
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "titre": "La tecnología y las redes sociales",
+   "mots": [
+    {
+     "es": "internet",
+     "fr": "internet"
+    },
+    {
+     "es": "la red",
+     "fr": "le réseau"
+    },
+    {
+     "es": "las redes sociales",
+     "fr": "les réseaux sociaux"
+    },
+    {
+     "es": "la página web",
+     "fr": "le site web"
+    },
+    {
+     "es": "el enlace",
+     "fr": "le lien"
+    },
+    {
+     "es": "descargar",
+     "fr": "télécharger"
+    },
+    {
+     "es": "subir (una foto)",
+     "fr": "mettre en ligne"
+    },
+    {
+     "es": "compartir",
+     "fr": "partager"
+    },
+    {
+     "es": "publicar",
+     "fr": "publier"
+    },
+    {
+     "es": "el / la usuario/a",
+     "fr": "l'utilisateur / l'utilisatrice"
+    },
+    {
+     "es": "la cuenta",
+     "fr": "le compte"
+    },
+    {
+     "es": "conectarse",
+     "fr": "se connecter"
+    },
+    {
+     "es": "la aplicación",
+     "fr": "l'application"
+    },
+    {
+     "es": "el mensaje",
+     "fr": "le message"
+    },
+    {
+     "es": "el / la seguidor/a",
+     "fr": "l'abonné(e), le follower"
+    },
+    {
+     "es": "el vídeo",
+     "fr": "la vidéo"
+    },
+    {
+     "es": "hacer una foto",
+     "fr": "prendre une photo"
+    },
+    {
+     "es": "el ciberacoso",
+     "fr": "le cyberharcèlement"
+    },
+    {
+     "es": "las noticias falsas",
+     "fr": "les fausses informations"
+    },
+    {
+     "es": "la inteligencia artificial",
+     "fr": "l'intelligence artificielle"
+    },
+    {
+     "es": "la batería",
+     "fr": "la batterie"
+    },
+    {
+     "es": "cargar",
+     "fr": "charger"
+    },
+    {
+     "es": "el cargador",
+     "fr": "le chargeur"
+    },
+    {
+     "es": "la nube",
+     "fr": "le cloud, le nuage"
+    },
+    {
+     "es": "navegar",
+     "fr": "naviguer"
+    },
+    {
+     "es": "el buscador",
+     "fr": "le moteur de recherche"
+    },
+    {
+     "es": "el correo basura",
+     "fr": "le spam"
+    },
+    {
+     "es": "la privacidad",
+     "fr": "la vie privée"
+    },
+    {
+     "es": "los datos personales",
+     "fr": "les données personnelles"
+    },
+    {
+     "es": "la pantalla táctil",
+     "fr": "l'écran tactile"
+    }
+   ]
+  },
+  {
+   "id": "ocio",
+   "titre": "El ocio, el deporte y la cultura",
+   "mots": [
+    {
+     "es": "el tiempo libre",
+     "fr": "le temps libre"
+    },
+    {
+     "es": "el ocio",
+     "fr": "les loisirs"
+    },
+    {
+     "es": "salir con amigos",
+     "fr": "sortir avec des amis"
+    },
+    {
+     "es": "quedar con alguien",
+     "fr": "retrouver quelqu'un"
+    },
+    {
+     "es": "ir al cine",
+     "fr": "aller au cinéma"
+    },
+    {
+     "es": "la película",
+     "fr": "le film"
+    },
+    {
+     "es": "la serie",
+     "fr": "la série"
+    },
+    {
+     "es": "la música",
+     "fr": "la musique"
+    },
+    {
+     "es": "tocar la guitarra",
+     "fr": "jouer de la guitare"
+    },
+    {
+     "es": "el concierto",
+     "fr": "le concert"
+    },
+    {
+     "es": "leer",
+     "fr": "lire"
+    },
+    {
+     "es": "la novela",
+     "fr": "le roman"
+    },
+    {
+     "es": "el videojuego",
+     "fr": "le jeu vidéo"
+    },
+    {
+     "es": "jugar al fútbol",
+     "fr": "jouer au football"
+    },
+    {
+     "es": "el partido",
+     "fr": "le match"
+    },
+    {
+     "es": "el equipo",
+     "fr": "l'équipe"
+    },
+    {
+     "es": "ganar",
+     "fr": "gagner"
+    },
+    {
+     "es": "perder",
+     "fr": "perdre"
+    },
+    {
+     "es": "el gimnasio",
+     "fr": "la salle de sport"
+    },
+    {
+     "es": "correr",
+     "fr": "courir"
+    },
+    {
+     "es": "nadar",
+     "fr": "nager"
+    },
+    {
+     "es": "la piscina",
+     "fr": "la piscine"
+    },
+    {
+     "es": "ir de compras",
+     "fr": "faire du shopping"
+    },
+    {
+     "es": "bailar",
+     "fr": "danser"
+    },
+    {
+     "es": "la fiesta",
+     "fr": "la fête"
+    },
+    {
+     "es": "el teatro",
+     "fr": "le théâtre"
+    },
+    {
+     "es": "la exposición",
+     "fr": "l'exposition"
+    },
+    {
+     "es": "pasear",
+     "fr": "se promener"
+    },
+    {
+     "es": "divertirse",
+     "fr": "s'amuser"
+    },
+    {
+     "es": "aburrirse",
+     "fr": "s'ennuyer"
+    },
+    {
+     "es": "el / la aficionado/a",
+     "fr": "le / la fan, le supporter"
+    },
+    {
+     "es": "el entrenamiento",
+     "fr": "l'entraînement"
+    }
+   ]
+  },
+  {
+   "id": "comida",
+   "titre": "La comida y el restaurante",
+   "mots": [
+    {
+     "es": "la comida",
+     "fr": "la nourriture, le repas"
+    },
+    {
+     "es": "el desayuno",
+     "fr": "le petit-déjeuner"
+    },
+    {
+     "es": "el almuerzo",
+     "fr": "le déjeuner"
+    },
+    {
+     "es": "la cena",
+     "fr": "le dîner"
+    },
+    {
+     "es": "el pan",
+     "fr": "le pain"
+    },
+    {
+     "es": "la carne",
+     "fr": "la viande"
+    },
+    {
+     "es": "el pollo",
+     "fr": "le poulet"
+    },
+    {
+     "es": "el pescado",
+     "fr": "le poisson"
+    },
+    {
+     "es": "el huevo",
+     "fr": "l'œuf"
+    },
+    {
+     "es": "el queso",
+     "fr": "le fromage"
+    },
+    {
+     "es": "el jamón",
+     "fr": "le jambon"
+    },
+    {
+     "es": "las verduras",
+     "fr": "les légumes"
+    },
+    {
+     "es": "la fruta",
+     "fr": "les fruits"
+    },
+    {
+     "es": "la manzana",
+     "fr": "la pomme"
+    },
+    {
+     "es": "la naranja",
+     "fr": "l'orange"
+    },
+    {
+     "es": "la patata",
+     "fr": "la pomme de terre"
+    },
+    {
+     "es": "el arroz",
+     "fr": "le riz"
+    },
+    {
+     "es": "la ensalada",
+     "fr": "la salade"
+    },
+    {
+     "es": "el zumo",
+     "fr": "le jus"
+    },
+    {
+     "es": "la leche",
+     "fr": "le lait"
+    },
+    {
+     "es": "el azúcar",
+     "fr": "le sucre"
+    },
+    {
+     "es": "la sal",
+     "fr": "le sel"
+    },
+    {
+     "es": "el menú del día",
+     "fr": "le menu du jour"
+    },
+    {
+     "es": "la carta",
+     "fr": "la carte (au restaurant)"
+    },
+    {
+     "es": "el primer plato",
+     "fr": "l'entrée"
+    },
+    {
+     "es": "el segundo plato",
+     "fr": "le plat principal"
+    },
+    {
+     "es": "el postre",
+     "fr": "le dessert"
+    },
+    {
+     "es": "la cuenta",
+     "fr": "l'addition"
+    },
+    {
+     "es": "la propina",
+     "fr": "le pourboire"
+    },
+    {
+     "es": "pedir",
+     "fr": "commander"
+    },
+    {
+     "es": "¿Qué me recomienda?",
+     "fr": "Que me conseillez-vous ?"
+    },
+    {
+     "es": "¡Que aproveche!",
+     "fr": "Bon appétit !"
+    },
+    {
+     "es": "rico/a",
+     "fr": "délicieux / délicieuse"
+    },
+    {
+     "es": "la tapa",
+     "fr": "la tapa (petite portion)"
+    }
+   ]
+  },
+  {
+   "id": "opinion",
+   "titre": "Dar su opinión y expresar sentimientos",
+   "mots": [
+    {
+     "es": "creo que…",
+     "fr": "je crois que…"
+    },
+    {
+     "es": "pienso que…",
+     "fr": "je pense que…"
+    },
+    {
+     "es": "en mi opinión",
+     "fr": "à mon avis"
+    },
+    {
+     "es": "para mí",
+     "fr": "pour moi"
+    },
+    {
+     "es": "me parece que…",
+     "fr": "il me semble que…"
+    },
+    {
+     "es": "estoy de acuerdo",
+     "fr": "je suis d'accord"
+    },
+    {
+     "es": "no estoy de acuerdo",
+     "fr": "je ne suis pas d'accord"
+    },
+    {
+     "es": "tienes razón",
+     "fr": "tu as raison"
+    },
+    {
+     "es": "depende",
+     "fr": "ça dépend"
+    },
+    {
+     "es": "me encanta",
+     "fr": "j'adore"
+    },
+    {
+     "es": "odio",
+     "fr": "je déteste"
+    },
+    {
+     "es": "prefiero",
+     "fr": "je préfère"
+    },
+    {
+     "es": "contento/a",
+     "fr": "content(e)"
+    },
+    {
+     "es": "triste",
+     "fr": "triste"
+    },
+    {
+     "es": "enfadado/a",
+     "fr": "en colère, fâché(e)"
+    },
+    {
+     "es": "nervioso/a",
+     "fr": "nerveux / nerveuse"
+    },
+    {
+     "es": "preocupado/a",
+     "fr": "inquiet / inquiète"
+    },
+    {
+     "es": "sorprendido/a",
+     "fr": "surpris(e)"
+    },
+    {
+     "es": "tener miedo",
+     "fr": "avoir peur"
+    },
+    {
+     "es": "estar harto/a",
+     "fr": "en avoir marre"
+    },
+    {
+     "es": "la alegría",
+     "fr": "la joie"
+    },
+    {
+     "es": "la tristeza",
+     "fr": "la tristesse"
+    },
+    {
+     "es": "la vergüenza",
+     "fr": "la honte"
+    },
+    {
+     "es": "estar orgulloso/a de",
+     "fr": "être fier / fière de"
+    },
+    {
+     "es": "tener ganas de",
+     "fr": "avoir envie de"
+    },
+    {
+     "es": "echar de menos",
+     "fr": "manquer (quelqu'un)"
+    },
+    {
+     "es": "por un lado… por otro lado",
+     "fr": "d'un côté… de l'autre"
+    },
+    {
+     "es": "es importante + infinitif",
+     "fr": "il est important de…"
+    },
+    {
+     "es": "hace falta + infinitif",
+     "fr": "il faut…"
+    },
+    {
+     "es": "hay que + infinitif",
+     "fr": "il faut…"
+    }
+   ]
+  },
+  {
+   "id": "conectores",
+   "titre": "Los conectores y las palabras útiles",
+   "mots": [
+    {
+     "es": "y / e",
+     "fr": "et"
+    },
+    {
+     "es": "o / u",
+     "fr": "ou"
+    },
+    {
+     "es": "pero",
+     "fr": "mais"
+    },
+    {
+     "es": "porque",
+     "fr": "parce que"
+    },
+    {
+     "es": "como",
+     "fr": "comme, puisque"
+    },
+    {
+     "es": "entonces",
+     "fr": "alors"
+    },
+    {
+     "es": "así que",
+     "fr": "donc, alors"
+    },
+    {
+     "es": "también",
+     "fr": "aussi"
+    },
+    {
+     "es": "tampoco",
+     "fr": "non plus"
+    },
+    {
+     "es": "además",
+     "fr": "en plus, de plus"
+    },
+    {
+     "es": "sin embargo",
+     "fr": "cependant"
+    },
+    {
+     "es": "en cambio",
+     "fr": "en revanche"
+    },
+    {
+     "es": "aunque",
+     "fr": "bien que, même si"
+    },
+    {
+     "es": "mientras",
+     "fr": "pendant que"
+    },
+    {
+     "es": "cuando",
+     "fr": "quand"
+    },
+    {
+     "es": "si",
+     "fr": "si"
+    },
+    {
+     "es": "primero",
+     "fr": "d'abord"
+    },
+    {
+     "es": "después / luego",
+     "fr": "ensuite, après"
+    },
+    {
+     "es": "por fin",
+     "fr": "enfin"
+    },
+    {
+     "es": "al final",
+     "fr": "à la fin"
+    },
+    {
+     "es": "de repente",
+     "fr": "soudain"
+    },
+    {
+     "es": "antes de",
+     "fr": "avant de"
+    },
+    {
+     "es": "después de",
+     "fr": "après"
+    },
+    {
+     "es": "durante",
+     "fr": "pendant"
+    },
+    {
+     "es": "desde",
+     "fr": "depuis"
+    },
+    {
+     "es": "hasta",
+     "fr": "jusqu'à"
+    },
+    {
+     "es": "ya",
+     "fr": "déjà"
+    },
+    {
+     "es": "todavía",
+     "fr": "encore, toujours"
+    },
+    {
+     "es": "muy",
+     "fr": "très"
+    },
+    {
+     "es": "mucho",
+     "fr": "beaucoup"
+    },
+    {
+     "es": "poco",
+     "fr": "peu"
+    },
+    {
+     "es": "bastante",
+     "fr": "assez"
+    },
+    {
+     "es": "demasiado",
+     "fr": "trop"
+    },
+    {
+     "es": "casi",
+     "fr": "presque"
+    },
+    {
+     "es": "solo",
+     "fr": "seulement"
+    },
+    {
+     "es": "otra vez",
+     "fr": "encore une fois"
+    },
+    {
+     "es": "por ejemplo",
+     "fr": "par exemple"
+    },
+    {
+     "es": "es decir",
+     "fr": "c'est-à-dire"
+    },
+    {
+     "es": "en resumen",
+     "fr": "en résumé"
+    },
+    {
+     "es": "por eso",
+     "fr": "c'est pourquoi"
+    }
+   ]
+  },
+  {
+   "id": "hispano",
+   "titre": "El mundo hispánico: países y nacionalidades",
+   "mots": [
+    {
+     "es": "España – español/a",
+     "fr": "Espagne – espagnol(e)"
+    },
+    {
+     "es": "México – mexicano/a",
+     "fr": "Mexique – mexicain(e)"
+    },
+    {
+     "es": "Argentina – argentino/a",
+     "fr": "Argentine – argentin(e)"
+    },
+    {
+     "es": "Colombia – colombiano/a",
+     "fr": "Colombie – colombien(ne)"
+    },
+    {
+     "es": "Perú – peruano/a",
+     "fr": "Pérou – péruvien(ne)"
+    },
+    {
+     "es": "Chile – chileno/a",
+     "fr": "Chili – chilien(ne)"
+    },
+    {
+     "es": "Cuba – cubano/a",
+     "fr": "Cuba – cubain(e)"
+    },
+    {
+     "es": "Venezuela – venezolano/a",
+     "fr": "Venezuela – vénézuélien(ne)"
+    },
+    {
+     "es": "Ecuador – ecuatoriano/a",
+     "fr": "Équateur – équatorien(ne)"
+    },
+    {
+     "es": "Bolivia – boliviano/a",
+     "fr": "Bolivie – bolivien(ne)"
+    },
+    {
+     "es": "Uruguay – uruguayo/a",
+     "fr": "Uruguay – uruguayen(ne)"
+    },
+    {
+     "es": "Paraguay – paraguayo/a",
+     "fr": "Paraguay – paraguayen(ne)"
+    },
+    {
+     "es": "Guatemala – guatemalteco/a",
+     "fr": "Guatemala – guatémaltèque"
+    },
+    {
+     "es": "Costa Rica – costarricense",
+     "fr": "Costa Rica – costaricien(ne)"
+    },
+    {
+     "es": "Panamá – panameño/a",
+     "fr": "Panama – panaméen(ne)"
+    },
+    {
+     "es": "la República Dominicana",
+     "fr": "la République dominicaine"
+    },
+    {
+     "es": "Francia – francés / francesa",
+     "fr": "France – français(e)"
+    },
+    {
+     "es": "Alemania – alemán / alemana",
+     "fr": "Allemagne – allemand(e)"
+    },
+    {
+     "es": "Inglaterra – inglés / inglesa",
+     "fr": "Angleterre – anglais(e)"
+    },
+    {
+     "es": "Italia – italiano/a",
+     "fr": "Italie – italien(ne)"
+    },
+    {
+     "es": "Portugal – portugués / portuguesa",
+     "fr": "Portugal – portugais(e)"
+    },
+    {
+     "es": "Europa – europeo/a",
+     "fr": "Europe – européen(ne)"
+    },
+    {
+     "es": "Latinoamérica",
+     "fr": "l'Amérique latine"
+    },
+    {
+     "es": "el país",
+     "fr": "le pays"
+    },
+    {
+     "es": "la capital",
+     "fr": "la capitale"
+    },
+    {
+     "es": "la región",
+     "fr": "la région"
+    },
+    {
+     "es": "la comunidad autónoma",
+     "fr": "la communauté autonome (région d'Espagne)"
+    },
+    {
+     "es": "el idioma",
+     "fr": "la langue"
+    },
+    {
+     "es": "hispanohablante",
+     "fr": "hispanophone"
+    },
+    {
+     "es": "el norte / el sur",
+     "fr": "le nord / le sud"
+    },
+    {
+     "es": "el este / el oeste",
+     "fr": "l'est / l'ouest"
+    },
+    {
+     "es": "el Caribe",
+     "fr": "les Caraïbes"
+    },
+    {
+     "es": "los Andes",
+     "fr": "la cordillère des Andes"
+    }
+   ]
+  }
+ ]
+}

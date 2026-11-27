@@ -48,6 +48,31 @@ Le portfolio existe en français (à la racine), en anglais (`/en/`) et en espag
 
 Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'une fois, dans les fichiers français. Un projet sans traduction s'affiche en français et le build le signale. Pour ajouter une langue : un dossier `content/i18n/<langue>/` et la langue dans `LANGUES` de `sites/julen/build.mjs`. Les pages `/jeux/` et `/demos/` sont publiées à part et restent en français. Le site associatif (dépôt `happyfury006/site`) a ses propres traductions : `/associatif/`, `/associatif/en/` et `/associatif/es/`, et le menu du portfolio mène à celle de la langue en cours.
 
+## ¡Vamos! : l'appli d'espagnol (adresse non listée)
+
+Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre les cours. Elle est publiée avec le portfolio à **https://julen.sometgarcia.fr/vamos-7k2q/**. Aucun lien n'y mène depuis le site, elle n'est pas dans le sitemap, et elle demande aux moteurs de recherche de ne pas l'indexer (balise `robots` et en-tête `X-Robots-Tag`). Pour changer l'adresse : `CHEMIN` dans `sites/julen/espanol/build.mjs`.
+
+- **Vocabulaire** : les 18 fiches du cours, en cartes à retourner, mode « Apprendre » (quiz puis écriture, comme Quizlet), écriture, jeu d'association chronométré et test sur 20.
+- **Verbes** : conjugaison au choix (verbes et temps), les 32 tableaux complets, les familles d'irréguliers, les formes irrégulières (participes, gérondifs, impératifs, passés simples, futurs) et le sens des listes de verbes.
+- **Grammaire** : les exercices des séances avec leur correction, et la règle à portée de main (bouton « ? »).
+- **Lire et écouter** : les textes des séances avec leurs questions Vrai / Faux, et les dictées lues par le téléphone, corrigées mot à mot.
+- Révision espacée (un mot réussi revient le lendemain, puis quelques jours plus tard…), voix espagnole du téléphone, touches á é í ó ú ñ. La progression reste dans le navigateur de l'élève.
+
+| Fichier | Ce qu'il contient |
+|---|---|
+| `sites/julen/espanol/app/` | L'appli (HTML, CSS, JavaScript sans dépendance, icônes) |
+| `sites/julen/espanol/content/vocabulaire.json`, `verbes.json` | **Générés** à partir des cours LaTeX : ne pas les modifier à la main |
+| `sites/julen/espanol/content/exercices.json` | Les exercices de grammaire, écrits à partir des séances et de leurs corrigés |
+| `sites/julen/espanol/content/textes.json` | Les textes de lecture (avec questions) et les dictées |
+
+Quand `vocabulaire.tex` ou `les verbes.tex` changent, on régénère les données :
+
+```bash
+node scripts/extraire-espagnol.mjs "/mnt/c/Users/julen/dev/cours/cours espagnol"
+```
+
+Une nouvelle séance s'ajoute à la main dans `exercices.json` (une série = un exercice : `trou`, `choix`, `ordre`, `erreur` ou `syllabe`) ou dans `textes.json`.
+
 ## Site de Maitane
 
 Le site est en anglais. Son design reprend celui de l'ancien WordPress (thème Ona Fashion) : fond noir, Cormorant Garamond pour les titres, Nunito Sans pour le texte, accent taupe `#a88b70`.

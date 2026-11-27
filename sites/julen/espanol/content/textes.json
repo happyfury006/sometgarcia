@@ -1,0 +1,338 @@
+{
+ "textes": [
+  {
+   "id": "lucia-oficina",
+   "titre": "Mi primera experiencia en una oficina",
+   "seance": 1,
+   "niveau": "Présent et passé",
+   "texte": [
+    "Me llamo Lucía, tengo dieciocho años y vivo en Sevilla. Estudio un ciclo de Formación Profesional de Gestión Administrativa. El año pasado hice mis primeras prácticas en Transportes Giralda, una pequeña empresa de transporte de mercancías con doce empleados.",
+    "El primer día estaba muy nerviosa. No conocía a nadie y tenía miedo de cometer errores. Pero mi tutora, la señora Ruiz, me explicó todo con mucha paciencia y mis compañeros me ayudaron desde el principio.",
+    "Mi horario era de nueve a dos, de lunes a viernes. Por la mañana atendía el teléfono y recibía a los clientes en la recepción. Después, archivaba las facturas y los albaranes, y actualizaba la base de datos de los clientes con una hoja de cálculo. A veces también redactaba correos electrónicos para confirmar los pedidos o las citas.",
+    "Lo más difícil para mí fue hablar por teléfono: algunos clientes hablaban muy rápido y otros estaban enfadados porque su pedido no llegaba a tiempo. Aprendí a mantener la calma, a hablar de usted y a tomar notas de forma clara.",
+    "Una vez, un cliente francés llamó y nadie entendía lo que quería. Yo hablo un poco de francés, así que hablé con él y resolví el problema. ¡Mi jefa me felicitó delante de todos!",
+    "Gracias a estas prácticas, descubrí que me gusta mucho el trabajo de oficina y el contacto con la gente. Ahora sé que hablar otro idioma es una ventaja enorme en el mundo profesional. El año que viene, me gustaría hacer unas prácticas en el extranjero, quizás en Francia, con el programa Erasmus+."
+   ],
+   "questions": [
+    {
+     "affirmation": "Lucía a fait son stage dans une grande entreprise.",
+     "vrai": false,
+     "justification": "una pequeña empresa […] con doce empleados"
+    },
+    {
+     "affirmation": "Le premier jour, elle était tranquille et sûre d'elle.",
+     "vrai": false,
+     "justification": "estaba muy nerviosa"
+    },
+    {
+     "affirmation": "Ses collègues l'ont aidée.",
+     "vrai": true,
+     "justification": "mis compañeros me ayudaron desde el principio"
+    },
+    {
+     "affirmation": "Elle travaillait le matin uniquement.",
+     "vrai": true,
+     "justification": "de nueve a dos"
+    },
+    {
+     "affirmation": "Elle utilisait un tableur pour mettre à jour les informations clients.",
+     "vrai": true,
+     "justification": "actualizaba la base de datos […] con una hoja de cálculo"
+    },
+    {
+     "affirmation": "Elle veut faire un stage à l'étranger.",
+     "vrai": true,
+     "justification": "me gustaría hacer unas prácticas en el extranjero"
+    }
+   ]
+  },
+  {
+   "id": "javier-practicas",
+   "titre": "Javier, estudiante en prácticas",
+   "seance": 2,
+   "niveau": "Présent",
+   "texte": [
+    "Me llamo Javier y tengo diecinueve años. Vivo en Valencia con mis padres y mi hermana pequeña. Estudio Gestión Administrativa y este mes hago mis prácticas en una empresa de muebles. La oficina está en el centro de la ciudad, cerca de mi casa, así que voy a pie.",
+    "Empiezo a las nueve. Primero, abro el correo y contesto a los clientes. Después, preparo las facturas y archivo los documentos. A las dos, como con mis compañeros en un bar al lado de la empresa. Son muy simpáticos y siempre me ayudan.",
+    "Por la tarde, atiendo el teléfono. Me gusta hablar con los clientes, pero no me gustan las llamadas de los clientes enfadados: ¡a veces es difícil! Mi tutora, Carmen, es seria pero muy amable. Hoy está un poco cansada porque tiene muchas reuniones.",
+    "El año que viene, voy a estudiar en la universidad porque quiero ser contable."
+   ],
+   "aide": "los muebles = les meubles · a pie = à pied · enfadado = en colère · el contable = le comptable",
+   "questions": [
+    {
+     "affirmation": "Javier vit seul à Valence.",
+     "vrai": false,
+     "justification": "Vivo en Valencia con mis padres y mi hermana pequeña"
+    },
+    {
+     "affirmation": "Il va au travail à pied.",
+     "vrai": true,
+     "justification": "cerca de mi casa, así que voy a pie"
+    },
+    {
+     "affirmation": "Il déjeune seul à son bureau.",
+     "vrai": false,
+     "justification": "A las dos, como con mis compañeros en un bar"
+    },
+    {
+     "affirmation": "Il aime parler avec les clients.",
+     "vrai": true,
+     "justification": "Me gusta hablar con los clientes"
+    },
+    {
+     "affirmation": "Aujourd'hui, sa tutrice est fatiguée.",
+     "vrai": true,
+     "justification": "Hoy está un poco cansada porque tiene muchas reuniones"
+    },
+    {
+     "affirmation": "L'année prochaine, il veut devenir comptable.",
+     "vrai": true,
+     "justification": "quiero ser contable"
+    }
+   ]
+  },
+  {
+   "id": "javier-andalucia",
+   "titre": "Mis vacaciones en Andalucía",
+   "seance": 3,
+   "niveau": "Passé simple",
+   "texte": [
+    "El verano pasado, fui de vacaciones a Andalucía con mis dos mejores amigos. Viajamos en coche desde Valencia: ¡el viaje duró ocho horas!",
+    "Primero, pasamos tres días en Sevilla. Visitamos la catedral y el Alcázar, y por la noche comimos tapas en el barrio de Triana. Hizo mucho calor: ¡cuarenta grados!",
+    "Después, fuimos a la playa en Cádiz. Nadamos, jugamos al voleibol y conocimos a unos chicos franceses muy simpáticos. Hablé francés con ellos y ¡me encantó!",
+    "El último día, perdí mi móvil en la playa… pero un señor lo encontró y me lo devolvió. Fueron unas vacaciones increíbles."
+   ],
+   "aide": "duró = a duré · conocimos = nous avons rencontré · me encantó = j'ai adoré · perdí = j'ai perdu · me lo devolvió = me l'a rendu",
+   "questions": [
+    {
+     "affirmation": "Javier est parti en vacances avec sa famille.",
+     "vrai": false,
+     "justification": "con mis dos mejores amigos"
+    },
+    {
+     "affirmation": "Ils ont voyagé en avion.",
+     "vrai": false,
+     "justification": "Viajamos en coche desde Valencia"
+    },
+    {
+     "affirmation": "À Séville, il a fait très chaud.",
+     "vrai": true,
+     "justification": "Hizo mucho calor: ¡cuarenta grados!"
+    },
+    {
+     "affirmation": "À Cadix, ils ont rencontré des jeunes Français.",
+     "vrai": true,
+     "justification": "conocimos a unos chicos franceses muy simpáticos"
+    },
+    {
+     "affirmation": "Javier n'a jamais retrouvé son portable.",
+     "vrai": false,
+     "justification": "un señor lo encontró y me lo devolvió"
+    }
+   ]
+  },
+  {
+   "id": "lucia-exportacion",
+   "titre": "Lucía, 22 años, asistente de exportación",
+   "seance": 4,
+   "niveau": "Imparfait et passé simple",
+   "texte": [
+    "Me llamo Lucía y tengo veintidós años. Hace cuatro años, estudiaba Gestión Administrativa en un instituto de Zaragoza. Cada día, tomaba el autobús a las siete y media porque el instituto estaba lejos de mi casa. No me gustaban mucho las matemáticas, pero la contabilidad me encantaba.",
+    "En mi último año, hice mis prácticas en una empresa de exportación de aceite de oliva. La oficina era pequeña y moderna, y mis compañeros eran muy simpáticos. Por la mañana, preparaba las facturas y contestaba los correos de los clientes extranjeros. Por la tarde, ayudaba a la jefa de contabilidad.",
+    "Un día, un cliente francés llamó por teléfono. Estaba muy enfadado porque su pedido no llegaba. Nadie en la oficina hablaba francés… ¡excepto yo! Hablé con él, encontré el problema y el cliente quedó muy contento.",
+    "Al final de las prácticas, la directora me ofreció un contrato. Hoy trabajo en la misma empresa, en el departamento de exportación, y viajo a Francia dos veces al año."
+   ],
+   "aide": "el aceite de oliva = l'huile d'olive · el pedido = la commande · nadie = personne · quedó contento = a été satisfait · me ofreció = m'a proposé · la misma = la même",
+   "questions": [
+    {
+     "affirmation": "Lucía habitait près de son lycée.",
+     "vrai": false,
+     "justification": "el instituto estaba lejos de mi casa"
+    },
+    {
+     "affirmation": "Elle adorait les mathématiques.",
+     "vrai": false,
+     "justification": "No me gustaban mucho las matemáticas"
+    },
+    {
+     "affirmation": "Ses collègues de stage étaient sympathiques.",
+     "vrai": true,
+     "justification": "mis compañeros eran muy simpáticos"
+    },
+    {
+     "affirmation": "Le client français était content au début de l'appel.",
+     "vrai": false,
+     "justification": "Estaba muy enfadado porque su pedido no llegaba"
+    },
+    {
+     "affirmation": "Aujourd'hui, Lucía travaille dans une autre entreprise.",
+     "vrai": false,
+     "justification": "Hoy trabajo en la misma empresa"
+    }
+   ]
+  },
+  {
+   "id": "hugo-correo",
+   "titre": "¡Mis primeras semanas en Valencia!",
+   "seance": 5,
+   "niveau": "Les trois temps",
+   "texte": [
+    "¡Hola, Camille!",
+    "¿Qué tal estás? Yo estoy muy bien. Como sabes, este año hago mis prácticas en Valencia, en una empresa que vende material de oficina. La empresa es pequeña: somos doce empleados. Mi tutora se llama Marta: es seria, pero muy simpática.",
+    "Normalmente, empiezo a las ocho y media. Por la mañana, contesto los correos de los clientes y preparo los pedidos. Por la tarde, ayudo a Marta con la contabilidad. Me gusta mucho mi trabajo, pero no me gustan las reuniones largas de los lunes.",
+    "La semana pasada fue muy especial: un cliente importante de Francia visitó la empresa. Hice de intérprete durante toda la reunión y, al final, el cliente firmó un contrato de dos años. ¡El director me felicitó! El sábado, fui a la playa con mis compañeros y comimos una paella enorme.",
+    "El mes que viene, voy a volver a Francia para los exámenes. ¿Y tú? ¿Qué vas a hacer en tus prácticas?",
+    "Un abrazo,\nHugo"
+   ],
+   "aide": "el material de oficina = les fournitures de bureau · hice de intérprete = j'ai servi d'interprète · firmó = a signé · me felicitó = m'a félicité · volver = revenir",
+   "questions": [
+    {
+     "affirmation": "Hugo fait son stage dans une grande entreprise.",
+     "vrai": false,
+     "justification": "La empresa es pequeña: somos doce empleados"
+    },
+    {
+     "affirmation": "Sa tutrice est sympathique.",
+     "vrai": true,
+     "justification": "es seria, pero muy simpática"
+    },
+    {
+     "affirmation": "Hugo aime toutes les réunions.",
+     "vrai": false,
+     "justification": "no me gustan las reuniones largas de los lunes"
+    },
+    {
+     "affirmation": "Le client français a signé un contrat.",
+     "vrai": true,
+     "justification": "el cliente firmó un contrato de dos años"
+    },
+    {
+     "affirmation": "Samedi, Hugo est resté chez lui.",
+     "vrai": false,
+     "justification": "El sábado, fui a la playa con mis compañeros"
+    }
+   ]
+  },
+  {
+   "id": "lunes-complicado",
+   "titre": "Un lunes complicado en la oficina",
+   "seance": 6,
+   "niveau": "Passé simple et connecteurs",
+   "texte": [
+    "El lunes pasado fue un día muy complicado para Lucía. Primero, perdió el autobús, así que llegó tarde a la oficina. Además, su ordenador no funcionaba.",
+    "Entonces, su compañero Pablo la ayudó: mientras él llamaba al técnico, Lucía contestó los correos desde su móvil. Después, buscó el expediente de un cliente importante, pero no lo encontró. ¡Estaba en la mesa del director!",
+    "Por la tarde, recibieron la visita del cliente. Lucía le explicó el nuevo contrato y, aunque el cliente tenía muchas preguntas, al final lo firmó. Por eso, el director decidió invitar a todo el equipo a cenar.",
+    "En resumen, fue un lunes difícil, sin embargo, terminó muy bien."
+   ],
+   "aide": "perdió = a raté · no funcionaba = ne marchait pas · el técnico = le technicien · la mesa = le bureau, la table · el equipo = l'équipe",
+   "questions": [
+    {
+     "affirmation": "Lucía est arrivée en avance au bureau.",
+     "vrai": false,
+     "justification": "perdió el autobús, así que llegó tarde a la oficina"
+    },
+    {
+     "affirmation": "Pablo a aidé Lucía.",
+     "vrai": true,
+     "justification": "su compañero Pablo la ayudó"
+    },
+    {
+     "affirmation": "Lucía a trouvé tout de suite le dossier.",
+     "vrai": false,
+     "justification": "buscó el expediente […], pero no lo encontró"
+    },
+    {
+     "affirmation": "Le client n'a pas signé le contrat.",
+     "vrai": false,
+     "justification": "al final lo firmó"
+    },
+    {
+     "affirmation": "Le directeur a invité l'équipe au restaurant.",
+     "vrai": true,
+     "justification": "el director decidió invitar a todo el equipo a cenar"
+    }
+   ]
+  }
+ ],
+ "dictees": [
+  {
+   "id": "malaga",
+   "titre": "Una semana en Málaga",
+   "groupes": [
+    "El verano pasado,",
+    "fui a Málaga",
+    "con mi familia.",
+    "Viajamos en avión",
+    "y llegamos por la tarde.",
+    "Al día siguiente,",
+    "visitamos el centro de la ciudad",
+    "y comimos pescado",
+    "en un pequeño restaurante.",
+    "Hizo mucho calor",
+    "todos los días.",
+    "Por la tarde,",
+    "mi hermano y yo",
+    "nadamos en el mar.",
+    "Una noche,",
+    "salimos a ver",
+    "un espectáculo de flamenco:",
+    "¡me encantó!",
+    "Compré recuerdos",
+    "para mis amigos",
+    "y escribí postales.",
+    "Fue una semana genial",
+    "y ahora quiero volver",
+    "a España."
+   ],
+   "pieges": "Accents : Málaga, avión, día, espectáculo, encantó, compré, escribí. Pas d'accent : fui, fue, hizo, viajamos, llegamos, visitamos, nadamos. Le ñ : pequeño, España."
+  },
+  {
+   "id": "burdeos",
+   "titre": "Mis prácticas en Burdeos",
+   "groupes": [
+    "El mes pasado,",
+    "hice mis prácticas",
+    "en una pequeña empresa de transporte",
+    "en Burdeos.",
+    "El primer día,",
+    "llegué a las ocho y media",
+    "y conocí a mi tutora,",
+    "la señora García.",
+    "Ella me explicó mi trabajo:",
+    "contestar al teléfono,",
+    "escribir correos electrónicos",
+    "y archivar las facturas.",
+    "El miércoles,",
+    "preparé una reunión",
+    "con el jefe",
+    "y dos clientes españoles.",
+    "¡Hablé español con ellos!",
+    "La semana siguiente,",
+    "un viernes por la mañana,",
+    "hubo un error",
+    "en el ordenador del almacén:",
+    "¡perdimos la lista",
+    "de los pedidos!",
+    "Mi jefe, Jorge,",
+    "dijo:",
+    "«¡Es urgente!»",
+    "y llamó a un técnico.",
+    "Mientras tanto,",
+    "mis compañeros y yo",
+    "buscamos los documentos",
+    "en la oficina",
+    "y arreglamos el problema juntos.",
+    "A las diez,",
+    "enviamos los paquetes",
+    "a los clientes.",
+    "Al final,",
+    "la directora me dijo:",
+    "«Gracias por tu ayuda».",
+    "Aprendí muchas cosas",
+    "y ahora quiero trabajar",
+    "en la gestión."
+   ],
+   "pieges": "Accents : prácticas, García, explicó, teléfono, electrónicos, miércoles, reunión, hablé, preparé, conocí, almacén, llamó, técnico, aprendí, gestión. Pas d'accent : hice, hubo, dijo. Le « gu » : llegué, siguiente. B / V : viernes, buscamos, enviamos."
+  }
+ ]
+}

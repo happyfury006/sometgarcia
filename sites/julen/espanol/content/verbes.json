@@ -1,0 +1,3652 @@
+{
+ "tableaux": [
+  {
+   "inf": "hablar",
+   "fr": "parler",
+   "gerondif": "hablando",
+   "participe": "hablado",
+   "imperatif": "habla",
+   "temps": {
+    "Presente": [
+     "hablo",
+     "hablas",
+     "habla",
+     "hablamos",
+     "habláis",
+     "hablan"
+    ],
+    "Indefinido": [
+     "hablé",
+     "hablaste",
+     "habló",
+     "hablamos",
+     "hablasteis",
+     "hablaron"
+    ],
+    "Imperfecto": [
+     "hablaba",
+     "hablabas",
+     "hablaba",
+     "hablábamos",
+     "hablabais",
+     "hablaban"
+    ],
+    "Perfecto": [
+     "he hablado",
+     "has hablado",
+     "ha hablado",
+     "hemos hablado",
+     "habéis hablado",
+     "han hablado"
+    ],
+    "Futuro": [
+     "hablaré",
+     "hablarás",
+     "hablará",
+     "hablaremos",
+     "hablaréis",
+     "hablarán"
+    ],
+    "Condicional": [
+     "hablaría",
+     "hablarías",
+     "hablaría",
+     "hablaríamos",
+     "hablaríais",
+     "hablarían"
+    ],
+    "Subjuntivo": [
+     "hable",
+     "hables",
+     "hable",
+     "hablemos",
+     "habléis",
+     "hablen"
+    ],
+    "Imperativo": [
+     null,
+     "habla",
+     "hable",
+     "hablemos",
+     "hablad",
+     "hablen"
+    ]
+   }
+  },
+  {
+   "inf": "comer",
+   "fr": "manger",
+   "gerondif": "comiendo",
+   "participe": "comido",
+   "imperatif": "come",
+   "temps": {
+    "Presente": [
+     "como",
+     "comes",
+     "come",
+     "comemos",
+     "coméis",
+     "comen"
+    ],
+    "Indefinido": [
+     "comí",
+     "comiste",
+     "comió",
+     "comimos",
+     "comisteis",
+     "comieron"
+    ],
+    "Imperfecto": [
+     "comía",
+     "comías",
+     "comía",
+     "comíamos",
+     "comíais",
+     "comían"
+    ],
+    "Perfecto": [
+     "he comido",
+     "has comido",
+     "ha comido",
+     "hemos comido",
+     "habéis comido",
+     "han comido"
+    ],
+    "Futuro": [
+     "comeré",
+     "comerás",
+     "comerá",
+     "comeremos",
+     "comeréis",
+     "comerán"
+    ],
+    "Condicional": [
+     "comería",
+     "comerías",
+     "comería",
+     "comeríamos",
+     "comeríais",
+     "comerían"
+    ],
+    "Subjuntivo": [
+     "coma",
+     "comas",
+     "coma",
+     "comamos",
+     "comáis",
+     "coman"
+    ],
+    "Imperativo": [
+     null,
+     "come",
+     "coma",
+     "comamos",
+     "comed",
+     "coman"
+    ]
+   }
+  },
+  {
+   "inf": "vivir",
+   "fr": "vivre, habiter",
+   "gerondif": "viviendo",
+   "participe": "vivido",
+   "imperatif": "vive",
+   "temps": {
+    "Presente": [
+     "vivo",
+     "vives",
+     "vive",
+     "vivimos",
+     "vivís",
+     "viven"
+    ],
+    "Indefinido": [
+     "viví",
+     "viviste",
+     "vivió",
+     "vivimos",
+     "vivisteis",
+     "vivieron"
+    ],
+    "Imperfecto": [
+     "vivía",
+     "vivías",
+     "vivía",
+     "vivíamos",
+     "vivíais",
+     "vivían"
+    ],
+    "Perfecto": [
+     "he vivido",
+     "has vivido",
+     "ha vivido",
+     "hemos vivido",
+     "habéis vivido",
+     "han vivido"
+    ],
+    "Futuro": [
+     "viviré",
+     "vivirás",
+     "vivirá",
+     "viviremos",
+     "viviréis",
+     "vivirán"
+    ],
+    "Condicional": [
+     "viviría",
+     "vivirías",
+     "viviría",
+     "viviríamos",
+     "viviríais",
+     "vivirían"
+    ],
+    "Subjuntivo": [
+     "viva",
+     "vivas",
+     "viva",
+     "vivamos",
+     "viváis",
+     "vivan"
+    ],
+    "Imperativo": [
+     null,
+     "vive",
+     "viva",
+     "vivamos",
+     "vivid",
+     "vivan"
+    ]
+   }
+  },
+  {
+   "inf": "levantarse",
+   "fr": "se lever",
+   "gerondif": "levantándose",
+   "participe": "levantado",
+   "imperatif": "levántate",
+   "temps": {
+    "Presente": [
+     "me levanto",
+     "te levantas",
+     "se levanta",
+     "nos levantamos",
+     "os levantáis",
+     "se levantan"
+    ],
+    "Indefinido": [
+     "me levanté",
+     "te levantaste",
+     "se levantó",
+     "nos levantamos",
+     "os levantasteis",
+     "se levantaron"
+    ],
+    "Imperfecto": [
+     "me levantaba",
+     "te levantabas",
+     "se levantaba",
+     "nos levantábamos",
+     "os levantabais",
+     "se levantaban"
+    ],
+    "Futuro": [
+     "me levantaré",
+     "te levantarás",
+     "se levantará",
+     "nos levantaremos",
+     "os levantaréis",
+     "se levantarán"
+    ]
+   }
+  },
+  {
+   "inf": "ser",
+   "fr": "être",
+   "gerondif": "siendo",
+   "participe": "sido",
+   "imperatif": "sé",
+   "temps": {
+    "Presente": [
+     "soy",
+     "eres",
+     "es",
+     "somos",
+     "sois",
+     "son"
+    ],
+    "Indefinido": [
+     "fui",
+     "fuiste",
+     "fue",
+     "fuimos",
+     "fuisteis",
+     "fueron"
+    ],
+    "Imperfecto": [
+     "era",
+     "eras",
+     "era",
+     "éramos",
+     "erais",
+     "eran"
+    ],
+    "Futuro": [
+     "seré",
+     "serás",
+     "será",
+     "seremos",
+     "seréis",
+     "serán"
+    ],
+    "Condicional": [
+     "sería",
+     "serías",
+     "sería",
+     "seríamos",
+     "seríais",
+     "serían"
+    ],
+    "Subjuntivo": [
+     "sea",
+     "seas",
+     "sea",
+     "seamos",
+     "seáis",
+     "sean"
+    ]
+   }
+  },
+  {
+   "inf": "estar",
+   "fr": "être : lieu, état",
+   "gerondif": "estando",
+   "participe": "estado",
+   "imperatif": "está",
+   "temps": {
+    "Presente": [
+     "estoy",
+     "estás",
+     "está",
+     "estamos",
+     "estáis",
+     "están"
+    ],
+    "Indefinido": [
+     "estuve",
+     "estuviste",
+     "estuvo",
+     "estuvimos",
+     "estuvisteis",
+     "estuvieron"
+    ],
+    "Imperfecto": [
+     "estaba",
+     "estabas",
+     "estaba",
+     "estábamos",
+     "estabais",
+     "estaban"
+    ],
+    "Futuro": [
+     "estaré",
+     "estarás",
+     "estará",
+     "estaremos",
+     "estaréis",
+     "estarán"
+    ],
+    "Condicional": [
+     "estaría",
+     "estarías",
+     "estaría",
+     "estaríamos",
+     "estaríais",
+     "estarían"
+    ],
+    "Subjuntivo": [
+     "esté",
+     "estés",
+     "esté",
+     "estemos",
+     "estéis",
+     "estén"
+    ]
+   }
+  },
+  {
+   "inf": "tener",
+   "fr": "avoir",
+   "gerondif": "teniendo",
+   "participe": "tenido",
+   "imperatif": "ten",
+   "temps": {
+    "Presente": [
+     "tengo",
+     "tienes",
+     "tiene",
+     "tenemos",
+     "tenéis",
+     "tienen"
+    ],
+    "Indefinido": [
+     "tuve",
+     "tuviste",
+     "tuvo",
+     "tuvimos",
+     "tuvisteis",
+     "tuvieron"
+    ],
+    "Imperfecto": [
+     "tenía",
+     "tenías",
+     "tenía",
+     "teníamos",
+     "teníais",
+     "tenían"
+    ],
+    "Futuro": [
+     "tendré",
+     "tendrás",
+     "tendrá",
+     "tendremos",
+     "tendréis",
+     "tendrán"
+    ],
+    "Condicional": [
+     "tendría",
+     "tendrías",
+     "tendría",
+     "tendríamos",
+     "tendríais",
+     "tendrían"
+    ],
+    "Subjuntivo": [
+     "tenga",
+     "tengas",
+     "tenga",
+     "tengamos",
+     "tengáis",
+     "tengan"
+    ]
+   }
+  },
+  {
+   "inf": "ir",
+   "fr": "aller",
+   "gerondif": "yendo",
+   "participe": "ido",
+   "imperatif": "ve",
+   "temps": {
+    "Presente": [
+     "voy",
+     "vas",
+     "va",
+     "vamos",
+     "vais",
+     "van"
+    ],
+    "Indefinido": [
+     "fui",
+     "fuiste",
+     "fue",
+     "fuimos",
+     "fuisteis",
+     "fueron"
+    ],
+    "Imperfecto": [
+     "iba",
+     "ibas",
+     "iba",
+     "íbamos",
+     "ibais",
+     "iban"
+    ],
+    "Futuro": [
+     "iré",
+     "irás",
+     "irá",
+     "iremos",
+     "iréis",
+     "irán"
+    ],
+    "Condicional": [
+     "iría",
+     "irías",
+     "iría",
+     "iríamos",
+     "iríais",
+     "irían"
+    ],
+    "Subjuntivo": [
+     "vaya",
+     "vayas",
+     "vaya",
+     "vayamos",
+     "vayáis",
+     "vayan"
+    ]
+   }
+  },
+  {
+   "inf": "hacer",
+   "fr": "faire",
+   "gerondif": "haciendo",
+   "participe": "hecho",
+   "imperatif": "haz",
+   "temps": {
+    "Presente": [
+     "hago",
+     "haces",
+     "hace",
+     "hacemos",
+     "hacéis",
+     "hacen"
+    ],
+    "Indefinido": [
+     "hice",
+     "hiciste",
+     "hizo",
+     "hicimos",
+     "hicisteis",
+     "hicieron"
+    ],
+    "Imperfecto": [
+     "hacía",
+     "hacías",
+     "hacía",
+     "hacíamos",
+     "hacíais",
+     "hacían"
+    ],
+    "Futuro": [
+     "haré",
+     "harás",
+     "hará",
+     "haremos",
+     "haréis",
+     "harán"
+    ],
+    "Condicional": [
+     "haría",
+     "harías",
+     "haría",
+     "haríamos",
+     "haríais",
+     "harían"
+    ],
+    "Subjuntivo": [
+     "haga",
+     "hagas",
+     "haga",
+     "hagamos",
+     "hagáis",
+     "hagan"
+    ]
+   }
+  },
+  {
+   "inf": "haber",
+   "fr": "avoir, auxiliaire – hay = il y a",
+   "gerondif": "habiendo",
+   "participe": "habido",
+   "imperatif": null,
+   "temps": {
+    "Presente": [
+     "he",
+     "has",
+     "ha (hay)",
+     "hemos",
+     "habéis",
+     "han"
+    ],
+    "Indefinido": [
+     "hube",
+     "hubiste",
+     "hubo",
+     "hubimos",
+     "hubisteis",
+     "hubieron"
+    ],
+    "Imperfecto": [
+     "había",
+     "habías",
+     "había",
+     "habíamos",
+     "habíais",
+     "habían"
+    ],
+    "Futuro": [
+     "habré",
+     "habrás",
+     "habrá",
+     "habremos",
+     "habréis",
+     "habrán"
+    ],
+    "Condicional": [
+     "habría",
+     "habrías",
+     "habría",
+     "habríamos",
+     "habríais",
+     "habrían"
+    ],
+    "Subjuntivo": [
+     "haya",
+     "hayas",
+     "haya",
+     "hayamos",
+     "hayáis",
+     "hayan"
+    ]
+   }
+  },
+  {
+   "inf": "poder",
+   "fr": "pouvoir",
+   "gerondif": "pudiendo",
+   "participe": "podido",
+   "imperatif": null,
+   "temps": {
+    "Presente": [
+     "puedo",
+     "puedes",
+     "puede",
+     "podemos",
+     "podéis",
+     "pueden"
+    ],
+    "Indefinido": [
+     "pude",
+     "pudiste",
+     "pudo",
+     "pudimos",
+     "pudisteis",
+     "pudieron"
+    ],
+    "Imperfecto": [
+     "podía",
+     "podías",
+     "podía",
+     "podíamos",
+     "podíais",
+     "podían"
+    ],
+    "Futuro": [
+     "podré",
+     "podrás",
+     "podrá",
+     "podremos",
+     "podréis",
+     "podrán"
+    ],
+    "Condicional": [
+     "podría",
+     "podrías",
+     "podría",
+     "podríamos",
+     "podríais",
+     "podrían"
+    ],
+    "Subjuntivo": [
+     "pueda",
+     "puedas",
+     "pueda",
+     "podamos",
+     "podáis",
+     "puedan"
+    ]
+   }
+  },
+  {
+   "inf": "querer",
+   "fr": "vouloir, aimer",
+   "gerondif": "queriendo",
+   "participe": "querido",
+   "imperatif": "quiere",
+   "temps": {
+    "Presente": [
+     "quiero",
+     "quieres",
+     "quiere",
+     "queremos",
+     "queréis",
+     "quieren"
+    ],
+    "Indefinido": [
+     "quise",
+     "quisiste",
+     "quiso",
+     "quisimos",
+     "quisisteis",
+     "quisieron"
+    ],
+    "Imperfecto": [
+     "quería",
+     "querías",
+     "quería",
+     "queríamos",
+     "queríais",
+     "querían"
+    ],
+    "Futuro": [
+     "querré",
+     "querrás",
+     "querrá",
+     "querremos",
+     "querréis",
+     "querrán"
+    ],
+    "Condicional": [
+     "querría",
+     "querrías",
+     "querría",
+     "querríamos",
+     "querríais",
+     "querrían"
+    ],
+    "Subjuntivo": [
+     "quiera",
+     "quieras",
+     "quiera",
+     "queramos",
+     "queráis",
+     "quieran"
+    ]
+   }
+  },
+  {
+   "inf": "decir",
+   "fr": "dire",
+   "gerondif": "diciendo",
+   "participe": "dicho",
+   "imperatif": "di",
+   "temps": {
+    "Presente": [
+     "digo",
+     "dices",
+     "dice",
+     "decimos",
+     "decís",
+     "dicen"
+    ],
+    "Indefinido": [
+     "dije",
+     "dijiste",
+     "dijo",
+     "dijimos",
+     "dijisteis",
+     "dijeron"
+    ],
+    "Imperfecto": [
+     "decía",
+     "decías",
+     "decía",
+     "decíamos",
+     "decíais",
+     "decían"
+    ],
+    "Futuro": [
+     "diré",
+     "dirás",
+     "dirá",
+     "diremos",
+     "diréis",
+     "dirán"
+    ],
+    "Condicional": [
+     "diría",
+     "dirías",
+     "diría",
+     "diríamos",
+     "diríais",
+     "dirían"
+    ],
+    "Subjuntivo": [
+     "diga",
+     "digas",
+     "diga",
+     "digamos",
+     "digáis",
+     "digan"
+    ]
+   }
+  },
+  {
+   "inf": "venir",
+   "fr": "venir",
+   "gerondif": "viniendo",
+   "participe": "venido",
+   "imperatif": "ven",
+   "temps": {
+    "Presente": [
+     "vengo",
+     "vienes",
+     "viene",
+     "venimos",
+     "venís",
+     "vienen"
+    ],
+    "Indefinido": [
+     "vine",
+     "viniste",
+     "vino",
+     "vinimos",
+     "vinisteis",
+     "vinieron"
+    ],
+    "Imperfecto": [
+     "venía",
+     "venías",
+     "venía",
+     "veníamos",
+     "veníais",
+     "venían"
+    ],
+    "Futuro": [
+     "vendré",
+     "vendrás",
+     "vendrá",
+     "vendremos",
+     "vendréis",
+     "vendrán"
+    ],
+    "Condicional": [
+     "vendría",
+     "vendrías",
+     "vendría",
+     "vendríamos",
+     "vendríais",
+     "vendrían"
+    ],
+    "Subjuntivo": [
+     "venga",
+     "vengas",
+     "venga",
+     "vengamos",
+     "vengáis",
+     "vengan"
+    ]
+   }
+  },
+  {
+   "inf": "poner",
+   "fr": "mettre",
+   "gerondif": "poniendo",
+   "participe": "puesto",
+   "imperatif": "pon",
+   "temps": {
+    "Presente": [
+     "pongo",
+     "pones",
+     "pone",
+     "ponemos",
+     "ponéis",
+     "ponen"
+    ],
+    "Indefinido": [
+     "puse",
+     "pusiste",
+     "puso",
+     "pusimos",
+     "pusisteis",
+     "pusieron"
+    ],
+    "Imperfecto": [
+     "ponía",
+     "ponías",
+     "ponía",
+     "poníamos",
+     "poníais",
+     "ponían"
+    ],
+    "Futuro": [
+     "pondré",
+     "pondrás",
+     "pondrá",
+     "pondremos",
+     "pondréis",
+     "pondrán"
+    ],
+    "Condicional": [
+     "pondría",
+     "pondrías",
+     "pondría",
+     "pondríamos",
+     "pondríais",
+     "pondrían"
+    ],
+    "Subjuntivo": [
+     "ponga",
+     "pongas",
+     "ponga",
+     "pongamos",
+     "pongáis",
+     "pongan"
+    ]
+   }
+  },
+  {
+   "inf": "salir",
+   "fr": "sortir",
+   "gerondif": "saliendo",
+   "participe": "salido",
+   "imperatif": "sal",
+   "temps": {
+    "Presente": [
+     "salgo",
+     "sales",
+     "sale",
+     "salimos",
+     "salís",
+     "salen"
+    ],
+    "Indefinido": [
+     "salí",
+     "saliste",
+     "salió",
+     "salimos",
+     "salisteis",
+     "salieron"
+    ],
+    "Imperfecto": [
+     "salía",
+     "salías",
+     "salía",
+     "salíamos",
+     "salíais",
+     "salían"
+    ],
+    "Futuro": [
+     "saldré",
+     "saldrás",
+     "saldrá",
+     "saldremos",
+     "saldréis",
+     "saldrán"
+    ],
+    "Condicional": [
+     "saldría",
+     "saldrías",
+     "saldría",
+     "saldríamos",
+     "saldríais",
+     "saldrían"
+    ],
+    "Subjuntivo": [
+     "salga",
+     "salgas",
+     "salga",
+     "salgamos",
+     "salgáis",
+     "salgan"
+    ]
+   }
+  },
+  {
+   "inf": "saber",
+   "fr": "savoir",
+   "gerondif": "sabiendo",
+   "participe": "sabido",
+   "imperatif": "sabe",
+   "temps": {
+    "Presente": [
+     "sé",
+     "sabes",
+     "sabe",
+     "sabemos",
+     "sabéis",
+     "saben"
+    ],
+    "Indefinido": [
+     "supe",
+     "supiste",
+     "supo",
+     "supimos",
+     "supisteis",
+     "supieron"
+    ],
+    "Imperfecto": [
+     "sabía",
+     "sabías",
+     "sabía",
+     "sabíamos",
+     "sabíais",
+     "sabían"
+    ],
+    "Futuro": [
+     "sabré",
+     "sabrás",
+     "sabrá",
+     "sabremos",
+     "sabréis",
+     "sabrán"
+    ],
+    "Condicional": [
+     "sabría",
+     "sabrías",
+     "sabría",
+     "sabríamos",
+     "sabríais",
+     "sabrían"
+    ],
+    "Subjuntivo": [
+     "sepa",
+     "sepas",
+     "sepa",
+     "sepamos",
+     "sepáis",
+     "sepan"
+    ]
+   }
+  },
+  {
+   "inf": "dar",
+   "fr": "donner",
+   "gerondif": "dando",
+   "participe": "dado",
+   "imperatif": "da",
+   "temps": {
+    "Presente": [
+     "doy",
+     "das",
+     "da",
+     "damos",
+     "dais",
+     "dan"
+    ],
+    "Indefinido": [
+     "di",
+     "diste",
+     "dio",
+     "dimos",
+     "disteis",
+     "dieron"
+    ],
+    "Imperfecto": [
+     "daba",
+     "dabas",
+     "daba",
+     "dábamos",
+     "dabais",
+     "daban"
+    ],
+    "Futuro": [
+     "daré",
+     "darás",
+     "dará",
+     "daremos",
+     "daréis",
+     "darán"
+    ],
+    "Condicional": [
+     "daría",
+     "darías",
+     "daría",
+     "daríamos",
+     "daríais",
+     "darían"
+    ],
+    "Subjuntivo": [
+     "dé",
+     "des",
+     "dé",
+     "demos",
+     "deis",
+     "den"
+    ]
+   }
+  },
+  {
+   "inf": "ver",
+   "fr": "voir",
+   "gerondif": "viendo",
+   "participe": "visto",
+   "imperatif": "ve",
+   "temps": {
+    "Presente": [
+     "veo",
+     "ves",
+     "ve",
+     "vemos",
+     "veis",
+     "ven"
+    ],
+    "Indefinido": [
+     "vi",
+     "viste",
+     "vio",
+     "vimos",
+     "visteis",
+     "vieron"
+    ],
+    "Imperfecto": [
+     "veía",
+     "veías",
+     "veía",
+     "veíamos",
+     "veíais",
+     "veían"
+    ],
+    "Futuro": [
+     "veré",
+     "verás",
+     "verá",
+     "veremos",
+     "veréis",
+     "verán"
+    ],
+    "Condicional": [
+     "vería",
+     "verías",
+     "vería",
+     "veríamos",
+     "veríais",
+     "verían"
+    ],
+    "Subjuntivo": [
+     "vea",
+     "veas",
+     "vea",
+     "veamos",
+     "veáis",
+     "vean"
+    ]
+   }
+  },
+  {
+   "inf": "conocer",
+   "fr": "connaître",
+   "gerondif": "conociendo",
+   "participe": "conocido",
+   "imperatif": "conoce",
+   "temps": {
+    "Presente": [
+     "conozco",
+     "conoces",
+     "conoce",
+     "conocemos",
+     "conocéis",
+     "conocen"
+    ],
+    "Indefinido": [
+     "conocí",
+     "conociste",
+     "conoció",
+     "conocimos",
+     "conocisteis",
+     "conocieron"
+    ],
+    "Imperfecto": [
+     "conocía",
+     "conocías",
+     "conocía",
+     "conocíamos",
+     "conocíais",
+     "conocían"
+    ],
+    "Futuro": [
+     "conoceré",
+     "conocerás",
+     "conocerá",
+     "conoceremos",
+     "conoceréis",
+     "conocerán"
+    ],
+    "Condicional": [
+     "conocería",
+     "conocerías",
+     "conocería",
+     "conoceríamos",
+     "conoceríais",
+     "conocerían"
+    ],
+    "Subjuntivo": [
+     "conozca",
+     "conozcas",
+     "conozca",
+     "conozcamos",
+     "conozcáis",
+     "conozcan"
+    ]
+   }
+  },
+  {
+   "inf": "traer",
+   "fr": "apporter",
+   "gerondif": "trayendo",
+   "participe": "traído",
+   "imperatif": "trae",
+   "temps": {
+    "Presente": [
+     "traigo",
+     "traes",
+     "trae",
+     "traemos",
+     "traéis",
+     "traen"
+    ],
+    "Indefinido": [
+     "traje",
+     "trajiste",
+     "trajo",
+     "trajimos",
+     "trajisteis",
+     "trajeron"
+    ],
+    "Imperfecto": [
+     "traía",
+     "traías",
+     "traía",
+     "traíamos",
+     "traíais",
+     "traían"
+    ],
+    "Futuro": [
+     "traeré",
+     "traerás",
+     "traerá",
+     "traeremos",
+     "traeréis",
+     "traerán"
+    ],
+    "Condicional": [
+     "traería",
+     "traerías",
+     "traería",
+     "traeríamos",
+     "traeríais",
+     "traerían"
+    ],
+    "Subjuntivo": [
+     "traiga",
+     "traigas",
+     "traiga",
+     "traigamos",
+     "traigáis",
+     "traigan"
+    ]
+   }
+  },
+  {
+   "inf": "oír",
+   "fr": "entendre",
+   "gerondif": "oyendo",
+   "participe": "oído",
+   "imperatif": "oye",
+   "temps": {
+    "Presente": [
+     "oigo",
+     "oyes",
+     "oye",
+     "oímos",
+     "oís",
+     "oyen"
+    ],
+    "Indefinido": [
+     "oí",
+     "oíste",
+     "oyó",
+     "oímos",
+     "oísteis",
+     "oyeron"
+    ],
+    "Imperfecto": [
+     "oía",
+     "oías",
+     "oía",
+     "oíamos",
+     "oíais",
+     "oían"
+    ],
+    "Futuro": [
+     "oiré",
+     "oirás",
+     "oirá",
+     "oiremos",
+     "oiréis",
+     "oirán"
+    ],
+    "Condicional": [
+     "oiría",
+     "oirías",
+     "oiría",
+     "oiríamos",
+     "oiríais",
+     "oirían"
+    ],
+    "Subjuntivo": [
+     "oiga",
+     "oigas",
+     "oiga",
+     "oigamos",
+     "oigáis",
+     "oigan"
+    ]
+   }
+  },
+  {
+   "inf": "conducir",
+   "fr": "conduire",
+   "gerondif": "conduciendo",
+   "participe": "conducido",
+   "imperatif": "conduce",
+   "temps": {
+    "Presente": [
+     "conduzco",
+     "conduces",
+     "conduce",
+     "conducimos",
+     "conducís",
+     "conducen"
+    ],
+    "Indefinido": [
+     "conduje",
+     "condujiste",
+     "condujo",
+     "condujimos",
+     "condujisteis",
+     "condujeron"
+    ],
+    "Imperfecto": [
+     "conducía",
+     "conducías",
+     "conducía",
+     "conducíamos",
+     "conducíais",
+     "conducían"
+    ],
+    "Futuro": [
+     "conduciré",
+     "conducirás",
+     "conducirá",
+     "conduciremos",
+     "conduciréis",
+     "conducirán"
+    ],
+    "Condicional": [
+     "conduciría",
+     "conducirías",
+     "conduciría",
+     "conduciríamos",
+     "conduciríais",
+     "conducirían"
+    ],
+    "Subjuntivo": [
+     "conduzca",
+     "conduzcas",
+     "conduzca",
+     "conduzcamos",
+     "conduzcáis",
+     "conduzcan"
+    ]
+   }
+  },
+  {
+   "inf": "empezar",
+   "fr": "commencer",
+   "gerondif": "empezando",
+   "participe": "empezado",
+   "imperatif": "empieza",
+   "temps": {
+    "Presente": [
+     "empiezo",
+     "empiezas",
+     "empieza",
+     "empezamos",
+     "empezáis",
+     "empiezan"
+    ],
+    "Indefinido": [
+     "empecé",
+     "empezaste",
+     "empezó",
+     "empezamos",
+     "empezasteis",
+     "empezaron"
+    ],
+    "Imperfecto": [
+     "empezaba",
+     "empezabas",
+     "empezaba",
+     "empezábamos",
+     "empezabais",
+     "empezaban"
+    ],
+    "Futuro": [
+     "empezaré",
+     "empezarás",
+     "empezará",
+     "empezaremos",
+     "empezaréis",
+     "empezarán"
+    ],
+    "Condicional": [
+     "empezaría",
+     "empezarías",
+     "empezaría",
+     "empezaríamos",
+     "empezaríais",
+     "empezarían"
+    ],
+    "Subjuntivo": [
+     "empiece",
+     "empieces",
+     "empiece",
+     "empecemos",
+     "empecéis",
+     "empiecen"
+    ]
+   }
+  },
+  {
+   "inf": "volver",
+   "fr": "revenir, rentrer",
+   "gerondif": "volviendo",
+   "participe": "vuelto",
+   "imperatif": "vuelve",
+   "temps": {
+    "Presente": [
+     "vuelvo",
+     "vuelves",
+     "vuelve",
+     "volvemos",
+     "volvéis",
+     "vuelven"
+    ],
+    "Indefinido": [
+     "volví",
+     "volviste",
+     "volvió",
+     "volvimos",
+     "volvisteis",
+     "volvieron"
+    ],
+    "Imperfecto": [
+     "volvía",
+     "volvías",
+     "volvía",
+     "volvíamos",
+     "volvíais",
+     "volvían"
+    ],
+    "Futuro": [
+     "volveré",
+     "volverás",
+     "volverá",
+     "volveremos",
+     "volveréis",
+     "volverán"
+    ],
+    "Condicional": [
+     "volvería",
+     "volverías",
+     "volvería",
+     "volveríamos",
+     "volveríais",
+     "volverían"
+    ],
+    "Subjuntivo": [
+     "vuelva",
+     "vuelvas",
+     "vuelva",
+     "volvamos",
+     "volváis",
+     "vuelvan"
+    ]
+   }
+  },
+  {
+   "inf": "jugar",
+   "fr": "jouer",
+   "gerondif": "jugando",
+   "participe": "jugado",
+   "imperatif": "juega",
+   "temps": {
+    "Presente": [
+     "juego",
+     "juegas",
+     "juega",
+     "jugamos",
+     "jugáis",
+     "juegan"
+    ],
+    "Indefinido": [
+     "jugué",
+     "jugaste",
+     "jugó",
+     "jugamos",
+     "jugasteis",
+     "jugaron"
+    ],
+    "Imperfecto": [
+     "jugaba",
+     "jugabas",
+     "jugaba",
+     "jugábamos",
+     "jugabais",
+     "jugaban"
+    ],
+    "Futuro": [
+     "jugaré",
+     "jugarás",
+     "jugará",
+     "jugaremos",
+     "jugaréis",
+     "jugarán"
+    ],
+    "Condicional": [
+     "jugaría",
+     "jugarías",
+     "jugaría",
+     "jugaríamos",
+     "jugaríais",
+     "jugarían"
+    ],
+    "Subjuntivo": [
+     "juegue",
+     "juegues",
+     "juegue",
+     "juguemos",
+     "juguéis",
+     "jueguen"
+    ]
+   }
+  },
+  {
+   "inf": "dormir",
+   "fr": "dormir",
+   "gerondif": "durmiendo",
+   "participe": "dormido",
+   "imperatif": "duerme",
+   "temps": {
+    "Presente": [
+     "duermo",
+     "duermes",
+     "duerme",
+     "dormimos",
+     "dormís",
+     "duermen"
+    ],
+    "Indefinido": [
+     "dormí",
+     "dormiste",
+     "durmió",
+     "dormimos",
+     "dormisteis",
+     "durmieron"
+    ],
+    "Imperfecto": [
+     "dormía",
+     "dormías",
+     "dormía",
+     "dormíamos",
+     "dormíais",
+     "dormían"
+    ],
+    "Futuro": [
+     "dormiré",
+     "dormirás",
+     "dormirá",
+     "dormiremos",
+     "dormiréis",
+     "dormirán"
+    ],
+    "Condicional": [
+     "dormiría",
+     "dormirías",
+     "dormiría",
+     "dormiríamos",
+     "dormiríais",
+     "dormirían"
+    ],
+    "Subjuntivo": [
+     "duerma",
+     "duermas",
+     "duerma",
+     "durmamos",
+     "durmáis",
+     "duerman"
+    ]
+   }
+  },
+  {
+   "inf": "pedir",
+   "fr": "demander, commander",
+   "gerondif": "pidiendo",
+   "participe": "pedido",
+   "imperatif": "pide",
+   "temps": {
+    "Presente": [
+     "pido",
+     "pides",
+     "pide",
+     "pedimos",
+     "pedís",
+     "piden"
+    ],
+    "Indefinido": [
+     "pedí",
+     "pediste",
+     "pidió",
+     "pedimos",
+     "pedisteis",
+     "pidieron"
+    ],
+    "Imperfecto": [
+     "pedía",
+     "pedías",
+     "pedía",
+     "pedíamos",
+     "pedíais",
+     "pedían"
+    ],
+    "Futuro": [
+     "pediré",
+     "pedirás",
+     "pedirá",
+     "pediremos",
+     "pediréis",
+     "pedirán"
+    ],
+    "Condicional": [
+     "pediría",
+     "pedirías",
+     "pediría",
+     "pediríamos",
+     "pediríais",
+     "pedirían"
+    ],
+    "Subjuntivo": [
+     "pida",
+     "pidas",
+     "pida",
+     "pidamos",
+     "pidáis",
+     "pidan"
+    ]
+   }
+  },
+  {
+   "inf": "seguir",
+   "fr": "suivre, continuer",
+   "gerondif": "siguiendo",
+   "participe": "seguido",
+   "imperatif": "sigue",
+   "temps": {
+    "Presente": [
+     "sigo",
+     "sigues",
+     "sigue",
+     "seguimos",
+     "seguís",
+     "siguen"
+    ],
+    "Indefinido": [
+     "seguí",
+     "seguiste",
+     "siguió",
+     "seguimos",
+     "seguisteis",
+     "siguieron"
+    ],
+    "Imperfecto": [
+     "seguía",
+     "seguías",
+     "seguía",
+     "seguíamos",
+     "seguíais",
+     "seguían"
+    ],
+    "Futuro": [
+     "seguiré",
+     "seguirás",
+     "seguirá",
+     "seguiremos",
+     "seguiréis",
+     "seguirán"
+    ],
+    "Condicional": [
+     "seguiría",
+     "seguirías",
+     "seguiría",
+     "seguiríamos",
+     "seguiríais",
+     "seguirían"
+    ],
+    "Subjuntivo": [
+     "siga",
+     "sigas",
+     "siga",
+     "sigamos",
+     "sigáis",
+     "sigan"
+    ]
+   }
+  },
+  {
+   "inf": "sentir",
+   "fr": "sentir, regretter",
+   "gerondif": "sintiendo",
+   "participe": "sentido",
+   "imperatif": "siente",
+   "temps": {
+    "Presente": [
+     "siento",
+     "sientes",
+     "siente",
+     "sentimos",
+     "sentís",
+     "sienten"
+    ],
+    "Indefinido": [
+     "sentí",
+     "sentiste",
+     "sintió",
+     "sentimos",
+     "sentisteis",
+     "sintieron"
+    ],
+    "Imperfecto": [
+     "sentía",
+     "sentías",
+     "sentía",
+     "sentíamos",
+     "sentíais",
+     "sentían"
+    ],
+    "Futuro": [
+     "sentiré",
+     "sentirás",
+     "sentirá",
+     "sentiremos",
+     "sentiréis",
+     "sentirán"
+    ],
+    "Condicional": [
+     "sentiría",
+     "sentirías",
+     "sentiría",
+     "sentiríamos",
+     "sentiríais",
+     "sentirían"
+    ],
+    "Subjuntivo": [
+     "sienta",
+     "sientas",
+     "sienta",
+     "sintamos",
+     "sintáis",
+     "sientan"
+    ]
+   }
+  },
+  {
+   "inf": "leer",
+   "fr": "lire",
+   "gerondif": "leyendo",
+   "participe": "leído",
+   "imperatif": "lee",
+   "temps": {
+    "Presente": [
+     "leo",
+     "lees",
+     "lee",
+     "leemos",
+     "leéis",
+     "leen"
+    ],
+    "Indefinido": [
+     "leí",
+     "leíste",
+     "leyó",
+     "leímos",
+     "leísteis",
+     "leyeron"
+    ],
+    "Imperfecto": [
+     "leía",
+     "leías",
+     "leía",
+     "leíamos",
+     "leíais",
+     "leían"
+    ],
+    "Futuro": [
+     "leeré",
+     "leerás",
+     "leerá",
+     "leeremos",
+     "leeréis",
+     "leerán"
+    ],
+    "Condicional": [
+     "leería",
+     "leerías",
+     "leería",
+     "leeríamos",
+     "leeríais",
+     "leerían"
+    ],
+    "Subjuntivo": [
+     "lea",
+     "leas",
+     "lea",
+     "leamos",
+     "leáis",
+     "lean"
+    ]
+   }
+  },
+  {
+   "inf": "construir",
+   "fr": "construire",
+   "gerondif": "construyendo",
+   "participe": "construido",
+   "imperatif": "construye",
+   "temps": {
+    "Presente": [
+     "construyo",
+     "construyes",
+     "construye",
+     "construimos",
+     "construís",
+     "construyen"
+    ],
+    "Indefinido": [
+     "construí",
+     "construiste",
+     "construyó",
+     "construimos",
+     "construisteis",
+     "construyeron"
+    ],
+    "Imperfecto": [
+     "construía",
+     "construías",
+     "construía",
+     "construíamos",
+     "construíais",
+     "construían"
+    ],
+    "Futuro": [
+     "construiré",
+     "construirás",
+     "construirá",
+     "construiremos",
+     "construiréis",
+     "construirán"
+    ],
+    "Condicional": [
+     "construiría",
+     "construirías",
+     "construiría",
+     "construiríamos",
+     "construiríais",
+     "construirían"
+    ],
+    "Subjuntivo": [
+     "construya",
+     "construyas",
+     "construya",
+     "construyamos",
+     "construyáis",
+     "construyan"
+    ]
+   }
+  }
+ ],
+ "listes": [
+  {
+   "titre": "Les verbes pronominaux (réfléchis)",
+   "section": "Les verbes réguliers : 3 modèles",
+   "verbes": [
+    {
+     "es": "acostarse (ue)",
+     "fr": "se coucher"
+    },
+    {
+     "es": "despertarse (ie)",
+     "fr": "se réveiller"
+    },
+    {
+     "es": "ducharse",
+     "fr": "se doucher"
+    },
+    {
+     "es": "lavarse",
+     "fr": "se laver"
+    },
+    {
+     "es": "vestirse (i)",
+     "fr": "s'habiller"
+    },
+    {
+     "es": "peinarse",
+     "fr": "se coiffer"
+    },
+    {
+     "es": "llamarse",
+     "fr": "s'appeler"
+    },
+    {
+     "es": "quedarse",
+     "fr": "rester"
+    },
+    {
+     "es": "irse",
+     "fr": "s'en aller"
+    },
+    {
+     "es": "sentarse (ie)",
+     "fr": "s'asseoir"
+    },
+    {
+     "es": "divertirse (ie)",
+     "fr": "s'amuser"
+    },
+    {
+     "es": "aburrirse",
+     "fr": "s'ennuyer"
+    },
+    {
+     "es": "preocuparse",
+     "fr": "s'inquiéter"
+    },
+    {
+     "es": "enfadarse",
+     "fr": "se fâcher"
+    },
+    {
+     "es": "equivocarse",
+     "fr": "se tromper"
+    },
+    {
+     "es": "acordarse (ue)",
+     "fr": "se souvenir"
+    },
+    {
+     "es": "darse cuenta",
+     "fr": "se rendre compte"
+    },
+    {
+     "es": "encontrarse (ue)",
+     "fr": "se trouver, se sentir"
+    },
+    {
+     "es": "casarse",
+     "fr": "se marier"
+    },
+    {
+     "es": "quejarse",
+     "fr": "se plaindre"
+    },
+    {
+     "es": "relajarse",
+     "fr": "se détendre"
+    },
+    {
+     "es": "prepararse",
+     "fr": "se préparer"
+    },
+    {
+     "es": "dedicarse a",
+     "fr": "se consacrer à"
+    },
+    {
+     "es": "ocuparse de",
+     "fr": "s'occuper de"
+    },
+    {
+     "es": "conectarse",
+     "fr": "se connecter"
+    },
+    {
+     "es": "apuntarse",
+     "fr": "s'inscrire"
+    },
+    {
+     "es": "despedirse (i)",
+     "fr": "dire au revoir"
+    },
+    {
+     "es": "ponerse",
+     "fr": "mettre (un vêtement)"
+    }
+   ]
+  },
+  {
+   "titre": "Les verbes comme GUSTAR",
+   "section": "Les verbes réguliers : 3 modèles",
+   "verbes": [
+    {
+     "es": "gustar",
+     "fr": "plaire, aimer"
+    },
+    {
+     "es": "encantar",
+     "fr": "adorer"
+    },
+    {
+     "es": "interesar",
+     "fr": "intéresser"
+    },
+    {
+     "es": "importar",
+     "fr": "importer"
+    },
+    {
+     "es": "molestar",
+     "fr": "déranger"
+    },
+    {
+     "es": "doler (ue)",
+     "fr": "faire mal"
+    },
+    {
+     "es": "parecer",
+     "fr": "sembler"
+    },
+    {
+     "es": "apetecer",
+     "fr": "avoir envie"
+    },
+    {
+     "es": "faltar",
+     "fr": "manquer"
+    },
+    {
+     "es": "quedar",
+     "fr": "rester (il me reste)"
+    },
+    {
+     "es": "preocupar",
+     "fr": "inquiéter"
+    },
+    {
+     "es": "costar (ue)",
+     "fr": "coûter (difficile)"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes en -AR (comme hablar)",
+   "section": "Grande liste de verbes réguliers",
+   "verbes": [
+    {
+     "es": "aceptar",
+     "fr": "accepter"
+    },
+    {
+     "es": "acompañar",
+     "fr": "accompagner"
+    },
+    {
+     "es": "aconsejar",
+     "fr": "conseiller"
+    },
+    {
+     "es": "actualizar",
+     "fr": "mettre à jour",
+     "note": true
+    },
+    {
+     "es": "adivinar",
+     "fr": "deviner"
+    },
+    {
+     "es": "admirar",
+     "fr": "admirer"
+    },
+    {
+     "es": "ahorrar",
+     "fr": "économiser"
+    },
+    {
+     "es": "alquilar",
+     "fr": "louer"
+    },
+    {
+     "es": "amar",
+     "fr": "aimer"
+    },
+    {
+     "es": "anunciar",
+     "fr": "annoncer"
+    },
+    {
+     "es": "apagar",
+     "fr": "éteindre",
+     "note": true
+    },
+    {
+     "es": "apoyar",
+     "fr": "soutenir"
+    },
+    {
+     "es": "apuntar",
+     "fr": "noter"
+    },
+    {
+     "es": "archivar",
+     "fr": "archiver, classer"
+    },
+    {
+     "es": "arreglar",
+     "fr": "réparer, ranger"
+    },
+    {
+     "es": "ayudar",
+     "fr": "aider"
+    },
+    {
+     "es": "bailar",
+     "fr": "danser"
+    },
+    {
+     "es": "bajar",
+     "fr": "descendre"
+    },
+    {
+     "es": "borrar",
+     "fr": "effacer"
+    },
+    {
+     "es": "buscar",
+     "fr": "chercher",
+     "note": true
+    },
+    {
+     "es": "calcular",
+     "fr": "calculer"
+    },
+    {
+     "es": "caminar",
+     "fr": "marcher"
+    },
+    {
+     "es": "cambiar",
+     "fr": "changer"
+    },
+    {
+     "es": "cantar",
+     "fr": "chanter"
+    },
+    {
+     "es": "celebrar",
+     "fr": "fêter"
+    },
+    {
+     "es": "cenar",
+     "fr": "dîner"
+    },
+    {
+     "es": "charlar",
+     "fr": "bavarder"
+    },
+    {
+     "es": "cobrar",
+     "fr": "encaisser, toucher"
+    },
+    {
+     "es": "cocinar",
+     "fr": "cuisiner"
+    },
+    {
+     "es": "colaborar",
+     "fr": "collaborer"
+    },
+    {
+     "es": "comentar",
+     "fr": "commenter"
+    },
+    {
+     "es": "comparar",
+     "fr": "comparer"
+    },
+    {
+     "es": "comprar",
+     "fr": "acheter"
+    },
+    {
+     "es": "comunicar",
+     "fr": "communiquer",
+     "note": true
+    },
+    {
+     "es": "contestar",
+     "fr": "répondre"
+    },
+    {
+     "es": "contratar",
+     "fr": "embaucher"
+    },
+    {
+     "es": "controlar",
+     "fr": "contrôler"
+    },
+    {
+     "es": "copiar",
+     "fr": "copier"
+    },
+    {
+     "es": "cortar",
+     "fr": "couper"
+    },
+    {
+     "es": "crear",
+     "fr": "créer"
+    },
+    {
+     "es": "cuidar",
+     "fr": "prendre soin"
+    },
+    {
+     "es": "dejar",
+     "fr": "laisser"
+    },
+    {
+     "es": "desayunar",
+     "fr": "prendre le petit-déj."
+    },
+    {
+     "es": "descansar",
+     "fr": "se reposer"
+    },
+    {
+     "es": "dibujar",
+     "fr": "dessiner"
+    },
+    {
+     "es": "disfrutar",
+     "fr": "profiter"
+    },
+    {
+     "es": "durar",
+     "fr": "durer"
+    },
+    {
+     "es": "echar",
+     "fr": "jeter, verser"
+    },
+    {
+     "es": "enseñar",
+     "fr": "enseigner, montrer"
+    },
+    {
+     "es": "entrar",
+     "fr": "entrer"
+    },
+    {
+     "es": "escuchar",
+     "fr": "écouter"
+    },
+    {
+     "es": "esperar",
+     "fr": "attendre, espérer"
+    },
+    {
+     "es": "estudiar",
+     "fr": "étudier"
+    },
+    {
+     "es": "evitar",
+     "fr": "éviter"
+    },
+    {
+     "es": "explicar",
+     "fr": "expliquer",
+     "note": true
+    },
+    {
+     "es": "facturar",
+     "fr": "facturer"
+    },
+    {
+     "es": "firmar",
+     "fr": "signer"
+    },
+    {
+     "es": "fotocopiar",
+     "fr": "photocopier"
+    },
+    {
+     "es": "funcionar",
+     "fr": "fonctionner"
+    },
+    {
+     "es": "ganar",
+     "fr": "gagner"
+    },
+    {
+     "es": "gastar",
+     "fr": "dépenser"
+    },
+    {
+     "es": "gestionar",
+     "fr": "gérer"
+    },
+    {
+     "es": "grapar",
+     "fr": "agrafer"
+    },
+    {
+     "es": "guardar",
+     "fr": "garder, enregistrer"
+    },
+    {
+     "es": "hablar",
+     "fr": "parler"
+    },
+    {
+     "es": "imaginar",
+     "fr": "imaginer"
+    },
+    {
+     "es": "informar",
+     "fr": "informer"
+    },
+    {
+     "es": "intentar",
+     "fr": "essayer"
+    },
+    {
+     "es": "invitar",
+     "fr": "inviter"
+    },
+    {
+     "es": "lavar",
+     "fr": "laver"
+    },
+    {
+     "es": "limpiar",
+     "fr": "nettoyer"
+    },
+    {
+     "es": "llamar",
+     "fr": "appeler"
+    },
+    {
+     "es": "llegar",
+     "fr": "arriver",
+     "note": true
+    },
+    {
+     "es": "llevar",
+     "fr": "porter, emmener"
+    },
+    {
+     "es": "llorar",
+     "fr": "pleurer"
+    },
+    {
+     "es": "mandar",
+     "fr": "envoyer"
+    },
+    {
+     "es": "mejorar",
+     "fr": "améliorer"
+    },
+    {
+     "es": "mirar",
+     "fr": "regarder"
+    },
+    {
+     "es": "nadar",
+     "fr": "nager"
+    },
+    {
+     "es": "necesitar",
+     "fr": "avoir besoin"
+    },
+    {
+     "es": "negociar",
+     "fr": "négocier"
+    },
+    {
+     "es": "olvidar",
+     "fr": "oublier"
+    },
+    {
+     "es": "organizar",
+     "fr": "organiser",
+     "note": true
+    },
+    {
+     "es": "pagar",
+     "fr": "payer",
+     "note": true
+    },
+    {
+     "es": "parar",
+     "fr": "arrêter"
+    },
+    {
+     "es": "participar",
+     "fr": "participer"
+    },
+    {
+     "es": "pasar",
+     "fr": "passer"
+    },
+    {
+     "es": "preguntar",
+     "fr": "demander (question)"
+    },
+    {
+     "es": "preparar",
+     "fr": "préparer"
+    },
+    {
+     "es": "presentar",
+     "fr": "présenter"
+    },
+    {
+     "es": "prestar",
+     "fr": "prêter"
+    },
+    {
+     "es": "programar",
+     "fr": "programmer"
+    },
+    {
+     "es": "quitar",
+     "fr": "enlever"
+    },
+    {
+     "es": "regresar",
+     "fr": "revenir"
+    },
+    {
+     "es": "rellenar",
+     "fr": "remplir"
+    },
+    {
+     "es": "reservar",
+     "fr": "réserver"
+    },
+    {
+     "es": "respetar",
+     "fr": "respecter"
+    },
+    {
+     "es": "sacar",
+     "fr": "sortir (qqch), retirer",
+     "note": true
+    },
+    {
+     "es": "saludar",
+     "fr": "saluer"
+    },
+    {
+     "es": "solucionar",
+     "fr": "résoudre"
+    },
+    {
+     "es": "tardar",
+     "fr": "tarder, mettre du temps"
+    },
+    {
+     "es": "terminar",
+     "fr": "terminer"
+    },
+    {
+     "es": "tirar",
+     "fr": "jeter, tirer"
+    },
+    {
+     "es": "tocar",
+     "fr": "toucher, jouer (instr.)",
+     "note": true
+    },
+    {
+     "es": "tomar",
+     "fr": "prendre"
+    },
+    {
+     "es": "trabajar",
+     "fr": "travailler"
+    },
+    {
+     "es": "tratar",
+     "fr": "traiter, essayer"
+    },
+    {
+     "es": "usar",
+     "fr": "utiliser"
+    },
+    {
+     "es": "utilizar",
+     "fr": "utiliser",
+     "note": true
+    },
+    {
+     "es": "viajar",
+     "fr": "voyager"
+    },
+    {
+     "es": "visitar",
+     "fr": "visiter"
+    },
+    {
+     "es": "votar",
+     "fr": "voter"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes en -ER (comme comer)",
+   "section": "Grande liste de verbes réguliers",
+   "verbes": [
+    {
+     "es": "aprender",
+     "fr": "apprendre"
+    },
+    {
+     "es": "beber",
+     "fr": "boire"
+    },
+    {
+     "es": "barrer",
+     "fr": "balayer"
+    },
+    {
+     "es": "cometer",
+     "fr": "commettre"
+    },
+    {
+     "es": "comer",
+     "fr": "manger"
+    },
+    {
+     "es": "comprender",
+     "fr": "comprendre"
+    },
+    {
+     "es": "correr",
+     "fr": "courir"
+    },
+    {
+     "es": "coser",
+     "fr": "coudre"
+    },
+    {
+     "es": "creer*",
+     "fr": "croire",
+     "note": true
+    },
+    {
+     "es": "deber",
+     "fr": "devoir"
+    },
+    {
+     "es": "depender",
+     "fr": "dépendre"
+    },
+    {
+     "es": "emprender",
+     "fr": "entreprendre"
+    },
+    {
+     "es": "esconder",
+     "fr": "cacher"
+    },
+    {
+     "es": "leer*",
+     "fr": "lire",
+     "note": true
+    },
+    {
+     "es": "meter",
+     "fr": "mettre (dedans)"
+    },
+    {
+     "es": "ofender",
+     "fr": "offenser"
+    },
+    {
+     "es": "poseer*",
+     "fr": "posséder",
+     "note": true
+    },
+    {
+     "es": "prometer",
+     "fr": "promettre"
+    },
+    {
+     "es": "responder",
+     "fr": "répondre"
+    },
+    {
+     "es": "romper",
+     "fr": "casser"
+    },
+    {
+     "es": "sorprender",
+     "fr": "surprendre"
+    },
+    {
+     "es": "suspender",
+     "fr": "échouer, suspendre"
+    },
+    {
+     "es": "temer",
+     "fr": "craindre"
+    },
+    {
+     "es": "toser",
+     "fr": "tousser"
+    },
+    {
+     "es": "vender",
+     "fr": "vendre"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes en -IR (comme vivir)",
+   "section": "Grande liste de verbes réguliers",
+   "verbes": [
+    {
+     "es": "abrir",
+     "fr": "ouvrir"
+    },
+    {
+     "es": "admitir",
+     "fr": "admettre"
+    },
+    {
+     "es": "añadir",
+     "fr": "ajouter"
+    },
+    {
+     "es": "aplaudir",
+     "fr": "applaudir"
+    },
+    {
+     "es": "asistir",
+     "fr": "assister"
+    },
+    {
+     "es": "compartir",
+     "fr": "partager"
+    },
+    {
+     "es": "consumir",
+     "fr": "consommer"
+    },
+    {
+     "es": "cubrir",
+     "fr": "couvrir"
+    },
+    {
+     "es": "cumplir",
+     "fr": "accomplir, avoir (âge)"
+    },
+    {
+     "es": "decidir",
+     "fr": "décider"
+    },
+    {
+     "es": "definir",
+     "fr": "définir"
+    },
+    {
+     "es": "describir",
+     "fr": "décrire"
+    },
+    {
+     "es": "discutir",
+     "fr": "discuter, se disputer"
+    },
+    {
+     "es": "dividir",
+     "fr": "diviser"
+    },
+    {
+     "es": "escribir",
+     "fr": "écrire"
+    },
+    {
+     "es": "existir",
+     "fr": "exister"
+    },
+    {
+     "es": "imprimir",
+     "fr": "imprimer"
+    },
+    {
+     "es": "insistir",
+     "fr": "insister"
+    },
+    {
+     "es": "interrumpir",
+     "fr": "interrompre"
+    },
+    {
+     "es": "ocurrir",
+     "fr": "arriver, se produire"
+    },
+    {
+     "es": "omitir",
+     "fr": "omettre"
+    },
+    {
+     "es": "partir",
+     "fr": "partir, couper"
+    },
+    {
+     "es": "permitir",
+     "fr": "permettre"
+    },
+    {
+     "es": "recibir",
+     "fr": "recevoir"
+    },
+    {
+     "es": "resistir",
+     "fr": "résister"
+    },
+    {
+     "es": "resumir",
+     "fr": "résumer"
+    },
+    {
+     "es": "subir",
+     "fr": "monter"
+    },
+    {
+     "es": "sufrir",
+     "fr": "souffrir"
+    },
+    {
+     "es": "transmitir",
+     "fr": "transmettre"
+    },
+    {
+     "es": "unir",
+     "fr": "unir"
+    },
+    {
+     "es": "vivir",
+     "fr": "vivre, habiter"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes « botte » : la voyelle change (e → ie)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "atravesar",
+     "fr": "traverser"
+    },
+    {
+     "es": "calentar",
+     "fr": "chauffer"
+    },
+    {
+     "es": "cerrar",
+     "fr": "fermer"
+    },
+    {
+     "es": "comenzar",
+     "fr": "commencer"
+    },
+    {
+     "es": "convertir",
+     "fr": "convertir"
+    },
+    {
+     "es": "defender",
+     "fr": "défendre"
+    },
+    {
+     "es": "despertar",
+     "fr": "réveiller"
+    },
+    {
+     "es": "divertirse",
+     "fr": "s'amuser"
+    },
+    {
+     "es": "empezar",
+     "fr": "commencer"
+    },
+    {
+     "es": "encender",
+     "fr": "allumer"
+    },
+    {
+     "es": "entender",
+     "fr": "comprendre"
+    },
+    {
+     "es": "fregar",
+     "fr": "faire la vaisselle"
+    },
+    {
+     "es": "gobernar",
+     "fr": "gouverner"
+    },
+    {
+     "es": "mentir",
+     "fr": "mentir"
+    },
+    {
+     "es": "merendar",
+     "fr": "goûter"
+    },
+    {
+     "es": "negar",
+     "fr": "nier"
+    },
+    {
+     "es": "nevar",
+     "fr": "neiger"
+    },
+    {
+     "es": "pensar",
+     "fr": "penser"
+    },
+    {
+     "es": "perder",
+     "fr": "perdre"
+    },
+    {
+     "es": "preferir",
+     "fr": "préférer"
+    },
+    {
+     "es": "querer",
+     "fr": "vouloir, aimer"
+    },
+    {
+     "es": "recomendar",
+     "fr": "recommander"
+    },
+    {
+     "es": "sentar",
+     "fr": "asseoir"
+    },
+    {
+     "es": "sentir",
+     "fr": "sentir, regretter"
+    },
+    {
+     "es": "tener",
+     "fr": "avoir",
+     "note": true
+    },
+    {
+     "es": "venir",
+     "fr": "venir",
+     "note": true
+    }
+   ],
+   "groupe": "e → ie"
+  },
+  {
+   "titre": "Verbes « botte » : la voyelle change (o → ue)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "acostarse",
+     "fr": "se coucher"
+    },
+    {
+     "es": "almorzar",
+     "fr": "déjeuner"
+    },
+    {
+     "es": "aprobar",
+     "fr": "réussir (examen)"
+    },
+    {
+     "es": "colgar",
+     "fr": "raccrocher"
+    },
+    {
+     "es": "contar",
+     "fr": "compter, raconter"
+    },
+    {
+     "es": "costar",
+     "fr": "coûter"
+    },
+    {
+     "es": "devolver",
+     "fr": "rendre"
+    },
+    {
+     "es": "doler",
+     "fr": "faire mal"
+    },
+    {
+     "es": "dormir",
+     "fr": "dormir"
+    },
+    {
+     "es": "encontrar",
+     "fr": "trouver"
+    },
+    {
+     "es": "llover",
+     "fr": "pleuvoir"
+    },
+    {
+     "es": "morir",
+     "fr": "mourir"
+    },
+    {
+     "es": "mostrar",
+     "fr": "montrer"
+    },
+    {
+     "es": "mover",
+     "fr": "bouger"
+    },
+    {
+     "es": "poder",
+     "fr": "pouvoir"
+    },
+    {
+     "es": "probar",
+     "fr": "essayer, goûter"
+    },
+    {
+     "es": "recordar",
+     "fr": "se rappeler"
+    },
+    {
+     "es": "resolver",
+     "fr": "résoudre"
+    },
+    {
+     "es": "soler",
+     "fr": "avoir l'habitude"
+    },
+    {
+     "es": "sonar",
+     "fr": "sonner"
+    },
+    {
+     "es": "soñar",
+     "fr": "rêver"
+    },
+    {
+     "es": "volar",
+     "fr": "voler (avion)"
+    },
+    {
+     "es": "volver",
+     "fr": "revenir"
+    },
+    {
+     "es": "jugar (u→ue)",
+     "fr": "jouer"
+    }
+   ],
+   "groupe": "o → ue"
+  },
+  {
+   "titre": "Verbes « botte » : la voyelle change (e → i)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "competir",
+     "fr": "concourir"
+    },
+    {
+     "es": "conseguir",
+     "fr": "obtenir"
+    },
+    {
+     "es": "corregir",
+     "fr": "corriger"
+    },
+    {
+     "es": "despedir",
+     "fr": "licencier"
+    },
+    {
+     "es": "elegir",
+     "fr": "choisir"
+    },
+    {
+     "es": "impedir",
+     "fr": "empêcher"
+    },
+    {
+     "es": "medir",
+     "fr": "mesurer"
+    },
+    {
+     "es": "pedir",
+     "fr": "demander"
+    },
+    {
+     "es": "reír",
+     "fr": "rire"
+    },
+    {
+     "es": "repetir",
+     "fr": "répéter"
+    },
+    {
+     "es": "seguir",
+     "fr": "suivre, continuer"
+    },
+    {
+     "es": "servir",
+     "fr": "servir"
+    },
+    {
+     "es": "sonreír",
+     "fr": "sourire"
+    },
+    {
+     "es": "vestirse",
+     "fr": "s'habiller"
+    }
+   ],
+   "groupe": "e → i"
+  },
+  {
+   "titre": "Verbes en -ZCO (irréguliers à « yo » au présent)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "agradecer",
+     "fr": "remercier"
+    },
+    {
+     "es": "aparecer",
+     "fr": "apparaître"
+    },
+    {
+     "es": "conocer",
+     "fr": "connaître"
+    },
+    {
+     "es": "conducir",
+     "fr": "conduire"
+    },
+    {
+     "es": "crecer",
+     "fr": "grandir"
+    },
+    {
+     "es": "desaparecer",
+     "fr": "disparaître"
+    },
+    {
+     "es": "establecer",
+     "fr": "établir"
+    },
+    {
+     "es": "introducir",
+     "fr": "introduire"
+    },
+    {
+     "es": "merecer",
+     "fr": "mériter"
+    },
+    {
+     "es": "nacer",
+     "fr": "naître"
+    },
+    {
+     "es": "obedecer",
+     "fr": "obéir"
+    },
+    {
+     "es": "ofrecer",
+     "fr": "offrir, proposer"
+    },
+    {
+     "es": "parecer",
+     "fr": "sembler"
+    },
+    {
+     "es": "permanecer",
+     "fr": "rester"
+    },
+    {
+     "es": "producir",
+     "fr": "produire"
+    },
+    {
+     "es": "reducir",
+     "fr": "réduire"
+    },
+    {
+     "es": "reconocer",
+     "fr": "reconnaître"
+    },
+    {
+     "es": "traducir",
+     "fr": "traduire"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes en -GO (irréguliers à « yo » au présent)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "caer",
+     "fr": "tomber (caigo)"
+    },
+    {
+     "es": "contener",
+     "fr": "contenir (contengo)"
+    },
+    {
+     "es": "decir",
+     "fr": "dire (digo)"
+    },
+    {
+     "es": "deshacer",
+     "fr": "défaire (deshago)"
+    },
+    {
+     "es": "hacer",
+     "fr": "faire (hago)"
+    },
+    {
+     "es": "mantener",
+     "fr": "maintenir (mantengo)"
+    },
+    {
+     "es": "obtener",
+     "fr": "obtenir (obtengo)"
+    },
+    {
+     "es": "oír",
+     "fr": "entendre (oigo)"
+    },
+    {
+     "es": "poner",
+     "fr": "mettre (pongo)"
+    },
+    {
+     "es": "proponer",
+     "fr": "proposer (propongo)"
+    },
+    {
+     "es": "salir",
+     "fr": "sortir (salgo)"
+    },
+    {
+     "es": "suponer",
+     "fr": "supposer (supongo)"
+    },
+    {
+     "es": "tener",
+     "fr": "avoir (tengo)"
+    },
+    {
+     "es": "traer",
+     "fr": "apporter (traigo)"
+    },
+    {
+     "es": "valer",
+     "fr": "valoir (valgo)"
+    },
+    {
+     "es": "venir",
+     "fr": "venir (vengo)"
+    }
+   ]
+  },
+  {
+   "titre": "Verbes en -UIR (ajout d'un « y »)",
+   "section": "Les verbes irréguliers par famille",
+   "verbes": [
+    {
+     "es": "atribuir",
+     "fr": "attribuer"
+    },
+    {
+     "es": "concluir",
+     "fr": "conclure"
+    },
+    {
+     "es": "construir",
+     "fr": "construire"
+    },
+    {
+     "es": "contribuir",
+     "fr": "contribuer"
+    },
+    {
+     "es": "destruir",
+     "fr": "détruire"
+    },
+    {
+     "es": "distribuir",
+     "fr": "distribuer"
+    },
+    {
+     "es": "excluir",
+     "fr": "exclure"
+    },
+    {
+     "es": "huir",
+     "fr": "fuir"
+    },
+    {
+     "es": "incluir",
+     "fr": "inclure"
+    },
+    {
+     "es": "influir",
+     "fr": "influencer"
+    },
+    {
+     "es": "sustituir",
+     "fr": "remplacer"
+    }
+   ]
+  },
+  {
+   "titre": "Participes passés irréguliers",
+   "section": "Les irrégularités à connaître par temps",
+   "verbes": [
+    {
+     "es": "abrir",
+     "fr": "abierto"
+    },
+    {
+     "es": "cubrir",
+     "fr": "cubierto"
+    },
+    {
+     "es": "decir",
+     "fr": "dicho"
+    },
+    {
+     "es": "describir",
+     "fr": "descrito"
+    },
+    {
+     "es": "descubrir",
+     "fr": "descubierto"
+    },
+    {
+     "es": "deshacer",
+     "fr": "deshecho"
+    },
+    {
+     "es": "devolver",
+     "fr": "devuelto"
+    },
+    {
+     "es": "escribir",
+     "fr": "escrito"
+    },
+    {
+     "es": "freír",
+     "fr": "frito"
+    },
+    {
+     "es": "hacer",
+     "fr": "hecho"
+    },
+    {
+     "es": "imprimir",
+     "fr": "impreso"
+    },
+    {
+     "es": "morir",
+     "fr": "muerto"
+    },
+    {
+     "es": "poner",
+     "fr": "puesto"
+    },
+    {
+     "es": "proponer",
+     "fr": "propuesto"
+    },
+    {
+     "es": "resolver",
+     "fr": "resuelto"
+    },
+    {
+     "es": "romper",
+     "fr": "roto"
+    },
+    {
+     "es": "ver",
+     "fr": "visto"
+    },
+    {
+     "es": "volver",
+     "fr": "vuelto"
+    }
+   ]
+  },
+  {
+   "titre": "Gérondifs irréguliers",
+   "section": "Les irrégularités à connaître par temps",
+   "verbes": [
+    {
+     "es": "construir",
+     "fr": "construyendo"
+    },
+    {
+     "es": "creer",
+     "fr": "creyendo"
+    },
+    {
+     "es": "decir",
+     "fr": "diciendo"
+    },
+    {
+     "es": "dormir",
+     "fr": "durmiendo"
+    },
+    {
+     "es": "ir",
+     "fr": "yendo"
+    },
+    {
+     "es": "leer",
+     "fr": "leyendo"
+    },
+    {
+     "es": "morir",
+     "fr": "muriendo"
+    },
+    {
+     "es": "oír",
+     "fr": "oyendo"
+    },
+    {
+     "es": "pedir",
+     "fr": "pidiendo"
+    },
+    {
+     "es": "poder",
+     "fr": "pudiendo"
+    },
+    {
+     "es": "reír",
+     "fr": "riendo"
+    },
+    {
+     "es": "seguir",
+     "fr": "siguiendo"
+    },
+    {
+     "es": "sentir",
+     "fr": "sintiendo"
+    },
+    {
+     "es": "servir",
+     "fr": "sirviendo"
+    },
+    {
+     "es": "traer",
+     "fr": "trayendo"
+    },
+    {
+     "es": "venir",
+     "fr": "viniendo"
+    }
+   ]
+  },
+  {
+   "titre": "Impératifs irréguliers (tú)",
+   "section": "Les irrégularités à connaître par temps",
+   "verbes": [
+    {
+     "es": "decir",
+     "fr": "di"
+    },
+    {
+     "es": "hacer",
+     "fr": "haz"
+    },
+    {
+     "es": "ir",
+     "fr": "ve"
+    },
+    {
+     "es": "poner",
+     "fr": "pon"
+    },
+    {
+     "es": "salir",
+     "fr": "sal"
+    },
+    {
+     "es": "ser",
+     "fr": "sé"
+    },
+    {
+     "es": "tener",
+     "fr": "ten"
+    },
+    {
+     "es": "venir",
+     "fr": "ven"
+    }
+   ]
+  }
+ ],
+ "preteritosFuertes": [
+  {
+   "verbe": "andar",
+   "radical": "anduv-",
+   "formes": [
+    "anduve",
+    "anduvo"
+   ]
+  },
+  {
+   "verbe": "poner",
+   "radical": "pus-",
+   "formes": [
+    "puse",
+    "puso"
+   ]
+  },
+  {
+   "verbe": "caber",
+   "radical": "cup-",
+   "formes": [
+    "cupe",
+    "cupo"
+   ]
+  },
+  {
+   "verbe": "querer",
+   "radical": "quis-",
+   "formes": [
+    "quise",
+    "quiso"
+   ]
+  },
+  {
+   "verbe": "estar",
+   "radical": "estuv-",
+   "formes": [
+    "estuve",
+    "estuvo"
+   ]
+  },
+  {
+   "verbe": "saber",
+   "radical": "sup-",
+   "formes": [
+    "supe",
+    "supo"
+   ]
+  },
+  {
+   "verbe": "haber",
+   "radical": "hub-",
+   "formes": [
+    "hube",
+    "hubo"
+   ]
+  },
+  {
+   "verbe": "tener",
+   "radical": "tuv-",
+   "formes": [
+    "tuve",
+    "tuvo"
+   ]
+  },
+  {
+   "verbe": "hacer",
+   "radical": "hic-",
+   "formes": [
+    "hice",
+    "hizo"
+   ]
+  },
+  {
+   "verbe": "venir",
+   "radical": "vin-",
+   "formes": [
+    "vine",
+    "vino"
+   ]
+  },
+  {
+   "verbe": "poder",
+   "radical": "pud-",
+   "formes": [
+    "pude",
+    "pudo"
+   ]
+  },
+  {
+   "verbe": "decir",
+   "radical": "dij-",
+   "formes": [
+    "dije",
+    "dijo",
+    "dijeron"
+   ]
+  },
+  {
+   "verbe": "traer",
+   "radical": "traj-",
+   "formes": [
+    "traje",
+    "trajo",
+    "trajeron"
+   ]
+  },
+  {
+   "verbe": "conducir",
+   "radical": "conduj-",
+   "formes": [
+    "conduje",
+    "condujo",
+    "condujeron"
+   ]
+  },
+  {
+   "verbe": "traducir",
+   "radical": "traduj-",
+   "formes": [
+    "traduje",
+    "tradujo",
+    "tradujeron"
+   ]
+  },
+  {
+   "verbe": "producir",
+   "radical": "produj-",
+   "formes": [
+    "produje",
+    "produjo",
+    "produjeron"
+   ]
+  },
+  {
+   "verbe": "ser / ir",
+   "radical": null,
+   "formes": [
+    "fui",
+    "fue",
+    "fueron"
+   ]
+  },
+  {
+   "verbe": "dar",
+   "radical": null,
+   "formes": [
+    "di",
+    "dio",
+    "dieron"
+   ]
+  }
+ ],
+ "futurosIrregulares": [
+  {
+   "verbe": "caber",
+   "radical": "cabr-",
+   "formes": [
+    "cabré",
+    "cabría"
+   ]
+  },
+  {
+   "verbe": "querer",
+   "radical": "querr-",
+   "formes": [
+    "querré",
+    "querría"
+   ]
+  },
+  {
+   "verbe": "decir",
+   "radical": "dir-",
+   "formes": [
+    "diré",
+    "diría"
+   ]
+  },
+  {
+   "verbe": "saber",
+   "radical": "sabr-",
+   "formes": [
+    "sabré",
+    "sabría"
+   ]
+  },
+  {
+   "verbe": "haber",
+   "radical": "habr-",
+   "formes": [
+    "habré",
+    "habría"
+   ]
+  },
+  {
+   "verbe": "salir",
+   "radical": "saldr-",
+   "formes": [
+    "saldré",
+    "saldría"
+   ]
+  },
+  {
+   "verbe": "hacer",
+   "radical": "har-",
+   "formes": [
+    "haré",
+    "haría"
+   ]
+  },
+  {
+   "verbe": "tener",
+   "radical": "tendr-",
+   "formes": [
+    "tendré",
+    "tendría"
+   ]
+  },
+  {
+   "verbe": "poder",
+   "radical": "podr-",
+   "formes": [
+    "podré",
+    "podría"
+   ]
+  },
+  {
+   "verbe": "valer",
+   "radical": "valdr-",
+   "formes": [
+    "valdré",
+    "valdría"
+   ]
+  },
+  {
+   "verbe": "poner",
+   "radical": "pondr-",
+   "formes": [
+    "pondré",
+    "pondría"
+   ]
+  },
+  {
+   "verbe": "venir",
+   "radical": "vendr-",
+   "formes": [
+    "vendré",
+    "vendría"
+   ]
+  }
+ ]
+}
