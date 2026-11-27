@@ -1,0 +1,15 @@
+{
+  "titre": "Simulación de combate de Star Wars en Java",
+  "resume": "Juego de combate por turnos entre dos escuadras, concebido para aplicar cuatro patrones de diseño a un caso concreto, con interfaz Swing y un modo jugador contra ordenador.",
+  "role": "Proyecto de arquitectura de software en el ISIMA, en pareja con Jocelin Calas",
+  "contexte": "Para la asignatura de arquitectura de software había que aplicar patrones de diseño a una simulación. Dos escuadras de cinco soldados, el lado luminoso contra el lado oscuro, se enfrentan en un mapa de 8 × 8 casillas. Se puede jugar un bando contra el ordenador o ver cómo el ordenador juega los dos. Los soldados del ordenador avanzan, atacan, se retiran cuando están heridos y vuelven al combate.",
+  "contributions": [
+    "Abstract Factory: cada bando proporciona su familia de soldados; el mundo pide «un soldado de cuerpo a cuerpo» sin saber si obtiene un twi'lek o un zabrak",
+    "State: los modos Ataque y Huida deciden por sí mismos cuándo pasar de uno a otro según los puntos de vida",
+    "Strategy: el soldado de cuerpo a cuerpo carga contra el enemigo más cercano, el tirador remata al enemigo más débil al alcance",
+    "Observer: la ventana Swing y la consola se suscriben a los eventos del mundo, de modo que el modelo no depende de la interfaz",
+    "Interfaz gráfica y modo jugador: el mundo espera la acción del jugador y la valida como la de cualquier soldado",
+    "24 pruebas JUnit, entre ellas 200 partidas completas simuladas para comprobar que ningún soldado sale del mapa ni comparte casilla"
+  ],
+  "difficulte": "La versión entregada compilaba, pero varios errores falseaban los combates: el alcance nunca se guardaba, una distancia podía ser negativa, soldados muertos seguían jugando. Al retomar el proyecto, las simulaciones automáticas revelaron además un problema de equilibrio: cuando un bando jugaba todos sus soldados de golpe, el bando que empezaba ganaba 9 partidas de cada 10. Ahora los soldados juegan alternándose y las estadísticas se ajustaron para que cada bando gane aproximadamente una partida de cada dos."
+}

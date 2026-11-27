@@ -1,0 +1,14 @@
+{
+  "titre": "Rediseño del sitio web de la asociación de estudiantes (BDE) del ISIMA",
+  "resume": "Aplicación web para gestionar las cuentas, organizaciones, eventos y transacciones del BDE. Proyecto en curso, primera versión próximamente en línea.",
+  "role": "Desarrollador fullstack, equipo de 3 (en curso)",
+  "contexte": "El BDE del ISIMA gestiona socios, áreas y clubes, eventos y transacciones. El rediseño sustituye el antiguo sitio por una API Django y una interfaz React, apoyadas en PostgreSQL, con un sistema de permisos que permite a cada organización gestionarse por sí misma.",
+  "contributions": [
+    "Módulo de organizaciones: panel de gestión, miembros, cargos, mandatos y jerarquía de áreas y clubes",
+    "Rediseño de los permisos: los derechos dependen ahora del cargo ocupado en la organización y ya no de un rol global",
+    "Creación de cuenta: verificación del correo mediante un token con hash, limitación del número de peticiones, validación de las cuentas y eliminación automática de las cuentas no validadas tras 90 días",
+    "Sesiones: cookies persistentes y cierre de sesión automático cuando caduca el token de renovación",
+    "Despliegue continuo (GitLab CI): la base de datos de pruebas ya no se borra en cada despliegue"
+  ],
+  "difficulte": "El sitio debía responder a una necesidad que crece cada año: automatizar las tareas recurrentes de los miembros del BDE. Había que reconstruir lo que el antiguo sitio ya hacía (la tienda, la gestión de productos y la de usuarios), ir más lejos en esas funciones y diseñar los nuevos módulos: tesorería, horarios, eventos y comunicación. Todo ello sin romper los usos existentes durante la transición."
+}

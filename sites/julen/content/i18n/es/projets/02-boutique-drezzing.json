@@ -1,0 +1,13 @@
+{
+  "titre": "Tienda en línea de la asociación Drezzing",
+  "resume": "Sitio de comercio electrónico de la asociación que cofundé, para vender telas y objetos a los estudiantes del ISIMA.",
+  "role": "Colaborador front-end, equipo de 2 · cofundador de la asociación",
+  "contexte": "Drezzing vende telas y objetos con los colores del ISIMA y de sus promociones. Hacía falta una tienda en línea que la asociación pudiera gestionar sola: un front SvelteKit conectado a Medusa, una solución de comercio electrónico de código abierto que gestiona el catálogo, el carrito y los pagos.",
+  "contributions": [
+    "Páginas de colecciones y categorías, incluida la página detallada de una colección con paginación y filtros",
+    "Rediseño de la cabecera y agrupación de los paneles laterales en un componente reutilizable",
+    "Gestión común de las miniaturas de producto en la portada, las colecciones y las categorías",
+    "Páginas Acerca de, aviso legal, condiciones generales de venta y política de privacidad"
+  ],
+  "difficulte": "Partimos de cero, sin maqueta ni modelo que seguir: las ideas llegaban sobre la marcha y había que comprobar en tiempo real si funcionaban una vez en pantalla. Cambiamos de arquitectura varias veces a medida que ganábamos una visión de conjunto del sitio: eso nos llevó, por ejemplo, a agrupar los paneles laterales en un componente común y a compartir la gestión de las miniaturas entre las páginas."
+}

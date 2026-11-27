@@ -1,0 +1,13 @@
+{
+  "titre": "Video game shop in PHP",
+  "resume": "Catalogue of video games by category with a cart, in PHP and MariaDB: my first database-backed website.",
+  "role": "Web development project at ISIMA (2nd year), in a pair with Jocelin Calas",
+  "contexte": "Starting from a provided MariaDB database (items, categories, VAT, carts), we had to build an online shop in PHP without a framework: display the categories, list the games in each category and manage a cart.",
+  "contributions": [
+    "Site layout and stylesheet: header, login and sign-up forms, product cards",
+    "Display of the list of games in a category from the database",
+    "Cart: adding an item with pre-tax price calculation, adding up quantities when the item is already in the cart, and emptying the cart",
+    "Cart summary using a join between the cart and item tables, with the total computed in SQL"
+  ],
+  "difficulte": "In hindsight, this project mostly taught me what not to do: queries were built by concatenation (hence exposed to SQL injection), database credentials were written in the code and all visitors shared the same cart. Today I would use prepared statements, configuration kept out of the repository and a cart tied to the session."
+}

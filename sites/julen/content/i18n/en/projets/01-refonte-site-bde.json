@@ -1,0 +1,14 @@
+{
+  "titre": "Redesign of the ISIMA student union (BDE) website",
+  "resume": "Web application to manage the BDE's accounts, organisations, events and transactions. Ongoing project, first version going online soon.",
+  "role": "Fullstack developer, team of 3 (ongoing)",
+  "contexte": "The ISIMA BDE manages members, departments and clubs, events and transactions. The redesign replaces the old website with a Django API and a React interface backed by PostgreSQL, with a permission system that lets each organisation manage itself.",
+  "contributions": [
+    "Organisations module: management dashboard, members, positions, terms of office and hierarchy of departments and clubs",
+    "Permissions overhaul: rights now depend on the position held in the organisation, no longer on a global role",
+    "Account creation: email verification with a hashed token, request rate limiting, account validation and automatic deletion of accounts not validated after 90 days",
+    "Sessions: persistent cookies and automatic logout when the refresh token expires",
+    "Continuous deployment (GitLab CI): the test database is no longer wiped at every deployment"
+  ],
+  "difficulte": "The site had to meet a need that grows every year: automating the recurring tasks of BDE members. It meant both rebuilding what the old site already did (the shop, product management and user management), going further on those features, and designing the new modules: treasury, timetable, events and communication. All of this without breaking existing usage during the transition."
+}

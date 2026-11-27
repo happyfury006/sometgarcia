@@ -1,0 +1,31 @@
+{
+  "titre": "Predecir el consumo eléctrico de un hogar",
+  "resume": "Predicción hora a hora del consumo de una vivienda a partir de cuatro años de mediciones, comparando seis modelos con referencias ingenuas. Realizado durante mi semestre en la Universidad del Oeste de Timișoara y corregido después.",
+  "role": "Proyecto individual de minería de datos, Universidad del Oeste de Timișoara",
+  "question": "¿Se puede predecir el consumo eléctrico de una vivienda para la hora siguiente a partir de su historial? ¿Y mejoran realmente los modelos de aprendizaje a la regla más simple: repetir el consumo de la hora anterior?",
+  "donnees": "El conjunto de datos UCI «Individual household electric power consumption»: 2 075 259 mediciones, una por minuto, de una vivienda de Sceaux entre diciembre de 2006 y noviembre de 2010. Contiene la potencia activa y reactiva, la tensión, la intensidad y tres submedidores. Faltan el 1,25 % de los minutos, en bloques de hasta cinco días.",
+  "methode": "La exploración muestra tres ciclos: el consumo casi se duplica en invierno y se hunde cada mes de agosto, alcanza su máximo hacia las 20 h y durante el fin de semana se mantiene alto todo el día. Los datos se agrupan por hora y cada predicción se apoya en las últimas 24 horas, la misma hora de la semana anterior, la hora, el día y el mes. Los modelos aprenden con 2007 a 2009 y se evalúan con los once meses de 2010. Se comparan regresión lineal, Random Forest, XGBoost, LightGBM, una red neuronal y ARIMA estacional con tres referencias ingenuas, con la misma información para todos.",
+  "graphiques": [
+    {
+      "legende": "Cuatro años de consumo: un ciclo anual marcado, con un valle cada mes de agosto."
+    },
+    {
+      "legende": "A la izquierda, el día tipo entre semana y en fin de semana. A la derecha, el modelo divide el error por dos a las 7 h, al despertarse, pero apenas mejora la persistencia a mediodía."
+    }
+  ],
+  "resultats": [
+    {
+      "valeur": "−16 %",
+      "libelle": "de error respecto a la simple repetición de la hora anterior (Random Forest)"
+    },
+    {
+      "valeur": "0,33 kW",
+      "libelle": "de error medio en 2010, para un consumo medio de 1,07 kW"
+    },
+    {
+      "valeur": "÷ 2",
+      "libelle": "el error a las 7 h, cuando el modelo anticipa el despertar (0,41 kW frente a 0,79 kW)"
+    }
+  ],
+  "conclusion": "Random Forest, XGBoost y LightGBM quedan igualados, y LightGBM se entrena veinte veces más rápido. La primera versión del proyecto concluía que el LSTM era prometedor sin haber evaluado nunca los modelos. Además normalizaba los datos sobre todo el periodo, incluido el de prueba, y comparaba ARIMA en condiciones distintas a las de los demás modelos. Una vez corregidos esos errores y añadida una referencia ingenua, la mejora es real pero modesta: los picos repentinos, cuando se enciende un aparato, no se adivinan a partir del consumo pasado. Las próximas variables que añadiría serían el clima y la presencia de los ocupantes."
+}

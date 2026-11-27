@@ -1,0 +1,19 @@
+{
+  "titre": "Catán, el juego de cartas: IA Monte Carlo en C",
+  "resume": "Un juego de cartas para dos inspirado en Catán, en C con SDL2, contra una IA MCTS que no hace trampas. El segundo juego de nuestro proyecto de 1.er curso, que quedó sin terminar y que retomé y completé.",
+  "role": "Proyecto de 1.er curso en el ISIMA, equipo de 3: reglas y estructuras del juego, y después retomé todo el proyecto para terminarlo",
+  "contexte": "Después del Quantik, empezamos un segundo juego: un duelo de cartas inspirado en Catán, con recursos, un mercado, un mazo de robo y construcciones que dan puntos. Al terminar el proyecto no compilaba: dos interfaces SDL en competencia, una IA reducida a un esqueleto y reglas incompletas.",
+  "contributions": [
+    "Un único estado de partida: cada jugador guardaba su propia copia del mazo, el mercado y el descarte, que había que sincronizar en cada acción",
+    "Reglas completadas a partir de nuestro código y del texto de las cartas: caras A y B de los caminos y caballeros, ciudad que renueva el mercado, fin de partida cuando se acaba el mazo",
+    "IA MCTS: el árbol cubre las acciones del turno (intercambios, construcción) y cada rama se evalúa simulando partidas hasta el final",
+    "Interfaz SDL reconstruida sobre las imágenes de Valentin: mercado, mano, construcciones con su coste, acciones posibles resaltadas, partida para dos con pantalla de cambio de mano",
+    "Pruebas: ninguna de las 62 cartas se pierde a lo largo de cientos de partidas, y la IA vence a una estrategia voraz unas tres veces de cada cuatro"
+  ],
+  "difficulte": "El juego depende del azar del mazo y de una información oculta: la mano del adversario. Un minimax clásico no sirve, de ahí la elección de MCTS. Para que la IA no haga trampas, cada simulación empieza repartiendo al azar la mano rival entre las cartas que no conoce. Y como una misma jugada puede dar lugar a robos distintos, el árbol solo almacena secuencias de acciones: el estado de la partida se reproduce en cada simulación.",
+  "graphiques": [
+    {
+      "legende": "Final de partida contra la IA, con la puntuación de los dos jugadores."
+    }
+  ]
+}

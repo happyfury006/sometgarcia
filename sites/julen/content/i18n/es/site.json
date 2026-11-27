@@ -1,0 +1,73 @@
+{
+  "titre": "Estudiante de ingeniería informática — Datos, desarrollo web y software",
+  "accroche": "Diseño bases de datos, APIs y aplicaciones: desde el dato en bruto hasta la interfaz que lo utiliza, pasando por el código que lo hace funcionar.",
+  "statut": "Buscando prácticas de fin de estudios — 5 a 6 meses a partir de abril de 2027",
+  "presentation": [
+    "Estudiante de último curso de ingeniería en el ISIMA (Clermont Auvergne INP), especialidad en sistemas de información y ayuda a la decisión: análisis de datos, bases de datos, inteligencia empresarial y desarrollo web. Realicé un semestre de intercambio en la Universidad del Oeste de Timișoara, en Rumanía, de febrero a junio de 2025.",
+    "Busco unas prácticas en ingeniería de datos o ciencia de datos, en desarrollo web y servicios web (API, back-end o fullstack), o en desarrollo de software. Lo que me interesa: diseñar servicios web sólidos, hacer circular los datos de forma limpia de un sistema a otro y escribir código con pruebas que otros puedan retomar.",
+    "Además de los estudios, participo en la vida asociativa de la escuela: miembro del consejo de administración y responsable de logística de la asociación de estudiantes (BDE, 2024–2025), tesorero de un fin de semana de acogida con un presupuesto de 20 000 € (unos 170 participantes, récord en cinco años, cerrado con cerca de 4 000 € de excedente) y cofundador y secretario de la asociación Drezzing (2024–2025)."
+  ],
+  "domaines": [
+    {
+      "sous": "Análisis, modelado y evaluación",
+      "titre": "Datos",
+      "texte": "Preparar datos reales, construir modelos y, sobre todo, evaluarlos con honestidad frente a referencias simples.",
+      "points": [
+        "Pipelines con pandas y scikit-learn, de la limpieza a la evaluación",
+        "Series temporales, datos desequilibrados, validación cruzada",
+        "Fugas de datos detectadas y corregidas en mis primeras versiones"
+      ]
+    },
+    {
+      "sous": "API, back-end e interfaces",
+      "titre": "Web y servicios web",
+      "texte": "Diseñar APIs REST apoyadas en una base de datos real, y las interfaces que las utilizan.",
+      "points": [
+        "APIs con Django REST Framework sobre PostgreSQL, permisos según el cargo",
+        "Cuentas seguras: tokens con hash, limitación de peticiones, sesiones",
+        "Interfaces con React, TypeScript y SvelteKit, despliegue continuo con GitLab CI"
+      ]
+    },
+    {
+      "sous": "Diseño, algoritmos y pruebas",
+      "titre": "Desarrollo de software",
+      "texte": "Estructurar un programa para que siga siendo legible y comprobable, y retomar código existente hasta hacerlo fiable.",
+      "points": [
+        "Diseño orientado a objetos en Java: cuatro patrones de diseño, 24 pruebas JUnit",
+        "C y SDL2: interfaces gráficas, gestión de memoria",
+        "IA de juegos: minimax con poda alfa-beta y Monte Carlo (MCTS), validadas con cientos de partidas simuladas"
+      ]
+    }
+  ],
+  "competences": [
+    {
+      "groupe": "Datos"
+    },
+    {
+      "groupe": "Bases de datos"
+    },
+    {
+      "groupe": "Web y servicios web"
+    },
+    {
+      "groupe": "Software",
+      "items": [
+        "Java",
+        "C",
+        "C++",
+        "Diseño orientado a objetos",
+        "Patrones de diseño",
+        "JUnit",
+        "SDL2"
+      ]
+    },
+    {
+      "groupe": "Herramientas"
+    }
+  ],
+  "langues": [
+    "Francés (bilingüe)",
+    "Español (bilingüe)",
+    "Inglés B2 (TOEIC 935)"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "locale": "fr_FR",
+  "langue": "Français",
+  "mois": [
+    "janv.",
+    "févr.",
+    "mars",
+    "avr.",
+    "mai",
+    "juin",
+    "juil.",
+    "août",
+    "sept.",
+    "oct.",
+    "nov.",
+    "déc."
+  ],
+  "sauter": "Aller au contenu",
+  "navPrincipale": "Navigation principale",
+  "nav": {
+    "accueil": "Accueil",
+    "missions": "Missions",
+    "associatif": "Associatif",
+    "contact": "Contact"
+  },
+  "pied": "transmission terminée",
+  "types": {
+    "data": "Data",
+    "web": "Web",
+    "logiciel": "Logiciel"
+  },
+  "exemple": "exemple",
+  "technologies": "Technologies",
+  "domaines": {
+    "projets": "Projets",
+    "lien": "Missions {type}"
+  },
+  "accueil": {
+    "voirMissions": "Voir les missions",
+    "domaines": {
+      "etiquette": "Domaines",
+      "titre": "Ce que je sais faire"
+    },
+    "missions": {
+      "etiquette": "Missions",
+      "titre": "Projets choisis",
+      "toutes": "Toutes les missions"
+    },
+    "profil": {
+      "etiquette": "Profil",
+      "titre": "Qui pilote",
+      "langues": "Langues"
+    },
+    "contact": {
+      "etiquette": "Canal ouvert",
+      "titre": "Me contacter",
+      "texte": "Pour un stage, une question sur un projet ou simplement échanger."
+    }
+  },
+  "liste": {
+    "etiquette": "Journal de bord",
+    "titre": "Toutes les missions",
+    "sous": "Projets data et développement, du plus récent au plus ancien.",
+    "filtrer": "Filtrer par type",
+    "tout": "Tout",
+    "description": "Projets data et développement de {nom}"
+  },
+  "fiche": {
+    "retour": "Toutes les missions",
+    "exemple": "Projet d'exemple — à remplacer par un vrai projet.",
+    "role": "Rôle",
+    "jouer": "Jouer en ligne",
+    "demo": "Voir en ligne",
+    "depot": "Code source",
+    "suivante": "Mission suivante",
+    "question": "La question",
+    "donnees": "Les données",
+    "methode": "La méthode",
+    "graphiques": "En graphiques",
+    "conclusion": "Ce que j'en retiens",
+    "contexte": "Le contexte",
+    "contributions": "Ce que j'ai fait",
+    "difficulte": "La difficulté",
+    "images": "En images",
+    "altResultat": "Résultat du projet {titre}",
+    "altCapture": "Capture d'écran de {titre}"
+  },
+  "introuvable": {
+    "etiquette": "Erreur 404 · signal perdu",
+    "titre": "Cette page s'est perdue dans le vide spatial.",
+    "sous": "Le lien est peut-être ancien, ou la page n'existe plus.",
+    "accueil": "Retour à la base",
+    "page": "Page introuvable"
+  }
+}

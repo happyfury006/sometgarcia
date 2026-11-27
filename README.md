@@ -36,6 +36,18 @@ Champs communs d'un projet : `slug` (l'URL), `type` (`"data"`, `"web"` ou `"logi
 
 Les catégories (libellé, préfixe du code de mission, filtre de la page Missions) sont définies dans la table `TYPES` de `sites/julen/build.mjs`.
 
+### Langues du portfolio
+
+Le portfolio existe en français (à la racine), en anglais (`/en/`) et en espagnol (`/es/`). Le français reste la langue de base : `content/site.json` et `content/projets/*.json`.
+
+| Fichier | Ce qu'il contient |
+|---|---|
+| `content/i18n/<langue>/ui.json` | Textes de l'interface (menus, titres de sections, boutons) |
+| `content/i18n/<langue>/site.json` | Seulement les textes traduits de `site.json` (titre, accroche, présentation, domaines, groupes de compétences, langues) |
+| `content/i18n/<langue>/projets/<même nom que le fichier français>.json` | Seulement les textes traduits du projet (titre, résumé, rôle, contexte, contributions...) |
+
+Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'une fois, dans les fichiers français. Un projet sans traduction s'affiche en français et le build le signale. Pour ajouter une langue : un dossier `content/i18n/<langue>/` et la langue dans `LANGUES` de `sites/julen/build.mjs`. Les pages `/associatif/`, `/jeux/` et `/demos/` sont publiées à part et restent en français.
+
 ## Site de Maitane
 
 Le site est en anglais. Son design reprend celui de l'ancien WordPress (thème Ona Fashion) : fond noir, Cormorant Garamond pour les titres, Nunito Sans pour le texte, accent taupe `#a88b70`.

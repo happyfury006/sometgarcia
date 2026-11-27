@@ -1,0 +1,18 @@
+{
+  "titre": "Quantik: juego de tablero en C contra el ordenador",
+  "resume": "El juego de mesa Quantik en C, con interfaz gráfica SDL2 y una IA minimax con poda alfa-beta. Empezado en equipo en 1.er curso sin llegar a terminarse, y retomado después para que se pudiera jugar.",
+  "role": "Proyecto de 1.er curso en el ISIMA, equipo de 3: reglas del juego, y después retomé todo el proyecto para terminarlo",
+  "contexte": "Quantik se juega en un tablero de 4 × 4 con cuatro formas: se gana colocando la cuarta forma distinta en una fila, una columna o un cuadrado, y no se puede colocar una forma donde el adversario ya la ha colocado. En equipo de tres, yo me ocupaba de las reglas, Valentin de la interfaz SDL y Henri de la IA. Al terminar el proyecto, ninguna de las tres partes funcionaba con las demás: el juego no se podía jugar.",
+  "contributions": [
+    "Reglas reescritas: la regla de colocación estaba invertida, los cuadrados nunca se comprobaban y la victoria contaba cuatro piezas en lugar de cuatro formas",
+    "IA reescrita como minimax con poda alfa-beta, sin almacenar el árbol de jugadas: cada jugada se hace, se explora y se deshace",
+    "Interfaz SDL de Valentin conectada al juego: arrastrar y soltar con las casillas permitidas resaltadas, turno de la IA animado, zona ganadora destacada",
+    "Pruebas automáticas: la IA gana 200 partidas de 200 contra un jugador aleatorio y piensa menos de un segundo por jugada"
+  ],
+  "difficulte": "La primera versión de la IA intentaba construir en memoria todo el árbol de jugadas posibles, con hasta 64 jugadas por turno: el árbol nunca se llenaba correctamente y el programa se bloqueaba en la primera jugada del ordenador. La solución fue dejar de almacenar el árbol y recorrerlo haciendo y deshaciendo cada jugada sobre un único tablero, y adaptar la profundidad al llenado del tablero: de 3 a 6 jugadas de antelación al principio de la partida, y cálculo hasta el final a partir de la sexta pieza colocada.",
+  "graphiques": [
+    {
+      "legende": "Final de partida: la IA ha completado el cuadrado de abajo a la derecha con las cuatro formas, resaltado en verde."
+    }
+  ]
+}

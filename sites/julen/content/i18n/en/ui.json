@@ -1,0 +1,95 @@
+{
+  "locale": "en_GB",
+  "langue": "English",
+  "mois": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "sauter": "Skip to content",
+  "navPrincipale": "Main navigation",
+  "nav": {
+    "accueil": "Home",
+    "missions": "Missions",
+    "associatif": "Student life",
+    "contact": "Contact"
+  },
+  "pied": "transmission complete",
+  "types": {
+    "data": "Data",
+    "web": "Web",
+    "logiciel": "Software"
+  },
+  "exemple": "example",
+  "technologies": "Technologies",
+  "domaines": {
+    "projets": "Projects",
+    "lien": "{type} missions"
+  },
+  "accueil": {
+    "voirMissions": "See the missions",
+    "domaines": {
+      "etiquette": "Domains",
+      "titre": "What I can do"
+    },
+    "missions": {
+      "etiquette": "Missions",
+      "titre": "Selected projects",
+      "toutes": "All missions"
+    },
+    "profil": {
+      "etiquette": "Profile",
+      "titre": "Who's at the controls",
+      "langues": "Languages"
+    },
+    "contact": {
+      "etiquette": "Open channel",
+      "titre": "Get in touch",
+      "texte": "For an internship, a question about a project, or simply to talk."
+    }
+  },
+  "liste": {
+    "etiquette": "Mission log",
+    "titre": "All missions",
+    "sous": "Data and development projects, most recent first.",
+    "filtrer": "Filter by type",
+    "tout": "All",
+    "description": "Data and development projects by {nom}"
+  },
+  "fiche": {
+    "retour": "All missions",
+    "exemple": "Example project — to be replaced by a real one.",
+    "role": "Role",
+    "jouer": "Play online",
+    "demo": "View online",
+    "depot": "Source code",
+    "suivante": "Next mission",
+    "question": "The question",
+    "donnees": "The data",
+    "methode": "The method",
+    "graphiques": "In charts",
+    "conclusion": "What I take from it",
+    "contexte": "The context",
+    "contributions": "What I did",
+    "difficulte": "The challenge",
+    "images": "In pictures",
+    "altResultat": "Result of the project {titre}",
+    "altCapture": "Screenshot of {titre}"
+  },
+  "introuvable": {
+    "etiquette": "Error 404 · signal lost",
+    "titre": "This page got lost in deep space.",
+    "sous": "The link may be old, or the page no longer exists.",
+    "accueil": "Back to base",
+    "page": "Page not found"
+  }
+}

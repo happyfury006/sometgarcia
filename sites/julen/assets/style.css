@@ -48,13 +48,18 @@ p { margin: 0 0 1em; }
 .barre, .pied, main { width: 100%; max-width: var(--largeur); margin-inline: auto; padding-inline: 16px; }
 .barre {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding-block: 1.25rem; border-bottom: 1px solid var(--ligne);
+  padding-block: 1.25rem; border-bottom: 1px solid var(--ligne); flex-wrap: wrap;
 }
 .marque { font-family: var(--titre); font-weight: 600; color: var(--texte); font-size: 1.05rem; white-space: nowrap; }
 .marque-sigle { color: var(--ambre); margin-right: 0.25rem; }
 .barre nav { display: flex; gap: 1.5rem; }
 .barre nav a { color: var(--texte-doux); font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .barre nav a:hover, .barre nav a[aria-current="page"] { color: var(--ambre); text-decoration: none; }
+.langues-choix { display: flex; gap: 0.15rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; }
+.langues-choix a, .langues-choix span { padding: 0.15rem 0.45rem; border: 1px solid var(--ligne); border-radius: 4px; }
+.langues-choix a { color: var(--texte-doux); }
+.langues-choix a:hover { color: var(--ambre); border-color: var(--ambre); text-decoration: none; }
+.langues-choix span { color: var(--ambre); border-color: var(--ambre); }
 main { flex: 1; }
 .pied {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;

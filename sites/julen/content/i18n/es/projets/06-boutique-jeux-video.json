@@ -1,0 +1,13 @@
+{
+  "titre": "Tienda de videojuegos en PHP",
+  "resume": "Catálogo de videojuegos por categorías con carrito, en PHP y MariaDB: mi primer sitio web conectado a una base de datos.",
+  "role": "Proyecto de desarrollo web en el ISIMA (2.º curso), en pareja con Jocelin Calas",
+  "contexte": "A partir de una base MariaDB proporcionada (artículos, categorías, IVA, carritos), había que construir una tienda en línea en PHP sin framework: mostrar las categorías, listar los juegos de cada categoría y gestionar un carrito.",
+  "contributions": [
+    "Maquetación del sitio y hoja de estilos: cabecera, formularios de inicio de sesión y registro, tarjetas de producto",
+    "Visualización de la lista de juegos de una categoría a partir de la base de datos",
+    "Carrito: añadir un artículo con cálculo del precio sin impuestos, acumulación de cantidades cuando el artículo ya está, y vaciado del carrito",
+    "Resumen del carrito mediante una unión entre las tablas carrito y artículo, con el total calculado en SQL"
+  ],
+  "difficulte": "Con perspectiva, este proyecto me enseñó sobre todo lo que no hay que hacer: las consultas se construían por concatenación (y por tanto estaban expuestas a inyecciones SQL), las credenciales de la base de datos estaban escritas en el código y todos los visitantes compartían el mismo carrito. Hoy usaría consultas preparadas, una configuración fuera del repositorio y un carrito ligado a la sesión."
+}

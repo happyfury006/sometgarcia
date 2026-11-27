@@ -1,0 +1,73 @@
+{
+  "titre": "Computer engineering student — Data, web and software development",
+  "accroche": "I design databases, APIs and applications: from raw data to the interface that uses it, including the code that keeps it running.",
+  "statut": "Looking for an end-of-studies internship — 5 to 6 months starting April 2027",
+  "presentation": [
+    "Final-year engineering student at ISIMA (Clermont Auvergne INP), specialising in information systems and decision support: data analysis, databases, business intelligence and web development. I spent an exchange semester at the West University of Timișoara, Romania, from February to June 2025.",
+    "I am looking for an internship in data engineering or data science, in web development and web services (API, back-end or fullstack), or in software development. What interests me: building solid web services, moving data cleanly from one system to another, and writing tested code that others can take over.",
+    "Alongside my studies, I am active in student life at the school: board member and logistics manager of the student union (BDE, 2024–2025), treasurer of a welcome weekend with a €20,000 budget (about 170 participants, a five-year record, closed with nearly €4,000 surplus), and co-founder and secretary of the Drezzing association (2024–2025)."
+  ],
+  "domaines": [
+    {
+      "sous": "Analysis, modelling and evaluation",
+      "titre": "Data",
+      "texte": "Preparing real-world data, building models and, above all, evaluating them honestly against simple baselines.",
+      "points": [
+        "pandas and scikit-learn pipelines, from cleaning to evaluation",
+        "Time series, imbalanced data, cross-validation",
+        "Data leaks spotted and fixed in my first versions"
+      ]
+    },
+    {
+      "sous": "APIs, back-end and interfaces",
+      "titre": "Web and web services",
+      "texte": "Designing REST APIs backed by a real database, and the interfaces that use them.",
+      "points": [
+        "Django REST Framework APIs on PostgreSQL, permissions by role",
+        "Secure accounts: hashed tokens, rate limiting, sessions",
+        "React, TypeScript and SvelteKit interfaces, GitLab CI continuous deployment"
+      ]
+    },
+    {
+      "sous": "Design, algorithms and testing",
+      "titre": "Software development",
+      "texte": "Structuring a program so it stays readable and testable, and taking over existing code until it is reliable.",
+      "points": [
+        "Object-oriented design in Java: four design patterns, 24 JUnit tests",
+        "C and SDL2: graphical interfaces, memory management",
+        "Game AI: alpha-beta minimax and Monte Carlo (MCTS), validated by hundreds of simulated games"
+      ]
+    }
+  ],
+  "competences": [
+    {
+      "groupe": "Data"
+    },
+    {
+      "groupe": "Databases"
+    },
+    {
+      "groupe": "Web and web services"
+    },
+    {
+      "groupe": "Software",
+      "items": [
+        "Java",
+        "C",
+        "C++",
+        "Object-oriented design",
+        "Design patterns",
+        "JUnit",
+        "SDL2"
+      ]
+    },
+    {
+      "groupe": "Tools"
+    }
+  ],
+  "langues": [
+    "French (bilingual)",
+    "Spanish (bilingual)",
+    "English B2 (TOEIC 935)"
+  ]
+}

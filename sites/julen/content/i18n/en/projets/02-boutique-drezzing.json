@@ -1,0 +1,13 @@
+{
+  "titre": "Online shop of the Drezzing association",
+  "resume": "E-commerce site of the association I co-founded, selling fabrics and items to ISIMA students.",
+  "role": "Front-end contributor, team of 2 · co-founder of the association",
+  "contexte": "Drezzing sells fabrics and items in the colours of ISIMA and its year groups. It needed an online shop the association could run on its own: a SvelteKit front end connected to Medusa, an open-source e-commerce solution that handles the catalogue, the cart and payments.",
+  "contributions": [
+    "Collection and category pages, including the detailed collection page with pagination and filters",
+    "Redesign of the header, and grouping of the side panels into a reusable component",
+    "Shared handling of product thumbnails on the home page, collections and categories",
+    "About, legal notice, terms of sale and privacy policy pages"
+  ],
+  "difficulte": "We started from scratch, with no mock-up or model to follow: ideas came along as we developed, and we had to check in real time whether they worked once on screen. We changed the architecture several times as we got a better overall view of the site: that is what led us, for example, to group the side panels into a common component and to share thumbnail handling between pages."
+}

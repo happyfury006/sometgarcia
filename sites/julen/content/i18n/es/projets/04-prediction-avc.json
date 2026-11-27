@@ -1,0 +1,31 @@
+{
+  "titre": "Predicción del riesgo de ictus",
+  "resume": "Modelo de clasificación que detecta a los pacientes con riesgo de accidente cerebrovascular (ictus) sobre un conjunto de datos médicos muy desequilibrado, seguido de una revisión crítica de nuestra primera versión.",
+  "role": "Proyecto de minería de datos en el ISIMA, en pareja con Jocelin Calas",
+  "question": "¿Se puede predecir, a partir de unos pocos datos médicos sencillos (edad, hipertensión, glucosa, IMC, tabaco…), si un paciente corre riesgo de sufrir un ictus? Lo importante es pasar por alto el menor número de casos posible.",
+  "donnees": "5 110 pacientes y 10 variables, de los cuales solo 249 sufrieron un ictus (menos del 5 %). Faltan algunos valores de IMC.",
+  "methode": "Exploración de los datos y después imputación, codificación y normalización agrupadas en una pipeline de scikit-learn. El desequilibrio se trata con ponderación de clases o con SMOTE aplicado únicamente a los pliegues de entrenamiento. Comparamos la regresión logística, Random Forest y XGBoost mediante validación cruzada sobre el AUC ROC. El umbral de decisión se elige sobre el conjunto de entrenamiento para detectar al menos el 80 % de los ictus.",
+  "graphiques": [
+    {
+      "legende": "Menos del 5 % de los pacientes sufrieron un ictus, y esta tasa pasa de casi cero antes de los 40 años a más del 20 % después de los 80."
+    },
+    {
+      "legende": "Importancia de cada variable para el modelo corregido: sin la edad, el AUC cae 0,29; las demás variables aportan casi nada."
+    }
+  ],
+  "resultats": [
+    {
+      "valeur": "79 %",
+      "libelle": "de los ictus detectados en el conjunto de prueba (frente al 19 % de nuestra primera versión)"
+    },
+    {
+      "valeur": "0,84",
+      "libelle": "de AUC ROC (frente a 0,79)"
+    },
+    {
+      "valeur": "1 de cada 7",
+      "libelle": "pacientes señalados sufre realmente un ictus"
+    }
+  ],
+  "conclusion": "Nuestra primera versión mostraba un 95 % de exactitud (accuracy) pese a pasar por alto cuatro de cada cinco ictus, y contenía una fuga de la variable objetivo en la imputación del IMC. Al corregirla y elegir una métrica adecuada, el modelo pasa a ser utilizable como primer filtro. Genera, sin embargo, muchas falsas alarmas y se apoya casi únicamente en la edad: el límite viene de las variables disponibles, no del algoritmo."
+}

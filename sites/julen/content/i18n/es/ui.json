@@ -1,0 +1,95 @@
+{
+  "locale": "es_ES",
+  "langue": "Español",
+  "mois": [
+    "ene.",
+    "feb.",
+    "mar.",
+    "abr.",
+    "may.",
+    "jun.",
+    "jul.",
+    "ago.",
+    "sept.",
+    "oct.",
+    "nov.",
+    "dic."
+  ],
+  "sauter": "Saltar al contenido",
+  "navPrincipale": "Navegación principal",
+  "nav": {
+    "accueil": "Inicio",
+    "missions": "Misiones",
+    "associatif": "Vida asociativa",
+    "contact": "Contacto"
+  },
+  "pied": "transmisión finalizada",
+  "types": {
+    "data": "Datos",
+    "web": "Web",
+    "logiciel": "Software"
+  },
+  "exemple": "ejemplo",
+  "technologies": "Tecnologías",
+  "domaines": {
+    "projets": "Proyectos",
+    "lien": "Misiones de {type}"
+  },
+  "accueil": {
+    "voirMissions": "Ver las misiones",
+    "domaines": {
+      "etiquette": "Áreas",
+      "titre": "Lo que sé hacer"
+    },
+    "missions": {
+      "etiquette": "Misiones",
+      "titre": "Proyectos destacados",
+      "toutes": "Todas las misiones"
+    },
+    "profil": {
+      "etiquette": "Perfil",
+      "titre": "Quién está al mando",
+      "langues": "Idiomas"
+    },
+    "contact": {
+      "etiquette": "Canal abierto",
+      "titre": "Contacto",
+      "texte": "Para unas prácticas, una pregunta sobre un proyecto o simplemente para conversar."
+    }
+  },
+  "liste": {
+    "etiquette": "Diario de a bordo",
+    "titre": "Todas las misiones",
+    "sous": "Proyectos de datos y desarrollo, del más reciente al más antiguo.",
+    "filtrer": "Filtrar por tipo",
+    "tout": "Todo",
+    "description": "Proyectos de datos y desarrollo de {nom}"
+  },
+  "fiche": {
+    "retour": "Todas las misiones",
+    "exemple": "Proyecto de ejemplo — para sustituir por uno real.",
+    "role": "Rol",
+    "jouer": "Jugar en línea",
+    "demo": "Ver en línea",
+    "depot": "Código fuente",
+    "suivante": "Siguiente misión",
+    "question": "La pregunta",
+    "donnees": "Los datos",
+    "methode": "El método",
+    "graphiques": "En gráficos",
+    "conclusion": "Lo que saco de ello",
+    "contexte": "El contexto",
+    "contributions": "Lo que hice",
+    "difficulte": "La dificultad",
+    "images": "En imágenes",
+    "altResultat": "Resultado del proyecto {titre}",
+    "altCapture": "Captura de pantalla de {titre}"
+  },
+  "introuvable": {
+    "etiquette": "Error 404 · señal perdida",
+    "titre": "Esta página se perdió en el vacío espacial.",
+    "sous": "Puede que el enlace sea antiguo o que la página ya no exista.",
+    "accueil": "Volver a la base",
+    "page": "Página no encontrada"
+  }
+}
