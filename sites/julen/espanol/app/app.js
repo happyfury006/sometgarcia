@@ -86,8 +86,17 @@
 
   // Répétition espacée (boîtes de Leitner) : une bonne réponse fait monter la carte d'une
   // boîte et l'éloigne dans le temps ; une erreur la ramène à revoir aujourd'hui.
-  const INTERVALLES = [0, 1, 2, 4, 8, 16, 32];
-  const ACQUIS = 3;
+  // Valeurs par défaut ; content/reglages.json les remplace au chargement (voir appliquerReglages)
+  let INTERVALLES = [0, 1, 2, 4, 8, 16, 32];
+  let ACQUIS = 3;
+  let CFG = { nom: "¡Vamos!", accroche: "", information: "", rubriques: {}, seances: { revision: 20, test: 20, conjugaison: 15, familles: 15, formes: 15 }, bareme: { excellent: 16, bien: 10 } };
+  function appliquerReglages(r) {
+    if (!r) return;
+    CFG = { ...CFG, ...r, seances: { ...CFG.seances, ...r.seances }, bareme: { ...CFG.bareme, ...r.bareme } };
+    if (r.repetition?.intervalles) INTERVALLES = r.repetition.intervalles;
+    if (r.repetition?.seuilAcquis) ACQUIS = r.repetition.seuilAcquis;
+  }
+  const rubriqueActive = (nom) => CFG.rubriques[nom] !== false;
   function noter(id, juste) {
     if (!id) return;
     const jour = aujourdhui();
@@ -345,7 +354,7 @@
   }
   function afficher(titre, html) {
     $titre.textContent = titre;
-    document.title = titre === "¡Vamos!" ? "¡Vamos! · Espagnol" : `${titre} · ¡Vamos!`;
+    document.title = titre === CFG.nom ? CFG.nom : `${titre} · ${CFG.nom}`;
     $app.innerHTML = html;
     appliquerLargeurs($app);
   }
@@ -369,10 +378,10 @@
     const paquets = [...PAQUETS.values()].filter((p) => p.type === "theme");
     const enCours = paquets.find((p) => { const a = acquis(p.cartes.map((c) => c.id)); return a > 0 && a < p.cartes.length; })
       || paquets.find((p) => acquis(p.cartes.map((c) => c.id)) < p.cartes.length) || paquets[0];
-    afficher("¡Vamos!", `
+    afficher(CFG.nom, `
       <section class="salut">
         <h2>${salut.replace("¡", "¡<em>").replace("!", "</em>!")}</h2>
-        <p>Un peu d'espagnol chaque jour, c'est ce qui marche le mieux.</p>
+        <p>${esc(CFG.accroche)}</p>
       </section>
       <div class="chiffres">
         <div class="chiffre"><strong>${serie()}</strong><span>${serie() > 1 ? "jours d'affilée" : "jour d'affilée"}</span></div>
@@ -380,14 +389,14 @@
         <div class="chiffre"><strong>${etat.total}</strong><span>${etat.total > 1 ? "réussites" : "réussite"}</span></div>
       </div>
       ${dues.length
-        ? `<a class="revision" href="#/revision"><strong>Révision du jour</strong><span>${pluriel(Math.min(dues.length, 20), "question")} sur les mots et les verbes à revoir aujourd'hui${dues.length > 20 ? ` (encore ${dues.length - 20} ensuite)` : ""}.</span></a>`
+        ? `<a class="revision" href="#/revision"><strong>Révision du jour</strong><span>${pluriel(Math.min(dues.length, CFG.seances.revision), "question")} sur les mots et les verbes à revoir aujourd'hui${dues.length > CFG.seances.revision ? ` (encore ${dues.length - CFG.seances.revision} ensuite)` : ""}.</span></a>`
         : `<a class="revision calme" href="#/mots/${enCours.id}"><strong>Rien à réviser pour l'instant</strong><span>Continue avec « ${esc(enCours.titre)} ».</span></a>`}
       <h2 class="section-titre">Je m'entraîne</h2>
       <div class="liste">
-        ${tuile("#/vocabulaire", "📚", "", "Le vocabulaire", `${paquets.length} fiches de mots, en cartes, quiz et jeux`)}
-        ${tuile("#/verbes", "🔁", "jaune", "Les verbes", "Conjugaisons, irréguliers, tableaux")}
-        ${tuile("#/grammaire", "✏️", "vert", "La grammaire", "Les exercices des séances, avec la règle")}
-        ${tuile("#/lecture", "🎧", "bleu", "Lire et écouter", "Textes, questions et dictées")}
+        ${rubriqueActive("vocabulaire") ? tuile("#/vocabulaire", "📚", "", "Le vocabulaire", `${paquets.length} fiches de mots, en cartes, quiz et jeux`) : ""}
+        ${rubriqueActive("verbes") ? tuile("#/verbes", "🔁", "jaune", "Les verbes", "Conjugaisons, irréguliers, tableaux") : ""}
+        ${rubriqueActive("grammaire") ? tuile("#/grammaire", "✏️", "vert", "La grammaire", "Les exercices des séances, avec la règle") : ""}
+        ${rubriqueActive("lecture") ? tuile("#/lecture", "🎧", "bleu", "Lire et écouter", "Textes, questions et dictées") : ""}
       </div>
       <h2 class="section-titre">Réglages</h2>
       ${voix.ok ? `<div class="puces"><button class="puce" type="button" data-auto aria-pressed="${reglage("auto", true)}">🔊 Lire les mots automatiquement</button></div>` : ""}
@@ -579,7 +588,7 @@
 
   // ---------- Test sur 20 ----------
   function jeuTest(p) {
-    const tirage = melanger(p.cartes).slice(0, 20);
+    const tirage = melanger(p.cartes).slice(0, CFG.seances.test);
     const questions = tirage.map((c, i) => (i % 2 ? questionCarte(c, i % 4 === 1 ? "fr-es" : "es-fr", p) : questionChoixCarte(c, i % 4 === 0 ? "fr-es" : "es-fr", p)));
     lancer(depuisListe(questions), {
       sansAide: true,
@@ -588,7 +597,7 @@
         const cle = `test:${p.id}`;
         const ancien = etat.scores[cle];
         if (ancien == null || note > ancien) { etat.scores[cle] = note; sauver(); }
-        return resultat(note >= 16 ? "🏆" : note >= 10 ? "👍" : "💪", note >= 16 ? "Excellent !" : note >= 10 ? "C'est bien !" : "Il faut encore réviser", `${note} / 20`,
+        return resultat(note >= CFG.bareme.excellent ? "🏆" : note >= CFG.bareme.bien ? "👍" : "💪", note >= CFG.bareme.excellent ? "Excellent !" : note >= CFG.bareme.bien ? "C'est bien !" : "Il faut encore réviser", `${note} / 20`,
           ancien != null && note > ancien ? `Nouveau record (avant : ${ancien} / 20).` : "",
           bilan.erreurs.map((q) => [q.question, q.montrer || q.reponse]),
           `<a class="bouton" href="#/mots/${p.id}/apprendre">Apprendre les mots ratés</a><a class="bouton secondaire" href="#/mots/${p.id}">Retour à la liste</a>`);
@@ -867,7 +876,7 @@
   // Vues : révision du jour
   // =====================================================================
   route("/revision", () => {
-    const ids = aRevoir().slice(0, 20);
+    const ids = aRevoir().slice(0, CFG.seances.revision);
     if (!ids.length) {
       afficher("Révision", resultat("😌", "Rien à réviser", "", "Les mots que tu apprends reviendront ici au bon moment : le lendemain, puis quelques jours plus tard…", [], '<a class="bouton" href="#/vocabulaire">Apprendre des mots</a>'));
       return;
@@ -926,7 +935,7 @@
       <div class="puces">${dispo.map((t) => `<button class="puce" type="button" data-temps="${t}" aria-pressed="${temps.has(t)}">${TEMPS[t]}</button>`).join("")}</div>
       <h2 class="section-titre">Les personnes</h2>
       <div class="puces"><button class="puce" type="button" data-vosotros aria-pressed="${vosotros}">Avec vosotros</button></div>
-      <div class="boutons"><button class="bouton" type="button" data-action="go">C'est parti (15 questions)</button></div>
+      <div class="boutons"><button class="bouton" type="button" data-action="go">C'est parti (${CFG.seances.conjugaison} questions)</button></div>
       <p class="note" id="nb"></p>`);
     const compter = () => {
       let n = 0;
@@ -965,13 +974,13 @@
     if (!toutes.length) return void (location.hash = "#/verbes/conjugaison");
     // les formes jamais vues ou ratées d'abord
     const poids = (q) => (etat.cartes[q.id]?.b || 0) + Math.random() * 2;
-    const tirage = melanger(toutes).sort((a, b) => poids(a) - poids(b)).slice(0, 15);
+    const tirage = melanger(toutes).sort((a, b) => poids(a) - poids(b)).slice(0, CFG.seances.conjugaison);
     afficher("Conjuguer", "");
     modeExercice("Les terminaisons régulières\nPrésent -AR : o, as, a, amos, áis, an · -ER : o, es, e, emos, éis, en · -IR : o, es, e, imos, ís, en\nPassé simple -AR : é, aste, ó, amos, asteis, aron · -ER/-IR : í, iste, ió, imos, isteis, ieron\nImparfait -AR : aba, abas… · -ER/-IR : ía, ías…\nFutur (infinitif +) : é, ás, á, emos, éis, án\nConditionnel (infinitif +) : ía, ías, ía, íamos, íais, ían");
     lancer(depuisListe(tirage), {
       fin: (bilan) => resultat(bilan.erreurs.length ? "💪" : "🎉", bilan.erreurs.length ? "Continue !" : "Parfait !", `${bilan.justes} / ${bilan.total}`, "",
         bilan.erreurs.map((q) => [`${q.question} · ${q.etiquette} · ${q.sous}`, q.montrer]),
-        '<a class="bouton" href="#/verbes/conjugaison/jeu" data-action="encore">Encore 15 questions</a><a class="bouton secondaire" href="#/verbes/conjugaison">Changer les verbes ou les temps</a>'),
+        '<a class="bouton" href="#/verbes/conjugaison/jeu" data-action="encore">Encore ' + CFG.seances.conjugaison + ' questions</a><a class="bouton secondaire" href="#/verbes/conjugaison">Changer les verbes ou les temps</a>'),
     });
   });
 
@@ -1012,7 +1021,7 @@
     const verbes = new Map();
     for (const [nom, f] of Object.entries(FAMILLES)) for (const v of f.verbes) { if (!verbes.has(v)) verbes.set(v, []); verbes.get(v).push(nom); }
     const traduction = (v) => D.verbes.listes.flatMap((l) => l.verbes).find((x) => x.es.replace(/\s*\(.*\)/, "") === v)?.fr.replace(/\s*\(.*\)/, "") || "";
-    const questions = melanger([...verbes.entries()]).slice(0, 15).map(([v, familles]) => ({
+    const questions = melanger([...verbes.entries()]).slice(0, CFG.seances.familles).map(([v, familles]) => ({
       type: "choix",
       id: null,
       cle: `fam:${v}`,
@@ -1034,7 +1043,7 @@
     lancer(depuisListe(questions), {
       fin: (bilan) => resultat(bilan.erreurs.length ? "💪" : "🎉", "Fini !", `${bilan.justes} / ${bilan.total}`, "",
         bilan.erreurs.map((q) => [q.question, q.accepte.join(" ou ")]),
-        '<a class="bouton" href="#/verbes/familles" data-action="encore">Encore 15 verbes</a><a class="bouton secondaire" href="#/verbes">Retour aux verbes</a>'),
+        '<a class="bouton" href="#/verbes/familles" data-action="encore">Encore ' + CFG.seances.familles + ' verbes</a><a class="bouton secondaire" href="#/verbes">Retour aux verbes</a>'),
     });
   }
 
@@ -1043,7 +1052,7 @@
     const f = FORMES[nom];
     if (!f) return void (location.hash = "#/verbes");
     const poids = (it) => (etat.cartes[it.id]?.b || 0) + Math.random() * 2;
-    const tirage = [...f.items].sort((a, b) => poids(a) - poids(b)).slice(0, 15);
+    const tirage = [...f.items].sort((a, b) => poids(a) - poids(b)).slice(0, CFG.seances.formes);
     afficher(f.titre, "");
     modeExercice();
     lancer(depuisListe(tirage.map((it) => questionForme(nom, it))), {
@@ -1324,13 +1333,13 @@
     $app.innerHTML = `
       <section class="salut">
         <h2>${changement ? "Ton prénom" : "¡<em>Hola</em>!"}</h2>
-        <p>${changement ? "Le prénom qui accompagne tes résultats." : "Bienvenue dans ¡Vamos!, pour t'entraîner à l'espagnol entre les cours."}</p>
+        <p>${changement ? "Le prénom qui accompagne tes résultats." : "Bienvenue dans ${esc(CFG.nom)}, pour t'entraîner à l'espagnol entre les cours."}</p>
       </section>
       <form class="saisie" autocomplete="off">
         <label class="question-etiquette" for="prenom">Comment t'appelles-tu ?</label>
         <input id="prenom" type="text" maxlength="40" autocapitalize="words" autocomplete="given-name" required value="${esc(etat.eleve || "")}" placeholder="Ton prénom">
-        <div class="retour-reponse presque"><strong>À savoir</strong><span class="pourquoi">Tes réponses (justes ou fausses) et tes scores sont envoyés à ton professeur avec ton prénom, pour qu'il voie ce que tu as compris et ce qu'on doit revoir ensemble. Rien d'autre n'est envoyé.</span></div>
-        <div class="boutons"><button class="bouton" type="submit">${changement ? "Enregistrer" : "¡Vamos!"}</button></div>
+        <div class="retour-reponse presque"><strong>À savoir</strong><span class="pourquoi">${esc(CFG.information)}</span></div>
+        <div class="boutons"><button class="bouton" type="submit">${changement ? "Enregistrer" : esc(CFG.nom)}</button></div>
       </form>`;
     const form = $app.querySelector("form");
     form.addEventListener("submit", (e) => {
@@ -1350,6 +1359,6 @@
 
   fetch(donnees)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((json) => { D = json; preparer(); if (etat.eleve) { naviguer(); envoyer(); } else accueillir(); })
+    .then((json) => { D = json; appliquerReglages(json.reglages); preparer(); if (etat.eleve) { naviguer(); envoyer(); } else accueillir(); })
     .catch(() => { $app.innerHTML = '<p class="vide">Impossible de charger les exercices. Vérifie ta connexion, puis recharge la page.</p>'; });
 })();

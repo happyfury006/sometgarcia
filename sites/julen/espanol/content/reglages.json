@@ -1,0 +1,27 @@
+{
+  "adresse": "vamos",
+  "nom": "¡Vamos!",
+  "accroche": "Un peu d'espagnol chaque jour, c'est ce qui marche le mieux.",
+  "information": "Tes réponses (justes ou fausses) et tes scores sont envoyés à ton professeur avec ton prénom, pour qu'il voie ce que tu as compris et ce qu'on doit revoir ensemble. Rien d'autre n'est envoyé.",
+  "rubriques": {
+    "vocabulaire": true,
+    "verbes": true,
+    "grammaire": true,
+    "lecture": true
+  },
+  "seances": {
+    "revision": 20,
+    "test": 20,
+    "conjugaison": 15,
+    "familles": 15,
+    "formes": 15
+  },
+  "repetition": {
+    "intervalles": [0, 1, 2, 4, 8, 16, 32],
+    "seuilAcquis": 3
+  },
+  "bareme": {
+    "excellent": 16,
+    "bien": 10
+  }
+}

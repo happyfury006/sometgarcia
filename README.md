@@ -50,7 +50,7 @@ Les champs communs (slug, type, date, stack, liens, images) ne sont écrits qu'u
 
 ## ¡Vamos! : l'appli d'espagnol (adresse non listée)
 
-Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre les cours. Elle est publiée avec le portfolio à **https://julen.sometgarcia.fr/vamos/**. Aucun lien n'y mène depuis le site, elle n'est pas dans le sitemap, et elle demande aux moteurs de recherche de ne pas l'indexer (balise `robots` et en-tête `X-Robots-Tag`). Pour changer l'adresse : `CHEMIN` dans `sites/julen/espanol/build.mjs`.
+Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre les cours. Elle est publiée avec le portfolio à **https://julen.sometgarcia.fr/vamos/**. Aucun lien n'y mène depuis le site, elle n'est pas dans le sitemap, et elle demande aux moteurs de recherche de ne pas l'indexer (balise `robots` et en-tête `X-Robots-Tag`). Pour changer l'adresse : `adresse` dans `sites/julen/espanol/content/reglages.json`.
 
 - **Vocabulaire** : les 18 fiches du cours, en cartes à retourner, mode « Apprendre » (quiz puis écriture, comme Quizlet), écriture, jeu d'association chronométré et test sur 20.
 - **Verbes** : conjugaison au choix (verbes et temps), les 32 tableaux complets, les familles d'irréguliers, les formes irrégulières (participes, gérondifs, impératifs, passés simples, futurs) et le sens des listes de verbes.
@@ -62,8 +62,22 @@ Une appli pour téléphone, pour qu'une élève s'entraîne à l'espagnol entre 
 |---|---|
 | `sites/julen/espanol/app/` | L'appli (HTML, CSS, JavaScript sans dépendance, icônes) |
 | `sites/julen/espanol/content/vocabulaire.json`, `verbes.json` | **Générés** à partir des cours LaTeX : ne pas les modifier à la main |
+| `sites/julen/espanol/content/reglages.json` | Les réglages (voir ci-dessous) |
 | `sites/julen/espanol/content/exercices.json` | Les exercices de grammaire, écrits à partir des séances et de leurs corrigés |
 | `sites/julen/espanol/content/textes.json` | Les textes de lecture (avec questions) et les dictées |
+
+### Réglages (`reglages.json`)
+
+| Clé | Effet |
+|---|---|
+| `adresse` | Adresse de l'appli (`/vamos/`) : lettres minuscules, chiffres et tirets |
+| `nom`, `accroche`, `information` | Nom affiché (titre, onglet, icône), phrase d'accueil, texte « À savoir » du premier lancement |
+| `rubriques` | `vocabulaire`, `verbes`, `grammaire`, `lecture` : `false` masque l'onglet et la tuile d'accueil |
+| `seances` | Nombre de questions : `revision`, `test`, `conjugaison`, `familles`, `formes` |
+| `repetition` | `intervalles` : jours avant de revoir une carte à chaque boîte (commence par 0, croissant) ; `seuilAcquis` : boîte à partir de laquelle un mot est « acquis » |
+| `bareme` | Notes du test à partir desquelles s'affichent « Excellent » (`excellent`) et « C'est bien » (`bien`) |
+
+Une valeur absente ou invalide est remplacée par sa valeur par défaut. Le fichier se modifie aussi depuis le panneau d'administration. Si tu changes `adresse`, évite qu'elle soit identique à `ADMIN_CHEMIN` (`scripts/admin.sh` ne vérifie que « vamos »).
 
 Quand `vocabulaire.tex` ou `les verbes.tex` changent, on régénère les données :
 
