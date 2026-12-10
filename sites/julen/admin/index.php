@@ -113,6 +113,9 @@ switch ($page) {
     case 'eleve':
         page_eleve((string) ($_GET['nom'] ?? ''));
         break;
+    case 'epreuve':
+        page_epreuve((string) ($_GET['nom'] ?? ''));
+        break;
     case 'export':
         export_eleve((string) ($_GET['nom'] ?? ''));
         break;
@@ -442,6 +445,35 @@ function page_eleve(string $nom): void
         echo '</tbody></table></div>';
     }
 
+    // Toutes les épreuves passées, avec le détail de chacune (questions, ce qu'elle a écrit, ce qui était attendu)
+    $terminees = $q("SELECT id, recu, rubrique, cible, n, total, seance FROM evenements $w AND k = 'f' AND total > 0 ORDER BY recu DESC LIMIT 100", $pw);
+    $interrompues = $q("SELECT seance, MAX(recu) recu, rubrique, cible, COUNT(*) total, SUM(juste) n FROM evenements $w AND k = 'r' AND seance IS NOT NULL
+                        AND seance NOT IN (SELECT seance FROM evenements WHERE eleve = ? AND k = 'f' AND seance IS NOT NULL) GROUP BY seance ORDER BY recu DESC LIMIT 50", array_merge($pw, [$nom]));
+    $durees = array_column($q('SELECT seance, MAX(recu) - MIN(recu) d FROM evenements WHERE eleve = ? AND seance IS NOT NULL GROUP BY seance', [$nom]), 'd', 'seance');
+    $epreuves = [];
+    foreach ($terminees as $f) {
+        $epreuves[] = $f + ['etat' => 'finie'];
+    }
+    foreach ($interrompues as $f) {
+        $epreuves[] = $f + ['etat' => 'interrompue', 'id' => 0];
+    }
+    usort($epreuves, static fn($a, $b) => (int) $b['recu'] <=> (int) $a['recu']);
+    echo '<h2>Toutes les épreuves</h2>';
+    if (!$epreuves) {
+        echo '<p class="vide">Aucune épreuve pour cette sélection.</p>';
+    } else {
+        echo '<div class="tableau"><table><thead><tr><th>Quand</th><th>Épreuve</th><th>Score</th><th>Durée</th><th></th><th></th></tr></thead><tbody>';
+        foreach (array_slice($epreuves, 0, 120) as $e) {
+            $fine = $e['etat'] === 'finie';
+            $lien = url($e['id'] ? ['p' => 'epreuve', 'nom' => $nom, 'id' => (string) $e['id']] : ['p' => 'epreuve', 'nom' => $nom, 'seance' => (string) $e['seance']]);
+            echo '<tr><td>' . h(date_fr((int) $e['recu'])) . '</td><td><small>' . h(libelle_rubrique($e['rubrique'])) . '</small> ' . h($e['cible']) . ($fine ? '' : ' <small class="ko">(interrompue)</small>') . '</td>'
+                . '<td class="nombre">' . (int) $e['n'] . ' / ' . (int) $e['total'] . ($fine ? '' : ' réponses') . '</td>'
+                . '<td class="nombre">' . h(isset($durees[$e['seance'] ?? '']) ? duree_fr((int) $durees[$e['seance']]) : '—') . '</td>'
+                . '<td class="large">' . barre((int) $e['n'], (int) $e['total']) . '</td><td><a href="' . h($lien) . '">Voir le détail</a></td></tr>';
+        }
+        echo '</tbody></table></div>';
+    }
+
     // Jour par jour
     $parJours = $q("SELECT date(recu, 'unixepoch', 'localtime') jour, SUM(k = 'r') n, SUM(CASE WHEN k = 'r' THEN juste ELSE 0 END) j, SUM(k = 'f') fins
                     FROM evenements $w GROUP BY jour ORDER BY jour DESC LIMIT 60", $pw);
@@ -506,11 +538,96 @@ function page_eleve(string $nom): void
     fin();
 }
 
+// Détail d'une épreuve : chaque question, ce qu'elle a écrit, ce qui était attendu
+function page_epreuve(string $nom): void
+{
+    $db = base();
+    $q = static function (string $sql, array $p) use ($db): array {
+        $s = $db->prepare($sql);
+        $s->execute($p);
+        return $s->fetchAll();
+    };
+    $retour = ['p' => 'eleve', 'nom' => $nom];
+    $seance = (string) ($_GET['seance'] ?? '');
+    $fin = null;
+    $id = (int) ($_GET['id'] ?? 0);
+    if ($id) {
+        $fin = $q("SELECT * FROM evenements WHERE id = ? AND eleve = ? AND k = 'f'", [$id, $nom])[0] ?? null;
+        if (!$fin) {
+            rediriger($retour, 'Épreuve introuvable.');
+        }
+        $seance = (string) ($fin['seance'] ?? '');
+    }
+    if ($seance !== '' && !preg_match('/^[a-f0-9]{8,16}$/', $seance)) {
+        rediriger($retour, 'Épreuve introuvable.');
+    }
+    $reconstituee = false;
+    if ($seance !== '') {
+        $evs = $q('SELECT * FROM evenements WHERE eleve = ? AND seance = ? ORDER BY id', [$nom, $seance]);
+    } elseif ($fin) {
+        // épreuve d'avant l'identifiant : les réponses de même exercice, entre la fin précédente et celle-ci
+        $reconstituee = true;
+        $prec = (int) ($q("SELECT MAX(id) m FROM evenements WHERE eleve = ? AND appareil = ? AND k = 'f' AND id < ?", [$nom, $fin['appareil'], $fin['id']])[0]['m'] ?? 0);
+        $evs = $q("SELECT * FROM evenements WHERE eleve = ? AND appareil = ? AND id > ? AND id <= ? AND rubrique IS ? AND cible IS ? AND k IN ('r', 'a', 'f') ORDER BY id",
+            [$nom, $fin['appareil'], $prec, $fin['id'], $fin['rubrique'], $fin['cible']]);
+    } else {
+        $evs = [];
+    }
+    if (!$evs) {
+        rediriger($retour, 'Épreuve introuvable.');
+    }
+    // « J'avais juste » : l'élève a fait compter une réponse que l'appli avait refusée
+    $corrigees = [];
+    foreach ($evs as $e) {
+        if ($e['k'] === 'a') {
+            $corrigees[(string) $e['cle']] = true;
+        }
+    }
+    $reponses = array_values(array_filter($evs, static fn($e) => $e['k'] === 'r'));
+    $justes = 0;
+    foreach ($reponses as $r) {
+        $justes += (int) $r['juste'] || isset($corrigees[(string) $r['cle']]) ? 1 : 0;
+    }
+    $premier = $evs[0];
+    $dernier = end($evs);
+    $terminee = $dernier['k'] === 'f';
+    debut('Épreuve · ' . $nom, 'tableau');
+    echo '<p class="fil"><a href="' . h(url($retour)) . '">← ' . h($nom) . '</a></p><h1>' . h((string) $premier['cible']) . '</h1>';
+    echo '<div class="chiffres grands"><span><b>' . h(date_fr((int) $premier['recu'])) . '</b> début</span>'
+        . '<span><b>' . $justes . ' / ' . count($reponses) . '</b> réponses justes</span>'
+        . '<span><b>' . h(pourcent($justes, count($reponses))) . '</b> de réussite</span>'
+        . '<span><b>' . h($seance !== '' ? duree_fr((int) $dernier['recu'] - (int) $premier['recu']) : '—') . '</b> de durée</span></div>';
+    if (!$terminee) {
+        echo '<p class="note">Épreuve interrompue : elle n\'a pas été terminée.</p>';
+    }
+    if ($reconstituee) {
+        echo '<p class="note">Épreuve passée avant l\'identifiant d\'épreuve : le détail est reconstitué d\'après l\'ordre des réponses et peut être incomplet.</p>';
+    }
+    if (!$reponses) {
+        echo '<p class="vide">Le détail des questions n\'a pas été conservé pour cette épreuve.</p>';
+        fin();
+        return;
+    }
+    echo '<h2>Question par question</h2><div class="tableau"><table><thead><tr><th>#</th><th>Question</th><th>Ce qu\'elle a écrit</th><th>Attendu</th><th></th></tr></thead><tbody>';
+    foreach ($reponses as $i => $r) {
+        $juste = (int) $r['juste'] === 1;
+        $corrigee = !$juste && isset($corrigees[(string) $r['cle']]);
+        echo '<tr' . ($juste || $corrigee ? '' : ' class="a-revoir"') . '><td class="nombre">' . ($i + 1) . '</td><td>' . h($r['question']) . '</td><td class="saisie">' . h($r['saisie'])
+            . '</td><td class="saisie">' . h($r['attendu'] ?? '') . '</td><td>'
+            . ($juste ? '<span class="ok">✓</span>' : ($corrigee ? '<span class="ok" title="Elle a fait compter cette réponse">✓*</span>' : '<span class="ko">✗</span>')) . '</td></tr>';
+    }
+    echo '</tbody></table></div>';
+    if (array_filter($corrigees)) {
+        echo '<p class="note">✓* : l\'appli avait refusé la réponse, mais l\'élève a indiqué « j\'avais juste » (synonyme, faute de frappe).</p>';
+    }
+    fin();
+}
+
 // Export CSV des résultats d'un élève (avec les filtres de la fiche) : s'ouvre dans Excel
 function export_eleve(string $nom): void
 {
     [$w, $pw] = filtre_eleve($nom);
-    $s = base()->prepare("SELECT recu, k, rubrique, cible, question, saisie, juste, n, total, x FROM evenements $w ORDER BY recu");
+    $s = base()->prepare("SELECT recu, k, rubrique, cible, question, saisie, attendu, juste, n, total, x FROM evenements $w ORDER BY recu");
     $s->execute($pw);
     journaliser_serveur('export-eleve', $nom);
     $fichier = trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $nom), '-') ?: 'eleve';
@@ -521,11 +638,11 @@ function export_eleve(string $nom): void
     fwrite($sortie, "\xEF\xBB\xBF");
     // une cellule qui commence par = + - @ serait lue comme une formule par le tableur
     $sure = static fn($v) => is_string($v) && $v !== '' && strpos("=+-@\t\r", $v[0]) !== false ? "'" . $v : $v;
-    fputcsv($sortie, ['Date', 'Type', 'Rubrique', 'Exercice', 'Question', 'Réponse', 'Juste', 'Score', 'Total', 'Secondes'], ';', '"', '\\');
+    fputcsv($sortie, ['Date', 'Type', 'Rubrique', 'Exercice', 'Question', 'Réponse', 'Attendu', 'Juste', 'Score', 'Total', 'Secondes'], ';', '"', '\\');
     $types = ['r' => 'réponse', 'a' => 'j\'avais juste', 'f' => 'fin d\'exercice', 'd' => 'dictée'];
     while ($r = $s->fetch()) {
         fputcsv($sortie, array_map($sure, [
-            date_fr((int) $r['recu']), $types[$r['k']] ?? $r['k'], libelle_rubrique($r['rubrique']), (string) $r['cible'], (string) $r['question'], (string) $r['saisie'],
+            date_fr((int) $r['recu']), $types[$r['k']] ?? $r['k'], libelle_rubrique($r['rubrique']), (string) $r['cible'], (string) $r['question'], (string) $r['saisie'], (string) $r['attendu'],
             $r['juste'] === null ? '' : ((int) $r['juste'] ? 'oui' : 'non'), $r['n'] ?? '', $r['total'] ?? '', $r['x'] === null ? '' : str_replace('.', ',', (string) $r['x']),
         ]), ';', '"', '\\');
     }

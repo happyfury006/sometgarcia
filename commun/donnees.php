@@ -48,6 +48,18 @@ CREATE INDEX IF NOT EXISTS lim ON limites(cle, moment);
 CREATE TABLE IF NOT EXISTS journal (id INTEGER PRIMARY KEY, moment INTEGER NOT NULL, type TEXT NOT NULL, ip TEXT, detail TEXT);
 CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT);
 SQL);
+    // Colonnes ajoutées après coup (bases déjà existantes) : seance = identifiant d'une épreuve, attendu = bonne réponse
+    $colonnes = array_column($pdo->query('PRAGMA table_info(evenements)')->fetchAll(), 'name');
+    foreach (['seance', 'attendu'] as $colonne) {
+        if (!in_array($colonne, $colonnes, true)) {
+            try {
+                $pdo->exec("ALTER TABLE evenements ADD COLUMN $colonne TEXT");
+            } catch (PDOException $e) {
+                // deux requêtes ont migré en même temps : la colonne existe déjà
+            }
+        }
+    }
+    $pdo->exec('CREATE INDEX IF NOT EXISTS ev_seance ON evenements(seance)');
     return $pdo;
 }
 

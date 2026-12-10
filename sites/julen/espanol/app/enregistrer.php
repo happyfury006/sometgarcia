@@ -67,8 +67,8 @@ $texte = static fn($v, int $n): ?string => is_scalar($v) ? mb_substr(trim((strin
 $entier = static fn($v, int $max): ?int => is_numeric($v) ? max(0, min($max, (int) $v)) : null;
 $rubriques = ['mots', 'verbes', 'grammaire', 'lecture', 'dictee', 'revision', 'accueil'];
 
-$ajout = $pdo->prepare('INSERT INTO evenements (recu, eleve, appareil, k, rubrique, cible, cle, question, saisie, juste, n, total, x, t_client)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+$ajout = $pdo->prepare('INSERT INTO evenements (recu, eleve, appareil, k, rubrique, cible, cle, question, saisie, juste, n, total, x, t_client, seance, attendu)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 $recus = 0;
 $pdo->beginTransaction();
 foreach ($evenements as $ev) {
@@ -83,6 +83,8 @@ foreach ($evenements as $ev) {
         isset($ev['j']) ? ($ev['j'] ? 1 : 0) : null,
         $entier($ev['n'] ?? null, 100000), $entier($ev['total'] ?? null, 100000), $x,
         $entier($ev['t'] ?? null, PHP_INT_MAX),
+        isset($ev['e']) && is_string($ev['e']) && preg_match('/^[a-f0-9]{8,16}$/', $ev['e']) ? $ev['e'] : null,
+        $texte($ev['a'] ?? null, 200),
     ]);
     $recus++;
 }

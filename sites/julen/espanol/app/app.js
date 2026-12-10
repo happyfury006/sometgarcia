@@ -669,13 +669,17 @@
     // ce qui est envoyé au professeur : la rubrique (mots, verbes…) et le titre de l'exercice
     const rubrique = options.module || location.hash.split("/")[1] || "accueil";
     const cible = options.cible || $titre.textContent;
+    // identifiant de cette épreuve : relie ses réponses entre elles dans le panneau du professeur
+    const epreuve = [...crypto.getRandomValues(new Uint8Array(6))].map((o) => o.toString(16).padStart(2, "0")).join("");
+    // ce qui était attendu, pour que le professeur voie l'écart avec ce qui a été écrit
+    const attendu = (x) => coupe(x.montrer ?? x.reponse ?? (x.reponses && x.reponses.join(" ou ")) ?? x.correction ?? (x.morceaux && x.morceaux.join(" ")) ?? (x.syllabes && x.syllabes.join("")) ?? "");
     let q = null, repondu = false;
 
     const suivante = () => {
       q = source.suivant();
       repondu = false;
       if (!q) {
-        journaliser({ k: "f", m: rubrique, c: coupe(cible), n: bilan.justes, total: bilan.total });
+        journaliser({ k: "f", m: rubrique, c: coupe(cible), e: epreuve, n: bilan.justes, total: bilan.total });
         const fin = options.fin(bilan);
         $app.innerHTML = typeof fin === "string" ? fin : fin.html;
         appliquerLargeurs($app);
@@ -737,7 +741,7 @@
       noter(q.id, juste);
       source.resultat(q, juste);
       journaliser({
-        k: "r", m: rubrique, c: coupe(cible), id: coupe(q.cle || q.id, 120),
+        k: "r", m: rubrique, c: coupe(cible), e: epreuve, a: attendu(q), id: coupe(q.cle || q.id, 120),
         q: coupe(`${(q.question || "").replace("___", "…")}${q.sous ? ` · ${q.sous}` : ""}${q.indice && q.phrase ? ` ${q.indice}` : ""}${q.etiquette && q.type === "saisie" && !q.phrase ? ` (${q.etiquette})` : ""}`),
         s: coupe(q.saisie, 120), j: juste ? 1 : 0,
       });
@@ -763,7 +767,7 @@
         // l'élève estime sa réponse juste (synonyme, faute de frappe) : on la compte
         bilan.justes++;
         bilan.erreurs.pop();
-        journaliser({ k: "a", m: rubrique, c: coupe(cible), id: coupe(q.cle || q.id, 120) });
+        journaliser({ k: "a", m: rubrique, c: coupe(cible), e: epreuve, id: coupe(q.cle || q.id, 120) });
         noter(q.id, true);
         source.resultat(q, true);
         suivante();
