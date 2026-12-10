@@ -567,6 +567,7 @@
       progression: () => [[...niveaux.values()].reduce((s, n) => s + n, 0), total],
     };
     lancer(source, {
+      cible: `Apprendre · ${p.titre}`,
       fin: (bilan) => resultat("🎉", "Tout est su !", `${p.cartes.length} mots`, bilan.erreurs.length ? `${pluriel(bilan.erreurs.length, "erreur")} en chemin : ce sont les mots à surveiller.` : "Sans aucune erreur, bravo !",
         bilan.erreurs.map((q) => [q.question, q.montrer || q.reponse]),
         `<a class="bouton" href="#/mots/${p.id}/test">Faire le test sur 20</a><a class="bouton secondaire" href="#/mots/${p.id}">Retour à la liste</a>`),
@@ -576,6 +577,7 @@
   // ---------- Écrire ----------
   function jeuEcrire(p, sens, liste = melanger(p.cartes)) {
     lancer(depuisListe(liste.map((c) => questionCarte(c, sens, p))), {
+      cible: `Écrire · ${p.titre}`,
       fin: (bilan) => {
         const html = resultat(bilan.erreurs.length ? "💪" : "🎉", bilan.erreurs.length ? "Continue !" : "Parfait !", `${bilan.justes} / ${bilan.total}`,
           bilan.erreurs.length ? "Les mots ratés reviendront dans ta révision." : "Aucune erreur.",
@@ -591,6 +593,7 @@
     const tirage = melanger(p.cartes).slice(0, CFG.seances.test);
     const questions = tirage.map((c, i) => (i % 2 ? questionCarte(c, i % 4 === 1 ? "fr-es" : "es-fr", p) : questionChoixCarte(c, i % 4 === 0 ? "fr-es" : "es-fr", p)));
     lancer(depuisListe(questions), {
+      cible: `Test · ${p.titre}`,
       sansAide: true,
       fin: (bilan) => {
         const note = Math.round((20 * bilan.justes) / bilan.total);

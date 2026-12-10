@@ -113,6 +113,9 @@ switch ($page) {
     case 'eleve':
         page_eleve((string) ($_GET['nom'] ?? ''));
         break;
+    case 'export':
+        export_eleve((string) ($_GET['nom'] ?? ''));
+        break;
     case 'journal':
         page_journal();
         break;
@@ -137,7 +140,7 @@ function debut(string $titre, string $onglet = ''): void
     $nav = static fn(string $p, string $libelle) => '<a href="' . h(url(['p' => $p])) . '"' . ($onglet === $p ? ' aria-current="page"' : '') . '>' . $libelle . '</a>';
     echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">'
-        . '<title>' . h($titre) . ' · Admin</title><link rel="stylesheet" href="admin.css?v=2"><script src="admin.js?v=2" defer></script></head><body>';
+        . '<title>' . h($titre) . ' · Admin</title><link rel="stylesheet" href="admin.css?v=3"><script src="admin.js?v=2" defer></script></head><body>';
     if ($onglet !== '') {
         echo '<header class="barre"><strong class="marque">◈ Admin</strong><nav>'
             . $nav('tableau', 'Élèves') . $nav('portfolio', 'Portfolio') . $nav('journal', 'Journal')
@@ -223,6 +226,91 @@ function page_tableau(): void
 // ===========================================================================
 // Fiche d'un élève
 // ===========================================================================
+function periodes(): array
+{
+    return ['7' => '7 jours', '30' => '30 jours', '90' => '90 jours', 'tout' => 'Tout'];
+}
+
+function rubriques_connues(): array
+{
+    return ['mots', 'verbes', 'grammaire', 'lecture', 'dictee', 'revision'];
+}
+
+// Filtres de la fiche (période, rubrique) : clause WHERE, paramètres, valeurs retenues
+function filtre_eleve(string $nom): array
+{
+    $periode = (string) ($_GET['periode'] ?? 'tout');
+    if (!isset(periodes()[$periode])) {
+        $periode = 'tout';
+    }
+    $rubrique = (string) ($_GET['rubrique'] ?? '');
+    if (!in_array($rubrique, rubriques_connues(), true)) {
+        $rubrique = '';
+    }
+    $sql = 'WHERE eleve = ?';
+    $params = [$nom];
+    if ($periode !== 'tout') {
+        $sql .= ' AND recu >= ?';
+        $params[] = time() - (int) $periode * 86400;
+    }
+    if ($rubrique !== '') {
+        $sql .= ' AND rubrique = ?';
+        $params[] = $rubrique;
+    }
+    return [$sql, $params, $periode, $rubrique];
+}
+
+// Rangée de choix (liens) : chaque lien garde les autres paramètres de la page
+function puces(string $etiquette, string $cle, array $choix, string $actuel, array $params): string
+{
+    $html = '<span class="puces"><b>' . h($etiquette) . '</b>';
+    foreach ($choix as $valeur => $texte) {
+        $p = $params;
+        unset($p[$cle]);
+        if ((string) $valeur !== '') {
+            $p[$cle] = (string) $valeur;
+        }
+        $html .= '<a href="' . h(url($p)) . '"' . ((string) $valeur === $actuel ? ' aria-current="true"' : '') . '>' . h($texte) . '</a>';
+    }
+    return $html . '</span>';
+}
+
+function duree_fr(int $secondes): string
+{
+    if ($secondes < 60) {
+        return $secondes > 0 ? '< 1 min' : '—';
+    }
+    $min = intdiv($secondes, 60);
+    return $min >= 60 ? intdiv($min, 60) . ' h ' . str_pad((string) ($min % 60), 2, '0', STR_PAD_LEFT) : $min . ' min';
+}
+
+// Petites barres : les derniers scores d'un exercice (en %), du plus ancien au plus récent
+function mini_barres(array $pourcents): string
+{
+    $html = '<span class="mini" role="img" aria-label="Évolution des scores">';
+    foreach (array_slice($pourcents, -10) as $p) {
+        $html .= '<span class="colonne" title="' . (int) $p . ' %"><span data-hauteur="' . (int) $p . '"></span></span>';
+    }
+    return $html . '</span>';
+}
+
+function tendance(array $pourcents): string
+{
+    if (count($pourcents) < 4) {
+        return '';
+    }
+    $n = min(3, intdiv(count($pourcents), 2));
+    $recent = array_sum(array_slice($pourcents, -$n)) / $n;
+    $avant = array_sum(array_slice($pourcents, -2 * $n, $n)) / $n;
+    if ($recent - $avant >= 5) {
+        return ' <span class="ok" title="en progrès">▲</span>';
+    }
+    if ($avant - $recent >= 5) {
+        return ' <span class="ko" title="en baisse">▼</span>';
+    }
+    return ' <span title="stable">＝</span>';
+}
+
 function page_eleve(string $nom): void
 {
     $db = base();
@@ -237,12 +325,45 @@ function page_eleve(string $nom): void
     if (!$resume || !$resume['premier']) {
         rediriger(['p' => 'tableau'], 'Élève introuvable.');
     }
+    [$w, $pw, $periode, $rubrique] = filtre_eleve($nom);
+    $base = ['p' => 'eleve', 'nom' => $nom];
+    $filtres = $base + ($periode !== 'tout' ? ['periode' => $periode] : []) + ($rubrique !== '' ? ['rubrique' => $rubrique] : []);
+
     debut($nom, 'tableau');
     echo '<p class="fil"><a href="' . h(url(['p' => 'tableau'])) . '">← Élèves</a></p><h1>' . h($nom) . '</h1>';
+
+    // Filtres et export
+    $rubChoix = ['' => 'Toutes'];
+    foreach (rubriques_connues() as $r) {
+        $rubChoix[$r] = libelle_rubrique($r);
+    }
+    echo '<div class="filtres">' . puces('Période', 'periode', periodes(), $periode, $filtres) . puces('Rubrique', 'rubrique', $rubChoix, $rubrique, $filtres)
+        . '<a class="export" href="' . h(url(['p' => 'export'] + array_diff_key($filtres, ['p' => 1]) + ['nom' => $nom])) . '">Exporter en CSV</a></div>';
+
+    // Chiffres de la sélection
+    $sel = $q("SELECT SUM(k = 'r') reponses, SUM(CASE WHEN k = 'r' THEN juste ELSE 0 END) justes, SUM(k = 'f') fins,
+                      COUNT(DISTINCT date(recu, 'unixepoch', 'localtime')) jours FROM evenements $w", $pw)[0];
+    // Temps actif : les écarts de moins de 5 minutes entre deux actions comptent comme du temps de travail
+    $s = $db->prepare("SELECT recu FROM evenements $w ORDER BY recu");
+    $s->execute($pw);
+    $actif = 0;
+    $actifJour = [];
+    $prec = null;
+    while (($t = $s->fetchColumn()) !== false) {
+        $t = (int) $t;
+        if ($prec !== null && $t - $prec <= 300) {
+            $jour = date('Y-m-d', $t);
+            $actifJour[$jour] = ($actifJour[$jour] ?? 0) + ($t - $prec);
+            $actif += $t - $prec;
+        }
+        $prec = $t;
+    }
     echo '<div class="chiffres grands">'
-        . '<span><b>' . (int) $resume['jours'] . '</b> jours d\'entraînement</span>'
-        . '<span><b>' . (int) $resume['reponses'] . '</b> réponses</span>'
-        . '<span><b>' . h(pourcent((int) $resume['justes'], (int) $resume['reponses'])) . '</b> de réussite</span>'
+        . '<span><b>' . (int) $sel['jours'] . '</b> jours d\'entraînement</span>'
+        . '<span><b>' . h(duree_fr($actif)) . '</b> de travail actif</span>'
+        . '<span><b>' . (int) $sel['reponses'] . '</b> réponses</span>'
+        . '<span><b>' . h(pourcent((int) $sel['justes'], (int) $sel['reponses'])) . '</b> de réussite</span>'
+        . '<span><b>' . (int) $sel['fins'] . '</b> exercices terminés</span>'
         . '<span><b>' . h(il_y_a((int) $resume['dernier'])) . '</b> dernière activité</span></div>'
         . '<p class="note">Depuis le ' . h(date_fr((int) $resume['premier'], false)) . ' · ' . (int) $resume['appareils'] . ' appareil(s).</p>';
 
@@ -260,21 +381,87 @@ function page_eleve(string $nom): void
     echo '</div>';
 
     // Par rubrique
-    $rubriques = $q("SELECT rubrique, COUNT(*) n, SUM(juste) j FROM evenements WHERE eleve = ? AND k = 'r' GROUP BY rubrique ORDER BY n DESC", [$nom]);
-    echo '<h2>Par rubrique</h2><div class="tableau"><table><thead><tr><th>Rubrique</th><th>Réponses</th><th>Réussite</th><th></th></tr></thead><tbody>';
-    foreach ($rubriques as $r) {
-        echo '<tr><td>' . h(libelle_rubrique($r['rubrique'])) . '</td><td class="nombre">' . (int) $r['n'] . '</td><td class="nombre">' . h(pourcent((int) $r['j'], (int) $r['n'])) . '</td><td class="large">' . barre((int) $r['j'], (int) $r['n']) . '</td></tr>';
+    $rubriques = $q("SELECT rubrique, COUNT(*) n, SUM(juste) j FROM evenements $w AND k = 'r' GROUP BY rubrique ORDER BY n DESC", $pw);
+    echo '<h2>Par rubrique</h2>';
+    if (!$rubriques) {
+        echo '<p class="vide">Aucune réponse pour cette sélection.</p>';
+    } else {
+        echo '<div class="tableau"><table><thead><tr><th>Rubrique</th><th>Réponses</th><th>Réussite</th><th></th></tr></thead><tbody>';
+        foreach ($rubriques as $r) {
+            $lien = $r['rubrique'] ? '<a href="' . h(url(['rubrique' => $r['rubrique']] + $filtres)) . '">' . h(libelle_rubrique($r['rubrique'])) . '</a>' : h(libelle_rubrique($r['rubrique']));
+            echo '<tr><td>' . $lien . '</td><td class="nombre">' . (int) $r['n'] . '</td><td class="nombre">' . h(pourcent((int) $r['j'], (int) $r['n'])) . '</td><td class="large">' . barre((int) $r['j'], (int) $r['n']) . '</td></tr>';
+        }
+        echo '</tbody></table></div>';
     }
-    echo '</tbody></table></div>';
+
+    // Exercices terminés, regroupés : les tests d'un côté, tout le reste de l'autre
+    $fins = $q("SELECT recu, rubrique, cible, n, total, x FROM evenements $w AND k = 'f' AND total > 0 ORDER BY recu LIMIT 5000", $pw);
+    $groupes = [];
+    foreach ($fins as $f) {
+        $cle = $f['rubrique'] . '|' . $f['cible'];
+        $g = &$groupes[$cle];
+        $g['rubrique'] = $f['rubrique'];
+        $g['cible'] = $f['cible'];
+        $g['scores'][] = 100 * (int) $f['n'] / (int) $f['total'];
+        $g['notes'][] = (int) round(20 * (int) $f['n'] / (int) $f['total']);
+        $g['dernier'] = (int) $f['recu'];
+        if ($f['x'] !== null) {
+            $g['temps'] = isset($g['temps']) ? min($g['temps'], (float) $f['x']) : (float) $f['x'];
+        }
+        unset($g);
+    }
+    uasort($groupes, static fn($a, $b) => $b['dernier'] <=> $a['dernier']);
+    $tests = array_filter($groupes, static fn($g) => strncmp((string) $g['cible'], 'Test · ', strlen('Test · ')) === 0);
+    $autres = array_diff_key($groupes, $tests);
+
+    echo '<h2>Les tests sur 20</h2>';
+    if (!$tests) {
+        echo '<p class="vide">Aucun test passé pour cette sélection.</p>';
+    } else {
+        echo '<div class="tableau"><table><thead><tr><th>Fiche</th><th>Passages</th><th>Dernière note</th><th>Meilleure</th><th>Moyenne</th><th>Évolution</th><th>Dernier passage</th></tr></thead><tbody>';
+        foreach ($tests as $g) {
+            $notes = $g['notes'];
+            echo '<tr><td>' . h(substr((string) $g['cible'], strlen('Test · '))) . '</td><td class="nombre">' . count($notes) . '</td><td class="nombre"><b>' . end($notes) . '</b> / 20' . tendance($g['scores']) . '</td>'
+                . '<td class="nombre">' . max($notes) . ' / 20</td><td class="nombre">' . h(str_replace('.', ',', (string) round(array_sum($notes) / count($notes), 1))) . ' / 20</td>'
+                . '<td>' . mini_barres($g['scores']) . '</td><td class="nombre">' . h(date_fr($g['dernier'])) . '</td></tr>';
+        }
+        echo '</tbody></table></div>';
+    }
+
+    echo '<h2>Les autres exercices</h2>';
+    if (!$autres) {
+        echo '<p class="vide">Aucun exercice terminé pour cette sélection.</p>';
+    } else {
+        echo '<div class="tableau"><table><thead><tr><th>Exercice</th><th>Passages</th><th>Dernier score</th><th>Meilleur</th><th>Moyenne</th><th>Évolution</th><th>Meilleur temps</th><th>Dernier passage</th></tr></thead><tbody>';
+        foreach ($autres as $g) {
+            $sc = $g['scores'];
+            echo '<tr><td><small>' . h(libelle_rubrique($g['rubrique'])) . '</small> ' . h($g['cible']) . '</td><td class="nombre">' . count($sc) . '</td>'
+                . '<td class="nombre"><b>' . (int) round(end($sc)) . ' %</b>' . tendance($sc) . '</td><td class="nombre">' . (int) round(max($sc)) . ' %</td><td class="nombre">' . (int) round(array_sum($sc) / count($sc)) . ' %</td>'
+                . '<td>' . mini_barres($sc) . '</td><td class="nombre">' . (isset($g['temps']) ? h(str_replace('.', ',', (string) $g['temps'])) . ' s' : '—') . '</td><td class="nombre">' . h(date_fr($g['dernier'])) . '</td></tr>';
+        }
+        echo '</tbody></table></div>';
+    }
+
+    // Jour par jour
+    $parJours = $q("SELECT date(recu, 'unixepoch', 'localtime') jour, SUM(k = 'r') n, SUM(CASE WHEN k = 'r' THEN juste ELSE 0 END) j, SUM(k = 'f') fins
+                    FROM evenements $w GROUP BY jour ORDER BY jour DESC LIMIT 60", $pw);
+    if ($parJours) {
+        echo '<h2>Jour par jour</h2><div class="tableau"><table><thead><tr><th>Jour</th><th>Réponses</th><th>Réussite</th><th>Exercices terminés</th><th>Travail actif</th><th></th></tr></thead><tbody>';
+        foreach ($parJours as $j) {
+            echo '<tr><td>' . h(date('d/m/Y', strtotime($j['jour']))) . '</td><td class="nombre">' . (int) $j['n'] . '</td><td class="nombre">' . h(pourcent((int) $j['j'], (int) $j['n'])) . '</td>'
+                . '<td class="nombre">' . (int) $j['fins'] . '</td><td class="nombre">' . h(duree_fr($actifJour[$j['jour']] ?? 0)) . '</td><td class="large">' . barre((int) $j['j'], (int) $j['n']) . '</td></tr>';
+        }
+        echo '</tbody></table></div>';
+    }
 
     // Points faibles : les questions les plus ratées, avec la dernière réponse fausse
     $faibles = $q("SELECT cle, MAX(question) question, rubrique, COUNT(*) essais, SUM(juste) justes, MAX(recu) dernier,
                           MAX(CASE WHEN juste = 0 THEN printf('%012d', recu) || saisie END) derniere_erreur
-                   FROM evenements WHERE eleve = ? AND k = 'r' AND cle <> ''
-                   GROUP BY cle HAVING essais > justes ORDER BY (essais - justes) DESC, dernier DESC LIMIT 40", [$nom]);
+                   FROM evenements $w AND k = 'r' AND cle <> ''
+                   GROUP BY cle HAVING essais > justes ORDER BY (essais - justes) DESC, dernier DESC LIMIT 40", $pw);
     echo '<h2>Ce qu\'il faut revoir</h2>';
     if (!$faibles) {
-        echo '<p class="vide">Aucune erreur pour l\'instant.</p>';
+        echo '<p class="vide">Aucune erreur pour cette sélection.</p>';
     } else {
         echo '<div class="tableau"><table><thead><tr><th>Question</th><th>Erreurs</th><th>Dernière réponse fausse</th></tr></thead><tbody>';
         foreach ($faibles as $f) {
@@ -285,22 +472,8 @@ function page_eleve(string $nom): void
         echo '</tbody></table></div>';
     }
 
-    // Exercices terminés
-    $fins = $q("SELECT recu, rubrique, cible, n, total, x FROM evenements WHERE eleve = ? AND k = 'f' ORDER BY recu DESC LIMIT 60", [$nom]);
-    echo '<h2>Exercices terminés</h2>';
-    if (!$fins) {
-        echo '<p class="vide">Aucun exercice terminé.</p>';
-    } else {
-        echo '<div class="tableau"><table><thead><tr><th>Quand</th><th>Exercice</th><th>Score</th><th></th></tr></thead><tbody>';
-        foreach ($fins as $f) {
-            echo '<tr><td>' . h(date_fr((int) $f['recu'])) . '</td><td><small>' . h(libelle_rubrique($f['rubrique'])) . '</small> ' . h($f['cible']) . '</td><td class="nombre">'
-                . (int) $f['n'] . ' / ' . (int) $f['total'] . ($f['x'] !== null ? ' · ' . h(str_replace('.', ',', (string) $f['x'])) . ' s' : '') . '</td><td class="large">' . barre((int) $f['n'], (int) $f['total']) . '</td></tr>';
-        }
-        echo '</tbody></table></div>';
-    }
-
     // Dictées
-    $dictees = $q("SELECT recu, cible, question, saisie, n, total FROM evenements WHERE eleve = ? AND k = 'd' ORDER BY recu DESC LIMIT 60", [$nom]);
+    $dictees = $q("SELECT recu, cible, question, saisie, n, total FROM evenements $w AND k = 'd' ORDER BY recu DESC LIMIT 60", $pw);
     if ($dictees) {
         echo '<h2>Dictées : ce qu\'elle a écrit</h2><div class="tableau"><table><thead><tr><th>Quand</th><th>Texte dicté</th><th>Écrit</th><th>Mots justes</th></tr></thead><tbody>';
         foreach ($dictees as $d) {
@@ -310,9 +483,17 @@ function page_eleve(string $nom): void
         echo '</tbody></table></div>';
     }
 
-    // Dernières réponses
-    $reponses = $q("SELECT recu, rubrique, question, saisie, juste FROM evenements WHERE eleve = ? AND k = 'r' ORDER BY id DESC LIMIT 80", [$nom]);
-    echo '<h2>Dernières réponses</h2><div class="tableau"><table><thead><tr><th>Quand</th><th>Question</th><th>Réponse</th><th></th></tr></thead><tbody>';
+    // Dernières réponses (toutes, ou seulement les erreurs ; 80, 300 ou 1000)
+    $seulementErreurs = ($_GET['erreurs'] ?? '') === '1';
+    $nb = (int) ($_GET['nb'] ?? 80);
+    if (!in_array($nb, [80, 300, 1000], true)) {
+        $nb = 80;
+    }
+    $reponses = $q("SELECT recu, rubrique, question, saisie, juste FROM evenements $w AND k = 'r'" . ($seulementErreurs ? ' AND juste = 0' : '') . " ORDER BY id DESC LIMIT $nb", $pw);
+    echo '<h2>Dernières réponses</h2><div class="filtres">'
+        . puces('Afficher', 'erreurs', ['' => 'Toutes', '1' => 'Erreurs seulement'], $seulementErreurs ? '1' : '', $filtres + ($nb !== 80 ? ['nb' => (string) $nb] : []))
+        . puces('Nombre', 'nb', ['80' => '80', '300' => '300', '1000' => '1000'], (string) $nb, $filtres + ($seulementErreurs ? ['erreurs' => '1'] : [])) . '</div>';
+    echo '<div class="tableau"><table><thead><tr><th>Quand</th><th>Question</th><th>Réponse</th><th></th></tr></thead><tbody>';
     foreach ($reponses as $r) {
         echo '<tr><td>' . h(date_fr((int) $r['recu'])) . '</td><td><small>' . h(libelle_rubrique($r['rubrique'])) . '</small> ' . h($r['question']) . '</td><td class="saisie">' . h($r['saisie'])
             . '</td><td>' . ((int) $r['juste'] ? '<span class="ok">✓</span>' : '<span class="ko">✗</span>') . '</td></tr>';
@@ -323,6 +504,33 @@ function page_eleve(string $nom): void
         . champ_csrf() . '<input type="hidden" name="action" value="supprimer_eleve"><input type="hidden" name="eleve" value="' . h($nom) . '">'
         . '<button type="submit">Supprimer tous les résultats de ' . h($nom) . '</button></form>';
     fin();
+}
+
+// Export CSV des résultats d'un élève (avec les filtres de la fiche) : s'ouvre dans Excel
+function export_eleve(string $nom): void
+{
+    [$w, $pw] = filtre_eleve($nom);
+    $s = base()->prepare("SELECT recu, k, rubrique, cible, question, saisie, juste, n, total, x FROM evenements $w ORDER BY recu");
+    $s->execute($pw);
+    journaliser_serveur('export-eleve', $nom);
+    $fichier = trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $nom), '-') ?: 'eleve';
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="resultats-' . $fichier . '-' . date('Y-m-d') . '.csv"');
+    header('Cache-Control: no-store');
+    $sortie = fopen('php://output', 'w');
+    fwrite($sortie, "\xEF\xBB\xBF");
+    // une cellule qui commence par = + - @ serait lue comme une formule par le tableur
+    $sure = static fn($v) => is_string($v) && $v !== '' && strpos("=+-@\t\r", $v[0]) !== false ? "'" . $v : $v;
+    fputcsv($sortie, ['Date', 'Type', 'Rubrique', 'Exercice', 'Question', 'Réponse', 'Juste', 'Score', 'Total', 'Secondes'], ';', '"', '\\');
+    $types = ['r' => 'réponse', 'a' => 'j\'avais juste', 'f' => 'fin d\'exercice', 'd' => 'dictée'];
+    while ($r = $s->fetch()) {
+        fputcsv($sortie, array_map($sure, [
+            date_fr((int) $r['recu']), $types[$r['k']] ?? $r['k'], libelle_rubrique($r['rubrique']), (string) $r['cible'], (string) $r['question'], (string) $r['saisie'],
+            $r['juste'] === null ? '' : ((int) $r['juste'] ? 'oui' : 'non'), $r['n'] ?? '', $r['total'] ?? '', $r['x'] === null ? '' : str_replace('.', ',', (string) $r['x']),
+        ]), ';', '"', '\\');
+    }
+    fclose($sortie);
+    exit;
 }
 
 // ===========================================================================

@@ -76,3 +76,13 @@ tr.a-revoir td { background: #261a1c; }
 .etat-json { margin: 0; font-size: 0.9rem; }
 .etat-json.ok { color: var(--ok); }
 .etat-json.ko { color: var(--ko); }
+
+/* filtres et évolution des scores */
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 12px 0; }
+.puces { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.puces b { color: var(--doux); font-size: 0.85rem; margin-right: 2px; }
+.puces a { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); text-decoration: none; font-size: 0.9rem; }
+.puces a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; font-weight: 700; }
+.export { margin-left: auto; color: var(--accent); }
+.mini { display: inline-flex; align-items: flex-end; gap: 2px; height: 28px; width: 100px; }
+.mini .colonne { padding: 0; }
