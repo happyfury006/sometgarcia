@@ -119,6 +119,7 @@
   function rendreScenes() {
     scenes.forEach((sc, i) => {
       const w = i === 0 ? 1 : clamp((ys - (sc.top - vh)) / vh);
+      const we = clamp(w * 1.7);   // le cercle ou le rideau finit d'arriver avant la fin du pas : plus vif
       const suivante = scenes[i + 1];
       const wSuiv = suivante ? clamp((ys - (suivante.top - vh)) / vh) : 0;
       const visible = w > 0.001 && wSuiv < 0.999;
@@ -126,9 +127,9 @@
       sc.el.style.zIndex = i + 1;
       sc.sec.style.setProperty("--w", w.toFixed(4));
       if (!visible || i === 0) return;
-      if (w >= 0.999) sc.el.style.clipPath = "none";
-      else if (i % 2 === 1) sc.el.style.clipPath = `circle(${w * 76}% at 50% 50%)`;                 // iris
-      else sc.el.style.clipPath = `inset(0 0 0 ${(1 - w) * 100}%)`;                                    // rideau venu de la droite
+      if (we >= 0.999) sc.el.style.clipPath = "none";
+      else if (i % 2 === 1) sc.el.style.clipPath = `circle(${we * 76}% at 50% 50%)`;                 // iris
+      else sc.el.style.clipPath = `inset(0 0 0 ${(1 - we) * 100}%)`;                                    // rideau venu de la droite
     });
   }
 
@@ -185,7 +186,6 @@
     const max = Math.max(0, haut);
     const ajoute = (y, id) => { y = Math.round(Math.min(max, Math.max(0, y))); arrets.push(y); if (id && !(id in arretsDe)) arretsDe[id] = y; };
     ajoute(0, "debut");
-    ajoute(haute("sommaire"), "sommaire");
     chaps.forEach((c) => { const n = c.couches.length; for (let j = 0; j < n; j++) ajoute(c.top + (n > 1 ? (j / (n - 1)) * (c.h - vh) : 0), j === 0 ? c.slug : null); });
     ajoute(haute("merci"), "merci");
     arrets = [...new Set(arrets)].sort((a, b) => a - b);
@@ -194,7 +194,7 @@
   function va(cible, duree) {
     const depart = scrollY, dist = cible - depart;
     if (Math.abs(dist) < 1) return;
-    const d = duree || clamp(900 + (Math.abs(dist) / vh) * 200, 1000, 2000);
+    const d = duree || clamp(650 + (Math.abs(dist) / vh) * 150, 800, 1500);
     const t0 = performance.now();
     anime = true;
     const image = (now) => {
@@ -328,7 +328,7 @@
   });
   addEventListener("keydown", (e) => { if (e.key === "Escape") chaps.forEach(fermeFeuille); });
 
-  // ---------- apparitions (sommaire, fin, et planches en mode lecture) ----------
+  // ---------- apparitions (fin et planches en mode lecture) ----------
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("vu"); obs.unobserve(en.target); } }), { threshold: 0.12 });
     document.querySelectorAll(".apparait").forEach((el) => obs.observe(el));
@@ -337,26 +337,6 @@
     // en mode épinglé, les planches sont pilotées par le défilement : on retire l'apparition
     const nettoie = () => document.querySelectorAll(".couche").forEach((co) => co.classList.toggle("apparait", !pin));
     new MutationObserver(nettoie).observe(html, { attributes: true, attributeFilter: ["class"] });
-  }
-
-  // ---------- aperçu qui suit la souris dans le sommaire ----------
-  const apercu = document.querySelector(".apercu");
-  const liens = document.querySelectorAll(".sommaire a");
-  if (apercu && matchMedia("(hover: hover)").matches) {
-    let ax = 0, ay = 0, bx = 0, by = 0, actifLien = false, rafId = 0;
-    const suit = () => {
-      ax += (bx - ax) * 0.16; ay += (by - ay) * 0.16;
-      apercu.style.transform = `translate3d(${ax + 28}px, ${ay - apercu.offsetHeight / 2}px, 0) rotate(${(bx - ax) * 0.03}deg)`;
-      rafId = actifLien || Math.abs(bx - ax) > 0.5 ? requestAnimationFrame(suit) : 0;
-    };
-    liens.forEach((a) => {
-      a.addEventListener("pointerenter", (e) => {
-        apercu.src = a.dataset.cover; apercu.classList.add("visible"); actifLien = true;
-        if (!rafId) { ax = bx = e.clientX; ay = by = e.clientY; rafId = requestAnimationFrame(suit); }
-      });
-      a.addEventListener("pointermove", (e) => { bx = e.clientX; by = e.clientY; });
-      a.addEventListener("pointerleave", () => { apercu.classList.remove("visible"); actifLien = false; });
-    });
   }
 
   mesure();

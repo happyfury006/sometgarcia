@@ -249,12 +249,12 @@ function pagePortfolio() {
 <link rel="stylesheet" href="/assets/portfolio.css?v=${empreinteFichier(join(ROOT, "assets/portfolio.css"))}">
 </head>
 <body>
-<a class="sauter" href="#sommaire">Aller au sommaire</a>
+<a class="sauter" href="#hyeres-41">Aller aux projets</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="barre" aria-hidden="true"></div>
 <header class="haut">
   <a href="/">← ${esc(site.nom)}</a>
-  <a href="#sommaire">Sommaire</a>
+  <a href="#merci">Contact</a>
 </header>
 <nav class="points" aria-label="Projets">
   <ol>${projets.map((p, i) => `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}"><span class="points-num">${num(i + 1)}</span><span class="points-nom">${esc(p.titre)}</span></a></li>`).join("")}</ol>
@@ -270,15 +270,6 @@ function pagePortfolio() {
   </div>
 </section>
 
-<section class="sommaire" id="sommaire" aria-labelledby="t-sommaire">
-  <div class="scene">
-  <h2 id="t-sommaire">Sommaire</h2>
-  <ol>${projets.map((p, i) => `
-    <li class="apparait" style="--r:${i}"><a href="#${esc(p.slug)}" data-cover="${esc(p.cover.image)}"><span class="s-num">${num(i + 1)}</span><span class="s-nom"><span class="s-pre">Projet_</span>${esc(p.titre)}</span><span class="s-an">${esc(p.annee)}</span></a></li>`).join("")}
-  </ol>
-  <img class="apercu" alt="" width="400" height="260" aria-hidden="true">
-  </div>
-</section>
 ${projets.map((p, i) => chapitre(p, i, total)).join("\n")}
 
 <section class="fin" id="merci" aria-labelledby="t-merci">
