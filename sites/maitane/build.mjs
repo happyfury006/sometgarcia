@@ -216,7 +216,7 @@ function chapitre(p, i, total) {
       </div>
       <figure class="intro-visuel">${image(p.cover.image, p.cover.alt, { tailles: "(min-width: 820px) 50vw, 100vw" })}</figure>
     </div>
-    ${p.slides.map((s) => `<div class="couche couche-img${s.technique ? " technique" : ""}">${image(img2(s.image), s.alt, { tailles: "100vw" })}</div>`).join("\n    ")}${feuille}
+    ${p.slides.map((s) => `<div class="couche couche-img${s.technique ? " technique" : ""}${s.pano ? " couche-pano" : ""}">${image(img2(s.image), s.alt, { tailles: "100vw" })}${s.pano ? `<div class="pano" aria-hidden="true"></div><p class="pano-aide" aria-hidden="true">Bougez la souris pour parcourir la planche</p>` : ""}</div>`).join("\n    ")}${feuille}
   </div>
 </section>`;
 }

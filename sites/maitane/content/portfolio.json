@@ -35,7 +35,7 @@
       "texte": "Au sein de la Maison de haute couture Yuima Nakazato, j’ai participé à la production des looks de la collection présentée lors du défilé Inferno, en contribuant au développement de corsets, robes et jupes intégrant des modules en porcelaine au cœur des silhouettes.\n\nJ’ai notamment travaillé sur l’assemblage de modules composés de carrés de porcelaine de 3 cm, reliés entre eux grâce à des techniques avancées de crochet réalisées à l’intérieur des pièces afin de préserver la pureté des finitions et la fluidité des volumes. J’ai également participé à l’installation de boucles et de systèmes d’attache permettant de connecter et de structurer les différents éléments des vêtements.\n\nParallèlement au travail de production, j’ai contribué à l’organisation des composants, des matières et des pièces au sein de l’atelier, participant ainsi à la préparation et à la coordination du travail en amont du défilé.",
       "slides": [
         { "image": "p12", "alt": "Yuima Nakazato : grille de looks du défilé Inferno" },
-        { "image": "p13", "alt": "Yuima Nakazato : looks ornés de modules en porcelaine" },
+        { "image": "p13", "pano": true, "alt": "Yuima Nakazato : looks ornés de modules en porcelaine" },
         { "image": "p14", "alt": "Yuima Nakazato : silhouettes dorées et corsets" }
       ]
     },
@@ -49,7 +49,7 @@
         { "image": "p16", "alt": "Concept : mètre ruban, boutons, tissus et veste ajustée" },
         { "image": "p17", "alt": "Fiche technique : veste ajustée en laine et pantalon large, face, dos et détails", "technique": true },
         { "image": "p18", "alt": "Carnet de recherche et échantillons de tissus autour de la veste" },
-        { "image": "p19", "alt": "Ligne de looks : vestes, jupes et pantalons sur fond de coutures" }
+        { "image": "p19", "pano": true, "alt": "Ligne de looks : vestes, jupes et pantalons sur fond de coutures" }
       ]
     },
     {
@@ -60,10 +60,10 @@
       "texte": "Ce projet s’inspire du power dressing des années 80 et 90, où le vêtement devient un symbole d’autorité et d’émancipation féminine. Cette approche est réinterprétée de manière contemporaine, proposant une vision plus libre et intime du pouvoir et de la féminité.\n\nChaque pièce résulte d’un processus de création rigoureux, mettant en valeur les matériaux, la construction et le travail artisanal. Le titre Le savoir-faire distingué souligne l’importance du détail, du geste et du processus dans la création.",
       "slides": [
         { "image": "p21", "alt": "Concept : pièces de tailleur, clé à molette et tissus rayés" },
-        { "image": "p22", "alt": "Croquis de la collection" },
+        { "image": "p22", "pano": true, "alt": "Croquis de la collection" },
         { "image": "p23", "alt": "Carnet de création : échantillons de tissus, patrons et rayures" },
         { "image": "p24", "alt": "Fiche technique : blazer rayé et jupe crayon, face et dos", "technique": true },
-        { "image": "p25", "alt": "Sept looks de la collection, du tailleur à la robe rayée" },
+        { "image": "p25", "pano": true, "alt": "Sept looks de la collection, du tailleur à la robe rayée" },
         { "image": "p26", "alt": "Deux looks portés : ensemble pantalon et robe rayée" }
       ]
     },
@@ -85,7 +85,7 @@
       "texte": "Ce projet naît d’une exploration intime entre mémoire, émotion et construction du vêtement. À travers une esthétique sombre et délicate, la collection s’inspire de la fragilité de la fleur comme symbole de transformation, de croissance et de passage du temps. Les silhouettes, légères et vaporeuses, contrastent avec des structures plus définies, créant un dialogue constant entre l’éthéré et le construit, entre l’organique et le maîtrisé.\n\nLa couture devient l’élément central du processus créatif, non seulement comme technique, mais aussi comme langage visuel. Les points apparents traversent les vêtements comme des traces, révélant le processus, l’évolution et la reconstruction de chaque pièce. Cette approche met en valeur le travail manuel et la construction consciente, transformant chaque look en une expression du changement continu, où la matière et l’émotion s’entrelacent pour donner forme à une narration profondément personnelle.",
       "slides": [
         { "image": "p32", "alt": "Concept : fleur séchée rose et dessins de fleurs" },
-        { "image": "p33", "alt": "Croquis des looks et taches de couleur" },
+        { "image": "p33", "pano": true, "alt": "Croquis des looks et taches de couleur" },
         { "image": "p34", "alt": "Fiche technique : robe bandeau en satin sur jupe de tulle transparent", "technique": true },
         { "image": "p35", "alt": "Looks sombres et transparents aux coutures apparentes" },
         { "image": "p36", "alt": "Deux portraits de la collection dans un classeur photo" }

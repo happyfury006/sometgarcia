@@ -44,6 +44,7 @@
     });
     haut = document.documentElement.scrollHeight - vh;
     calculeArrets();
+    construitPanos();
     ys = scrollY;
     rendre();
   }
@@ -81,13 +82,18 @@
       if (i === 0) {
         const o = clamp(1 - sortie * 1.6);
         if (c.texteIntro) c.texteIntro.style.transform = `translateY(${-sortie * 9}vh)`;
-        if (c.visuelIntro) c.visuelIntro.style.transform = "";
         co.style.opacity = 1; co.style.filter = sortie ? `brightness(${1 - sortie * 0.25})` : "";
         if (c.texteIntro) c.texteIntro.style.opacity = o;
         return;
       }
       const img = co.querySelector("img");
       co.style.clipPath = ""; co.style.opacity = "";
+      if (co.classList.contains("couche-pano")) {
+        // la planche des modèles devient un panorama 3D : fondu, la courbe se déploie
+        co.style.opacity = u[i]; co.dataset.u = u[i];
+        co.style.visibility = u[i] > 0.002 ? "visible" : "hidden"; co.style.zIndex = i;
+        return;
+      }
       let entree;
       if (i === 1 && c.collage) {
         // la première planche naît du collage : le cadre s'agrandit jusqu'à remplir l'écran
@@ -233,6 +239,51 @@
       if (Math.abs(proche - y) > 2) va(proche, 700);
     }, 220);
   }, { passive: true });
+
+
+  // ---------- 3D : panorama des modèles et inclinaison du collage ----------
+  const souris = { x: 0, y: 0 }, lisseS = { x: 0, y: 0 };
+  addEventListener("pointermove", (e) => { souris.x = (e.clientX / innerWidth) * 2 - 1; souris.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  const panos = [...document.querySelectorAll(".couche-pano")].map((co) => ({ co, cyl: co.querySelector(".pano"), img: co.querySelector("img"), largeur: 0 }));
+  const ARC = 1.75;   // ouverture du panorama en radians (environ 100°)
+  const TRANCHES = 44;
+  function construitPanos() {
+    if (!pin) return;
+    const W = Math.round(Math.min(innerWidth, vh * 16 / 9) * 0.96), H = Math.round((W * 9) / 16);
+    panos.forEach((p) => {
+      if (p.largeur === W) return;
+      p.largeur = W;
+      const src = p.img.currentSrc || p.img.src, sw = W / TRANCHES, R = W / ARC;
+      p.cyl.textContent = "";
+      p.R = R;
+      for (let i = 0; i < TRANCHES; i++) {
+        const t = document.createElement("div");
+        t.className = "pano-tranche";
+        const a = ((i + 0.5 - TRANCHES / 2) * ARC) / TRANCHES;
+        t.style.cssText = `width:${sw + 1}px;height:${H}px;margin:${-H / 2}px 0 0 ${-sw / 2}px;background-image:url("${src}");background-size:${W}px ${H}px;background-position:${-i * sw}px 0;transform:rotateY(${a}rad) translateZ(${R}px)`;
+        p.cyl.appendChild(t);
+      }
+    });
+  }
+  let t3d = 0;
+  function scene3d(now) {
+    requestAnimationFrame(scene3d);
+    if (!pin) return;
+    lisseS.x += (souris.x - lisseS.x) * 0.06; lisseS.y += (souris.y - lisseS.y) * 0.06;
+    chaps.forEach((c) => {
+      if (!(ys > c.top - vh && ys < c.top + c.h + vh * 0.1) || !c.visuelIntro) return;
+      c.visuelIntro.style.setProperty("--ty", `${(lisseS.x * 9).toFixed(2)}deg`);
+      c.visuelIntro.style.setProperty("--tx", `${(-lisseS.y * 7).toFixed(2)}deg`);
+    });
+    panos.forEach((p) => {
+      const u = parseFloat(p.co.dataset.u || 0);
+      if (u <= 0.002 || !p.R) return;
+      const derive = Math.sin(now / 2600) * 0.025;
+      const base = (1 - u) * -0.95;   // à l'arrivée le panorama tourne et se place de face
+      p.cyl.style.transform = `translateZ(${-p.R * (1 + (1 - u) * 0.15)}px) rotateX(${(-lisseS.y * 5.5).toFixed(2)}deg) rotateY(${(base + lisseS.x * 0.3 + derive).toFixed(4)}rad)`;
+    });
+  }
+  requestAnimationFrame(scene3d);
 
   // ---------- textes « À propos » / « Concept » ----------
   function fermeFeuille(c) {
