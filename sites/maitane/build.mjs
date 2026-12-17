@@ -263,21 +263,26 @@ function pagePortfolio() {
 
 <main>
 <section class="hero" id="debut">
+  <div class="scene">
   <div class="hero-fond">${image(portfolio.couverture.image, portfolio.couverture.alt, { charge: "eager", tailles: "100vw" })}</div>
   <h1 class="sr">Portfolio — ${esc(site.nom)}, 2022–2026</h1>
   <p class="hero-defiler" aria-hidden="true"><span>Défiler</span></p>
+  </div>
 </section>
 
 <section class="sommaire" id="sommaire" aria-labelledby="t-sommaire">
+  <div class="scene">
   <h2 id="t-sommaire">Sommaire</h2>
   <ol>${projets.map((p, i) => `
-    <li class="apparait"><a href="#${esc(p.slug)}" data-cover="${esc(p.cover.image)}"><span class="s-num">${num(i + 1)}</span><span class="s-nom"><span class="s-pre">Projet_</span>${esc(p.titre)}</span><span class="s-an">${esc(p.annee)}</span></a></li>`).join("")}
+    <li class="apparait" style="--r:${i}"><a href="#${esc(p.slug)}" data-cover="${esc(p.cover.image)}"><span class="s-num">${num(i + 1)}</span><span class="s-nom"><span class="s-pre">Projet_</span>${esc(p.titre)}</span><span class="s-an">${esc(p.annee)}</span></a></li>`).join("")}
   </ol>
   <img class="apercu" alt="" width="400" height="260" aria-hidden="true">
+  </div>
 </section>
 ${projets.map((p, i) => chapitre(p, i, total)).join("\n")}
 
 <section class="fin" id="merci" aria-labelledby="t-merci">
+  <div class="scene">
   <h2 id="t-merci" class="apparait">Merci</h2>
   <ul class="fin-liste apparait">
     <li><span>LINKEDIN_</span>${c.linkedin ? lien(esc(c.linkedin), "maitanesometgarcia") : ""}</li>
@@ -287,6 +292,7 @@ ${projets.map((p, i) => chapitre(p, i, total)).join("\n")}
   </ul>
   <p class="fin-nom apparait">${esc(site.nom)}<br><em>Portfolio</em></p>
   <a class="fin-haut" href="#debut">↑ Retour au début</a>
+  </div>
 </section>
 </main>
 <script src="/assets/portfolio.js?v=${empreinteFichier(join(ROOT, "assets/portfolio.js"))}" defer></script>

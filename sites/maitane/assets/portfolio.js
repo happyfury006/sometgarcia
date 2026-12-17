@@ -15,6 +15,10 @@
       lien: document.querySelector(`.points a[data-slug="${el.id}"]`),
     };
   });
+  // scènes : couverture, sommaire, projets, fin (dans l'ordre de la page)
+  const scenes = [...document.querySelectorAll(".hero, .sommaire, .chap, .fin")].map((sec) => ({
+    sec, el: sec.classList.contains("chap") ? sec.querySelector(".stage") : sec.querySelector(":scope > .scene"), top: 0, h: 0,
+  }));
   const hero = document.querySelector(".hero");
   const heroImg = hero.querySelector("img");
   const barre = document.querySelector(".barre");
@@ -42,6 +46,7 @@
         c.collage = { l, t, w: v.offsetWidth, h: v.offsetHeight };
       }
     });
+    scenes.forEach((sc) => { const r = sc.sec.getBoundingClientRect(); sc.top = r.top + scrollY; sc.h = r.height; });
     haut = document.documentElement.scrollHeight - vh;
     calculeArrets();
     construitPanos();
@@ -49,6 +54,7 @@
     rendre();
   }
   function reinitialise() {
+    scenes.forEach((sc) => { sc.el.removeAttribute("style"); sc.sec.style.removeProperty("--w"); });
     chaps.forEach((c) => {
       c.el.style.removeProperty("--e");
       c.couches.forEach((co) => { co.removeAttribute("style"); co.querySelectorAll("img").forEach((i) => i.removeAttribute("style")); });
@@ -108,6 +114,24 @@
     return { t, p, L };
   }
 
+
+  // Une scène arrive pendant le dernier écran de défilement de la précédente : elle la recouvre sur place (cercle ou rideau).
+  function rendreScenes() {
+    scenes.forEach((sc, i) => {
+      const w = i === 0 ? 1 : clamp((ys - (sc.top - vh)) / vh);
+      const suivante = scenes[i + 1];
+      const wSuiv = suivante ? clamp((ys - (suivante.top - vh)) / vh) : 0;
+      const visible = w > 0.001 && wSuiv < 0.999;
+      sc.el.style.visibility = visible ? "visible" : "hidden";
+      sc.el.style.zIndex = i + 1;
+      sc.sec.style.setProperty("--w", w.toFixed(4));
+      if (!visible || i === 0) return;
+      if (w >= 0.999) sc.el.style.clipPath = "none";
+      else if (i % 2 === 1) sc.el.style.clipPath = `circle(${w * 76}% at 50% 50%)`;                 // iris
+      else sc.el.style.clipPath = `inset(0 0 0 ${(1 - w) * 100}%)`;                                    // rideau venu de la droite
+    });
+  }
+
   function rendre() {
     // barre de lecture
     barre.style.transform = `scaleX(${haut > 0 ? clamp(ys / haut) : 0})`;
@@ -118,6 +142,7 @@
       heroImg.style.transform = pin || !reduit.matches ? `translateY(${ys * 0.28}px) scale(${1 + k * 0.1})` : "";
     }
     if (!pin) return;
+    rendreScenes();
 
     let actif = null, infos = null;
     chaps.forEach((c) => {

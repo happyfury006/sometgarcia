@@ -100,9 +100,9 @@ p { margin: 0 0 1em; }
 .couche-img { order: 2; }
 
 /* ===== Mode épinglé ===== */
-.pin .stage { display: block; }
+
 .pin .chap { height: calc(var(--k) * 100vh); }
-.pin .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--papier); }
+.pin .stage { position: fixed; inset: 0; z-index: 1; height: 100vh; overflow: hidden; background: var(--papier); visibility: hidden; }
 .pin .couche { position: absolute; inset: 0; will-change: clip-path, transform, opacity; }
 .pin .couche-img { visibility: hidden; }
 .pin .couche-img { display: grid; place-items: center; }
@@ -139,12 +139,21 @@ p { margin: 0 0 1em; }
 .pin .feuille p { font-size: 0.95rem; line-height: 1.75; }
 .pin .feuille-fermer { display: block; position: absolute; top: 1rem; right: 1.2rem; font: 300 2.2rem/1 var(--corps); background: none; border: 0; cursor: pointer; color: var(--encre); }
 
-/* En mode épinglé, le sommaire et la fin occupent aussi tout l'écran, centrés */
-.pin .sommaire { width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-block: 8vh 4vh; }
+/* Hors mode épinglé, les enveloppes .scene n'existent pas visuellement */
+.hero > .scene, .sommaire > .scene, .fin > .scene { display: contents; }
+
+/* Mode épinglé : chaque « scène » (couverture, sommaire, projets, fin) est fixe à l'écran, jamais déplacée par le défilement.
+   Le défilement ne fait que piloter l'animation ; une scène en recouvre une autre par un cercle ou un rideau. */
+.pin .hero, .pin .sommaire, .pin .fin { height: 100vh; min-height: 0; padding: 0; margin: 0; max-width: none; overflow: visible; background: none; }
+.pin .scene { display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; background: var(--papier); visibility: hidden; }
+.pin .hero > .scene { background: #e9e8e4; }
+.pin .sommaire > .scene { display: flex; flex-direction: column; justify-content: center; padding: 8vh max(var(--marge), calc((100vw - 1200px) / 2)) 4vh; }
 .pin .sommaire h2 { font-size: clamp(2rem, min(7vw, 9vh), 5rem); margin-bottom: 3vh; }
 .pin .sommaire a { padding: clamp(0.45rem, 1.5vh, 1.2rem) 0; }
 .pin .s-nom { font-size: clamp(1.2rem, min(3.4vw, 4.6vh), 2.4rem); }
-.pin .fin { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-block: 8vh 4vh; }
+.pin .sommaire li.apparait { opacity: clamp(0, calc(var(--w, 1) * 2.4 - var(--r, 0) * 0.18), 1); transform: translateY(calc((1 - clamp(0, calc(var(--w, 1) * 2.4 - var(--r, 0) * 0.18), 1)) * 24px)); transition: none; }
+.pin .fin > .scene { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8vh var(--marge) 4vh; }
+.pin .fin .apparait { opacity: 1; transform: none; transition: none; }
 .pin .fin h2 { font-size: clamp(3rem, min(12vw, 18vh), 8rem); margin-bottom: 3vh; }
 .pin .fin-nom { margin: 4vh 0; }
 
