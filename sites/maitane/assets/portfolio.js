@@ -31,7 +31,17 @@
     vh = innerHeight;
     const veut = !reduit.matches && innerWidth >= 820 && innerWidth / innerHeight >= 1.05;
     if (veut !== pin) { pin = veut; html.classList.toggle("pin", pin); if (!pin) reinitialise(); }
-    chaps.forEach((c) => { const r = c.el.getBoundingClientRect(); c.top = r.top + scrollY; c.h = r.height; });
+    chaps.forEach((c) => {
+      const r = c.el.getBoundingClientRect(); c.top = r.top + scrollY; c.h = r.height;
+      // position du collage dans la page de titre (indépendante des transformations) : point de départ de l'agrandissement
+      const v = c.visuelIntro && c.visuelIntro.querySelector("img");
+      c.collage = null;
+      if (v && pin) {
+        let l = 0, t = 0, n = v;
+        while (n && n !== c.couches[0]) { l += n.offsetLeft; t += n.offsetTop; n = n.offsetParent; }
+        c.collage = { l, t, w: v.offsetWidth, h: v.offsetHeight };
+      }
+    });
     haut = document.documentElement.scrollHeight - vh;
     ys = scrollY;
     rendre();
@@ -68,16 +78,22 @@
     c.couches.forEach((co, i) => {
       const sortie = u[i + 1] || 0;
       if (i === 0) {
-        const o = 1 - sortie * 0.7;
+        const o = clamp(1 - sortie * 1.6);
         if (c.texteIntro) c.texteIntro.style.transform = `translateY(${-sortie * 9}vh)`;
-        if (c.visuelIntro) c.visuelIntro.style.transform = `scale(${1 + sortie * 0.12})`;
+        if (c.visuelIntro) c.visuelIntro.style.transform = "";
         co.style.opacity = 1; co.style.filter = sortie ? `brightness(${1 - sortie * 0.25})` : "";
         if (c.texteIntro) c.texteIntro.style.opacity = o;
         return;
       }
       const img = co.querySelector("img");
       co.style.clipPath = ""; co.style.opacity = "";
-      const entree = ENTREES[(i - 1) % ENTREES.length](co, img, u[i]);
+      let entree;
+      if (i === 1 && c.collage) {
+        // la première planche naît du collage : le cadre s'agrandit jusqu'à remplir l'écran
+        const k = c.collage, W = co.offsetWidth, H = co.offsetHeight, e = lisse(u[i]);
+        co.style.clipPath = `inset(${k.t * (1 - e)}px ${(W - k.l - k.w) * (1 - e)}px ${(H - k.t - k.h) * (1 - e)}px ${k.l * (1 - e)}px)`;
+        entree = `scale(${1.18 - e * 0.18})`;
+      } else entree = ENTREES[(i - 1) % ENTREES.length](co, img, u[i]);
       img.style.transform = `${entree} scale(${1 + sortie * 0.06})`;
       co.style.visibility = u[i] > 0.002 ? "visible" : "hidden";
       co.style.zIndex = i;
