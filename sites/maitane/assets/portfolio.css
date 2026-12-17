@@ -101,7 +101,7 @@ p { margin: 0 0 1em; }
 
 /* ===== Mode épinglé ===== */
 .pin .stage { display: block; }
-.pin .chap { height: calc((var(--k) - 1 + 0.45) * 110vh + 100vh); }
+.pin .chap { height: calc(var(--k) * 100vh); }
 .pin .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--papier); }
 .pin .couche { position: absolute; inset: 0; will-change: clip-path, transform, opacity; }
 .pin .couche-img { visibility: hidden; }
@@ -129,6 +129,15 @@ p { margin: 0 0 1em; }
 .pin .feuille.ouverte { transform: none; visibility: visible; }
 .pin .feuille p { font-size: 0.95rem; line-height: 1.75; }
 .pin .feuille-fermer { display: block; position: absolute; top: 1rem; right: 1.2rem; font: 300 2.2rem/1 var(--corps); background: none; border: 0; cursor: pointer; color: var(--encre); }
+
+/* En mode épinglé, le sommaire et la fin occupent aussi tout l'écran, centrés */
+.pin .sommaire { width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-block: 8vh 4vh; }
+.pin .sommaire h2 { font-size: clamp(2rem, min(7vw, 9vh), 5rem); margin-bottom: 3vh; }
+.pin .sommaire a { padding: clamp(0.45rem, 1.5vh, 1.2rem) 0; }
+.pin .s-nom { font-size: clamp(1.2rem, min(3.4vw, 4.6vh), 2.4rem); }
+.pin .fin { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-block: 8vh 4vh; }
+.pin .fin h2 { font-size: clamp(3rem, min(12vw, 18vh), 8rem); margin-bottom: 3vh; }
+.pin .fin-nom { margin: 4vh 0; }
 
 /* ===== Fin ===== */
 .fin { padding: clamp(7rem, 18vw, 14rem) var(--marge) 3rem; max-width: 1200px; margin-inline: auto; text-align: center; }

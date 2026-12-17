@@ -24,12 +24,12 @@
   const etatTitre = etat.querySelector(".etat-titre");
   const etatPas = etat.querySelector(".etat-pas");
 
-  let pin = false, vh = innerHeight, ys = scrollY, haut = 1, tourne = false, derniere = "";
+  let pin = false, vh = innerHeight, ys = scrollY, haut = 1, tourne = false, derniere = "", arrets = [], anime = false;
 
   // ---------- mesures ----------
   function mesure() {
     vh = innerHeight;
-    const veut = !reduit.matches && innerWidth >= 820 && innerWidth / innerHeight >= 1.05;
+    const veut = !reduit.matches && innerWidth >= 820 && innerHeight >= 600 && innerWidth / innerHeight >= 1.05;
     if (veut !== pin) { pin = veut; html.classList.toggle("pin", pin); if (!pin) reinitialise(); }
     chaps.forEach((c) => {
       const r = c.el.getBoundingClientRect(); c.top = r.top + scrollY; c.h = r.height;
@@ -43,6 +43,7 @@
       }
     });
     haut = document.documentElement.scrollHeight - vh;
+    calculeArrets();
     ys = scrollY;
     rendre();
   }
@@ -68,9 +69,9 @@
   function rendreChapitre(c) {
     const L = c.couches.length;
     const p = clamp((ys - c.top) / (c.h - vh));
-    const t = Math.min(L - 1, p * (L - 1 + 0.45));
+    const t = p * (L - 1);
     // avancement d'entrée de chaque planche (0 = cachée, 1 = en place)
-    const u = c.couches.map((_, i) => (i === 0 ? 1 : lisse(clamp((t - (i - 1) - 0.18) / 0.64))));
+    const u = c.couches.map((_, i) => (i === 0 ? 1 : clamp(t - (i - 1))));   // l'adoucissement vient du défilement par pas
 
     // arrivée du chapitre : le titre s'écrit, le collage se redresse
     c.el.style.setProperty("--e", clamp((vh - (c.top - ys)) / (vh * 0.85)).toFixed(4));
@@ -132,7 +133,7 @@
   }
 
   function boucle() {
-    ys += (scrollY - ys) * 0.12;
+    if (anime) ys = scrollY; else ys += (scrollY - ys) * 0.12;
     if (Math.abs(scrollY - ys) < 0.4) ys = scrollY;
     rendre();
     if (ys !== scrollY) requestAnimationFrame(boucle); else tourne = false;
@@ -141,6 +142,97 @@
   addEventListener("scroll", demande, { passive: true });
   addEventListener("resize", () => { clearTimeout(mesure.id); mesure.id = setTimeout(mesure, 120); });
   reduit.addEventListener?.("change", mesure);
+
+
+  // ---------- défilement par pas : l'écran est toujours centré sur une planche ----------
+  // Un geste (molette, glissement, flèche) mène à la planche suivante ou précédente, avec une animation ; on ne s'arrête jamais entre deux.
+  const haute = (id) => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top + scrollY : 0; };
+  const arretsDe = {};   // identifiant de section -> position du premier arrêt
+  function calculeArrets() {
+    arrets = []; Object.keys(arretsDe).forEach((k) => delete arretsDe[k]);
+    if (!pin) return;
+    const max = Math.max(0, haut);
+    const ajoute = (y, id) => { y = Math.round(Math.min(max, Math.max(0, y))); arrets.push(y); if (id && !(id in arretsDe)) arretsDe[id] = y; };
+    ajoute(0, "debut");
+    ajoute(haute("sommaire"), "sommaire");
+    chaps.forEach((c) => { const n = c.couches.length; for (let j = 0; j < n; j++) ajoute(c.top + (n > 1 ? (j / (n - 1)) * (c.h - vh) : 0), j === 0 ? c.slug : null); });
+    ajoute(haute("merci"), "merci");
+    arrets = [...new Set(arrets)].sort((a, b) => a - b);
+  }
+  const douceur = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  function va(cible, duree) {
+    const depart = scrollY, dist = cible - depart;
+    if (Math.abs(dist) < 1) return;
+    const d = duree || clamp(900 + (Math.abs(dist) / vh) * 200, 1000, 2000);
+    const t0 = performance.now();
+    anime = true;
+    const image = (now) => {
+      const k = clamp((now - t0) / d);
+      const y = k >= 1 ? cible : depart + dist * douceur(k);
+      scrollTo({ top: y, behavior: "instant" });
+      ys = y; rendre();
+      if (k < 1) requestAnimationFrame(image); else { anime = false; derniereAction = performance.now(); }
+    };
+    requestAnimationFrame(image);
+  }
+  let derniereAction = 0, dernierGeste = 0, derniereAmpleur = 0;
+  function pas(sens) {
+    if (!arrets.length) return;
+    const y = scrollY;
+    const cible = sens > 0 ? arrets.find((a) => a > y + 3) : [...arrets].reverse().find((a) => a < y - 3);
+    if (cible !== undefined) va(cible);
+  }
+  addEventListener("wheel", (e) => {
+    if (!pin || e.ctrlKey) return;
+    if (e.target.closest && e.target.closest(".feuille.ouverte")) return;
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY, a = Math.abs(dy), now = performance.now();
+    // pendant l'animation, et pour la traîne d'un pavé tactile, les événements suivants sont ignorés
+    const nouveauGeste = !anime && (now - dernierGeste > 180 || a > derniereAmpleur + 6);
+    dernierGeste = now; derniereAmpleur = a;
+    if (nouveauGeste && a >= 4) pas(dy > 0 ? 1 : -1);
+  }, { passive: false });
+  addEventListener("keydown", (e) => {
+    if (!pin || e.altKey || e.ctrlKey || e.metaKey) return;
+    const interactif = e.target.closest && e.target.closest("button, a, input, textarea, select");
+    let sens = 0;
+    if (e.key === "ArrowDown" || e.key === "PageDown") sens = 1;
+    else if (e.key === "ArrowUp" || e.key === "PageUp") sens = -1;
+    else if (e.key === " " && !interactif) sens = e.shiftKey ? -1 : 1;
+    else if (e.key === "Home") { e.preventDefault(); if (!anime) va(arrets[0]); return; }
+    else if (e.key === "End") { e.preventDefault(); if (!anime) va(arrets[arrets.length - 1]); return; }
+    if (!sens) return;
+    e.preventDefault();
+    if (!anime) pas(sens);
+  });
+  let toucheY = null;
+  addEventListener("touchstart", (e) => { toucheY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener("touchmove", (e) => { if (pin && !(e.target.closest && e.target.closest(".feuille.ouverte"))) e.preventDefault(); }, { passive: false });
+  addEventListener("touchend", (e) => {
+    if (!pin || toucheY === null || (e.target.closest && e.target.closest(".feuille.ouverte"))) return;
+    const dy = toucheY - e.changedTouches[0].clientY; toucheY = null;
+    if (Math.abs(dy) > 45 && !anime) pas(dy > 0 ? 1 : -1);
+  }, { passive: true });
+  // liens internes (sommaire, points, en-tête) : même animation
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!pin || !a) return;
+    const id = a.getAttribute("href").slice(1);
+    if (!(id in arretsDe)) return;
+    e.preventDefault();
+    if (!anime) va(arretsDe[id]);
+  });
+  // si la position a été changée autrement (barre de défilement, recherche dans la page) : on se cale sur la planche la plus proche
+  let calage = 0;
+  addEventListener("scroll", () => {
+    if (!pin) return;
+    clearTimeout(calage);
+    calage = setTimeout(() => {
+      if (anime || !arrets.length) return;
+      const y = scrollY, proche = arrets.reduce((m, a) => (Math.abs(a - y) < Math.abs(m - y) ? a : m), arrets[0]);
+      if (Math.abs(proche - y) > 2) va(proche, 700);
+    }, 220);
+  }, { passive: true });
 
   // ---------- textes « À propos » / « Concept » ----------
   function fermeFeuille(c) {
