@@ -3,6 +3,9 @@
 (() => {
   const html = document.documentElement;
   html.classList.add("js");
+  // le navigateur ne doit pas rouvrir la page au milieu (il restaure la dernière position au rechargement) : on commence par la couverture
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (!location.hash) scrollTo({ top: 0, behavior: "instant" });
   const reduit = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lisse = (t) => t * t * (3 - 2 * t);
