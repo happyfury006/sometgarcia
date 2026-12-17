@@ -1,0 +1,109 @@
+{
+  "titre": "Portfolio 2022–2026",
+  "description": "Portfolio de Maitane Somet García, 2022–2026 : productions de défilés (Hyères 41, Vautrait, Yuima Nakazato) et collections de prêt-à-porter.",
+  "couverture": { "image": "/images/portfolio/p01.jpg", "alt": "Portfolio, Maitane Somet García, 2022-2026 : papier déchiré et lignes cousues" },
+  "projets": [
+    {
+      "slug": "hyeres-41", "titre": "Hyères 41", "annee": 2026,
+      "tag": "Festival international de mode, de photographie et d’accessoires",
+      "cover": { "image": "/images/portfolio/cover-03.jpg", "alt": "Collage : fleurs et photographie en noir et blanc" },
+      "texte_titre": "À propos",
+      "texte": "Dans le cadre du 41e Festival international de mode, de photographie et d’accessoires, j’ai participé à la production et à la coordination opérationnelle des défilés, en contribuant à l’organisation des espaces backstage et au bon déroulement des présentations.\n\nJ’ai notamment assuré le suivi des collections en coulisses, en veillant à la fluidité des passages et à la coordination des différentes étapes de présentation. En parallèle, j’ai pris part à l’accueil et au placement des invités VIP, de la presse et des professionnels, en assurant une gestion attentive des flux et des exigences liées à l’organisation de l’événement.\n\nCette expérience m’a permis d’évoluer au sein d’un environnement international réunissant des acteurs majeurs de l’industrie tels que CHANEL, le19M, Supima et L’Atelier des Matières, tout en développant mon sens de l’organisation, ma réactivité et ma capacité à coordonner plusieurs interlocuteurs dans un contexte événementiel exigeant.",
+      "slides": [
+        { "image": "p04", "alt": "Coulisses du festival : un mannequin et un technicien devant un écran" },
+        { "image": "p05", "alt": "Looks du défilé : silhouettes rayées, manteaux et veste bleue" },
+        { "image": "p06", "alt": "Planche d’images du festival : mannequins, fleurs et détails de looks" }
+      ]
+    },
+    {
+      "slug": "vautrait-ss2027", "titre": "Vautrait SS2027", "annee": 2026,
+      "tag": "Maison Vautrait, préparation et coordination du défilé",
+      "cover": { "image": "/images/portfolio/cover-07.jpg", "alt": "Collage : planches de croquis et photographie en noir et blanc" },
+      "texte_titre": "À propos",
+      "texte": "Au sein de la Maison Vautrait, j’ai participé à la préparation et à la coordination du défilé, en intervenant sur l’organisation du showroom et des espaces de fitting ainsi que sur la préparation des silhouettes avant leur présentation.\n\nJ’ai notamment assuré la préparation des looks, le steaming, les retouches de dernière minute et le contrôle des vêtements et accessoires afin de garantir la qualité et la cohérence de chaque silhouette. En coulisses, j’ai pris part à l’habillage des mannequins, aux changements de looks et au suivi précis de l’ordre de passage, en veillant au bon déroulement du défilé.\n\nParallèlement, j’ai contribué à la coordination des équipes internationales, en apportant une assistance directe au designer et un soutien logistique pendant le show. Cette expérience m’a permis de développer ma capacité à évoluer dans un environnement exigeant, où organisation, réactivité, précision et sens du détail sont essentiels.",
+      "slides": [
+        { "image": "p08", "alt": "Maison Vautrait : une maquilleuse et un mannequin en coulisses" },
+        { "image": "p09", "alt": "Maison Vautrait : mannequins en défilé, chapeaux et trench-coats" },
+        { "image": "p10", "alt": "Maison Vautrait : silhouettes écrues, rayées et vestes oversize" }
+      ]
+    },
+    {
+      "slug": "inferno-yuima-nakazato", "titre": "Inferno · Yuima Nakazato", "annee": 2026,
+      "tag": "Maison de haute couture Yuima Nakazato, production des looks",
+      "cover": { "image": "/images/portfolio/cover-11.jpg", "alt": "Collage : porcelaine bleue et photographie en noir et blanc" },
+      "texte_titre": "À propos",
+      "texte": "Au sein de la Maison de haute couture Yuima Nakazato, j’ai participé à la production des looks de la collection présentée lors du défilé Inferno, en contribuant au développement de corsets, robes et jupes intégrant des modules en porcelaine au cœur des silhouettes.\n\nJ’ai notamment travaillé sur l’assemblage de modules composés de carrés de porcelaine de 3 cm, reliés entre eux grâce à des techniques avancées de crochet réalisées à l’intérieur des pièces afin de préserver la pureté des finitions et la fluidité des volumes. J’ai également participé à l’installation de boucles et de systèmes d’attache permettant de connecter et de structurer les différents éléments des vêtements.\n\nParallèlement au travail de production, j’ai contribué à l’organisation des composants, des matières et des pièces au sein de l’atelier, participant ainsi à la préparation et à la coordination du travail en amont du défilé.",
+      "slides": [
+        { "image": "p12", "alt": "Yuima Nakazato : grille de looks du défilé Inferno" },
+        { "image": "p13", "alt": "Yuima Nakazato : looks ornés de modules en porcelaine" },
+        { "image": "p14", "alt": "Yuima Nakazato : silhouettes dorées et corsets" }
+      ]
+    },
+    {
+      "slug": "atelier-synthetique", "titre": "L’Atelier Synthétique", "annee": 2026,
+      "tag": "Collection · artisanat et intelligence artificielle",
+      "cover": { "image": "/images/portfolio/cover-15.jpg", "alt": "Collage : ceinture noire cousue de fil blanc et photographie d’une veste ajustée" },
+      "texte_titre": "Concept",
+      "texte": "L’Atelier Synthétique explore la rencontre entre l’artisanat traditionnel et les processus génératifs contemporains, en interrogeant la manière dont l’intelligence artificielle peut devenir non pas un substitut du geste humain, mais une extension de l’intuition créative.\n\nLe projet repose sur l’idée que l’atelier, historiquement lié au temps lent, à la matière et au geste manuel, peut dialoguer avec des systèmes numériques capables de générer de nouvelles formes et narrations visuelles.\n\nDans ce contexte, l’intelligence artificielle propose et multiplie les possibilités, tandis que l’artisanat sélectionne, interprète et matérialise. De ce dialogue naît un langage hybride, où chaque pièce conserve la trace du travail manuel tout en intégrant une construction issue d’imaginaires synthétiques.",
+      "slides": [
+        { "image": "p16", "alt": "Concept : mètre ruban, boutons, tissus et veste ajustée" },
+        { "image": "p17", "alt": "Fiche technique : veste ajustée en laine et pantalon large, face, dos et détails", "technique": true },
+        { "image": "p18", "alt": "Carnet de recherche et échantillons de tissus autour de la veste" },
+        { "image": "p19", "alt": "Ligne de looks : vestes, jupes et pantalons sur fond de coutures" }
+      ]
+    },
+    {
+      "slug": "savoir-faire-distingue", "titre": "Le savoir-faire distingué", "annee": 2025,
+      "tag": "Collection · power dressing",
+      "cover": { "image": "/images/portfolio/cover-20.jpg", "alt": "Collage : tissus gris et photographie en noir et blanc" },
+      "texte_titre": "Concept",
+      "texte": "Ce projet s’inspire du power dressing des années 80 et 90, où le vêtement devient un symbole d’autorité et d’émancipation féminine. Cette approche est réinterprétée de manière contemporaine, proposant une vision plus libre et intime du pouvoir et de la féminité.\n\nChaque pièce résulte d’un processus de création rigoureux, mettant en valeur les matériaux, la construction et le travail artisanal. Le titre Le savoir-faire distingué souligne l’importance du détail, du geste et du processus dans la création.",
+      "slides": [
+        { "image": "p21", "alt": "Concept : pièces de tailleur, clé à molette et tissus rayés" },
+        { "image": "p22", "alt": "Croquis de la collection" },
+        { "image": "p23", "alt": "Carnet de création : échantillons de tissus, patrons et rayures" },
+        { "image": "p24", "alt": "Fiche technique : blazer rayé et jupe crayon, face et dos", "technique": true },
+        { "image": "p25", "alt": "Sept looks de la collection, du tailleur à la robe rayée" },
+        { "image": "p26", "alt": "Deux looks portés : ensemble pantalon et robe rayée" }
+      ]
+    },
+    {
+      "slug": "clea-studio", "titre": "Cléa Studio", "annee": 2025,
+      "tag": "Stage à Madrid",
+      "cover": { "image": "/images/portfolio/cover-27.jpg", "alt": "Collage : tissus roses et photographie en noir et blanc" },
+      "slides": [
+        { "image": "p28", "alt": "Portraits en noir et blanc et blouse blanche aux manches bouffantes" },
+        { "image": "p29", "alt": "Blouse rouge dos nu et détails de tissus" },
+        { "image": "p30", "alt": "Planche d’images : blouse grise, mètre ruban et détails" }
+      ]
+    },
+    {
+      "slug": "ode-a-mon-enfance", "titre": "Ôde à mon enfance", "annee": 2024,
+      "tag": "Collection · mémoire, émotion et couture apparente",
+      "cover": { "image": "/images/portfolio/cover-31.jpg", "alt": "Collage : pièces de tissu noir et photographie en noir et blanc" },
+      "texte_titre": "Concept",
+      "texte": "Ce projet naît d’une exploration intime entre mémoire, émotion et construction du vêtement. À travers une esthétique sombre et délicate, la collection s’inspire de la fragilité de la fleur comme symbole de transformation, de croissance et de passage du temps. Les silhouettes, légères et vaporeuses, contrastent avec des structures plus définies, créant un dialogue constant entre l’éthéré et le construit, entre l’organique et le maîtrisé.\n\nLa couture devient l’élément central du processus créatif, non seulement comme technique, mais aussi comme langage visuel. Les points apparents traversent les vêtements comme des traces, révélant le processus, l’évolution et la reconstruction de chaque pièce. Cette approche met en valeur le travail manuel et la construction consciente, transformant chaque look en une expression du changement continu, où la matière et l’émotion s’entrelacent pour donner forme à une narration profondément personnelle.",
+      "slides": [
+        { "image": "p32", "alt": "Concept : fleur séchée rose et dessins de fleurs" },
+        { "image": "p33", "alt": "Croquis des looks et taches de couleur" },
+        { "image": "p34", "alt": "Fiche technique : robe bandeau en satin sur jupe de tulle transparent", "technique": true },
+        { "image": "p35", "alt": "Looks sombres et transparents aux coutures apparentes" },
+        { "image": "p36", "alt": "Deux portraits de la collection dans un classeur photo" }
+      ]
+    },
+    {
+      "slug": "une-fleur-sauvage", "titre": "Une fleur sauvage", "annee": 2022,
+      "tag": "Collection · éditorial",
+      "cover": { "image": "/images/portfolio/cover-37.jpg", "alt": "Collage : fleur séchée, dentelle et photographie en noir et blanc" },
+      "texte_titre": "Concept",
+      "texte": "La collection explore l’identité comme un état en construction, défini par le contraste, la superposition et la transformation de la silhouette. Les looks s’articulent autour de lignes colonne, épurées et structurées, enrichies par des transparences, des volumes organiques et des interventions qui viennent en altérer la lecture initiale, générant une tension constante entre contrôle et fluidité.\n\nLes images éditoriales prolongent cet univers à travers une approche plus instinctive et fragmentée : silhouettes en mouvement, effets de flou et contrastes entre éléments urbains et organiques. L’association de matières opaques et de surfaces légères crée un jeu entre dissimulation et révélation, tandis que les découpes redéfinissent la perception du corps, inscrivant chaque look dans une dualité entre précision et spontanéité.",
+      "slides": [
+        { "image": "p38", "alt": "Concept : dentelle noire et mannequins" },
+        { "image": "p39", "alt": "Éditorial en noir et blanc : mannequin accroupi, effets de flou" },
+        { "image": "p40", "alt": "Éditorial : fleur séchée et portrait sur une terrasse" },
+        { "image": "p41", "alt": "Éditorial : mannequin sur une terrasse entouré de motifs de dentelle" },
+        { "image": "p42", "alt": "Portraits en noir et blanc et ombres de fleurs" }
+      ]
+    }
+  ]
+}

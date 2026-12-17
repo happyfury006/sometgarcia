@@ -90,6 +90,7 @@ function page({ titre, description, chemin, contenu, corpsClasse = "" }) {
   </a>
   <nav aria-label="Main">
     <a href="/#collections">Collections</a>
+    <a href="/portfolio/">Portfolio</a>
     <a href="/#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -178,6 +179,121 @@ function introuvable() {
   return page({ titre: "Page not found", chemin: "/404.html", contenu });
 }
 
+// ---------- portfolio immersif ----------
+// Page /portfolio/ : le portfolio PDF en défilement immersif (assets/portfolio.css et portfolio.js).
+// Un chapitre par projet : une page de titre, puis les planches qui se succèdent pendant que l'écran reste épinglé.
+const portfolio = lireJson(join(ROOT, "content/portfolio.json"));
+const num = (n) => String(n).padStart(2, "0");
+const img2 = (src) => `/images/portfolio/${src}.jpg`;
+
+function titreAnime(texte) {
+  // chaque lettre est animée à l'arrivée du chapitre ; le titre complet reste lisible pour les lecteurs d'écran
+  let i = 0;
+  const mots = texte.split(" ").map((mot) => `<span class="mot">${[...mot].map((c) => `<span class="lettre" style="--i:${i++}">${esc(c)}</span>`).join("")}</span>`);
+  return `<span aria-hidden="true">${mots.join(" ")}</span>`;
+}
+
+function chapitre(p, i, total) {
+  const n = num(i + 1);
+  const couches = 1 + p.slides.length;
+  const paragraphesTexte = p.texte ? paragraphes(p.texte).map((t) => `<p>${esc(t)}</p>`).join("") : "";
+  const feuille = p.texte ? `
+    <button class="lire" type="button" aria-expanded="false" aria-controls="texte-${p.slug}">${esc(p.texte_titre)}</button>
+    <div class="feuille" id="texte-${p.slug}" role="region" aria-label="${esc(p.texte_titre)} : ${esc(p.titre)}">
+      <button class="feuille-fermer" type="button" aria-label="Fermer">×</button>
+      <h3>${esc(p.texte_titre)}</h3>
+      ${paragraphesTexte}
+    </div>` : "";
+  return `
+<section class="chap" id="${esc(p.slug)}" style="--k:${couches}" data-num="${n}" data-titre="${esc(p.titre)}" aria-labelledby="t-${esc(p.slug)}">
+  <div class="stage">
+    <div class="couche couche-intro">
+      <div class="intro-texte">
+        <p class="intro-num">${n} / ${num(total)}</p>
+        <h2 id="t-${esc(p.slug)}" aria-label="Projet ${esc(p.titre)}"><span class="pre" aria-hidden="true">Projet_</span>${titreAnime(p.titre)}</h2>
+        <p class="intro-annee">${esc(p.annee)}</p>
+        <p class="intro-tag">${esc(p.tag)}</p>
+      </div>
+      <figure class="intro-visuel">${image(p.cover.image, p.cover.alt, { tailles: "(min-width: 820px) 50vw, 100vw" })}</figure>
+    </div>
+    ${p.slides.map((s) => `<div class="couche couche-img${s.technique ? " technique" : ""}">${image(img2(s.image), s.alt, { tailles: "100vw" })}</div>`).join("\n    ")}${feuille}
+  </div>
+</section>`;
+}
+
+function pagePortfolio() {
+  const projets = portfolio.projets;
+  const total = projets.length;
+  const c = site.contact;
+  const full = `${portfolio.titre} — ${site.nom}`;
+  const chemin = "/portfolio/";
+  const lien = (href, texte, externe = true) => `<a href="${href}"${externe ? ' target="_blank" rel="noopener"' : ""}>${texte}</a>`;
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(portfolio.description)}">
+<link rel="canonical" href="${site.url}${chemin}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(portfolio.description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${site.url}${chemin}">
+<meta property="og:image" content="${site.url}${esc(portfolio.couverture.image)}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="${esc(site.logo)}" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portfolio.css?v=${empreinteFichier(join(ROOT, "assets/portfolio.css"))}">
+</head>
+<body>
+<a class="sauter" href="#sommaire">Aller au sommaire</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="barre" aria-hidden="true"></div>
+<header class="haut">
+  <a href="/">← ${esc(site.nom)}</a>
+  <a href="#sommaire">Sommaire</a>
+</header>
+<nav class="points" aria-label="Projets">
+  <ol>${projets.map((p, i) => `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}"><span class="points-num">${num(i + 1)}</span><span class="points-nom">${esc(p.titre)}</span></a></li>`).join("")}</ol>
+</nav>
+<p class="etat" aria-hidden="true"><span class="etat-num"></span> <span class="etat-titre"></span> <span class="etat-pas"></span></p>
+
+<main>
+<section class="hero" id="debut">
+  <div class="hero-fond">${image(portfolio.couverture.image, portfolio.couverture.alt, { charge: "eager", tailles: "100vw" })}</div>
+  <h1 class="sr">Portfolio — ${esc(site.nom)}, 2022–2026</h1>
+  <p class="hero-defiler" aria-hidden="true"><span>Défiler</span></p>
+</section>
+
+<section class="sommaire" id="sommaire" aria-labelledby="t-sommaire">
+  <h2 id="t-sommaire">Sommaire</h2>
+  <ol>${projets.map((p, i) => `
+    <li class="apparait"><a href="#${esc(p.slug)}" data-cover="${esc(p.cover.image)}"><span class="s-num">${num(i + 1)}</span><span class="s-nom"><span class="s-pre">Projet_</span>${esc(p.titre)}</span><span class="s-an">${esc(p.annee)}</span></a></li>`).join("")}
+  </ol>
+  <img class="apercu" alt="" width="400" height="260" aria-hidden="true">
+</section>
+${projets.map((p, i) => chapitre(p, i, total)).join("\n")}
+
+<section class="fin" id="merci" aria-labelledby="t-merci">
+  <h2 id="t-merci" class="apparait">Merci</h2>
+  <ul class="fin-liste apparait">
+    <li><span>LINKEDIN_</span>${c.linkedin ? lien(esc(c.linkedin), "maitanesometgarcia") : ""}</li>
+    <li><span>EMAIL_</span>${c.email ? lien(`mailto:${masquer(c.email)}`, masquer(c.email), false) : ""}</li>
+    <li><span>TÉLÉPHONE_</span>${c.telephone ? lien(`tel:${esc(c.telephone.replace(/\s/g, ""))}`, esc(c.telephone), false) : ""}</li>
+    ${c.instagram ? `<li><span>INSTAGRAM_</span>${lien(esc(c.instagram), "@_maitanesometgarcia")}</li>` : ""}
+  </ul>
+  <p class="fin-nom apparait">${esc(site.nom)}<br><em>Portfolio</em></p>
+  <a class="fin-haut" href="#debut">↑ Retour au début</a>
+</section>
+</main>
+<script src="/assets/portfolio.js?v=${empreinteFichier(join(ROOT, "assets/portfolio.js"))}" defer></script>
+</body>
+</html>`;
+}
+
 // ---------- thème ----------
 // Variables CSS de assets/style.css remplacées par les choix de l'admin
 const ESPACEMENTS = { serre: "0.02em", normal: "0.1em", large: "clamp(0.15rem, 1.1vw, 1rem)" };
@@ -213,12 +329,13 @@ export default function construire(DIST) {
 
   ecrire("index.html", accueil());
   collections.forEach((c, i) => ecrire(`collections/${c.slug}/index.html`, ficheCollection(c, i)));
+  ecrire("portfolio/index.html", pagePortfolio());
   ecrire("404.html", introuvable());
   cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
   writeFileSync(join(DIST, "assets/theme.css"), themeCss());
   cpSync(join(ROOT, "public"), DIST, { recursive: true });
 
-  const chemins = ["/", ...collections.map((c) => `/collections/${c.slug}/`)];
+  const chemins = ["/", "/portfolio/", ...collections.map((c) => `/collections/${c.slug}/`)];
   writeFileSync(join(DIST, "sitemap.xml"), sitemap(site.url, chemins));
 
   const avertissements = collections.filter((c) => c.blocs.length === 0)
